@@ -5,16 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OYSS Yazılı Koçum | MEB Açık Uçlu Yazılı ve Sınav Hazırlık</title>
   <meta name="description" content="MEB ortak yazılılarına hazırlan: 350 test, 60 MEB rubrikli açık uçlu soru, 50 bilgi kartı, 45 ders özeti, Pomodoro sayacı ve Takdir/Teşekkür hesaplayıcı. %100 ücretsiz.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://www.lunavor.com.tr/oyss/">
+  <link rel="alternate" hreflang="tr-TR" href="https://www.lunavor.com.tr/oyss/">
+  <link rel="alternate" hreflang="x-default" href="https://www.lunavor.com.tr/oyss/">
   <link rel="icon" href="/media/oyss-icon-512.png" type="image/png">
   <meta name="theme-color" content="#f5fbf9">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lunavor">
   <meta property="og:title" content="OYSS Yazılı Koçum | MEB Açık Uçlu Yazılı ve Sınav Hazırlık">
   <meta property="og:description" content="410+ ücretsiz soru, 50 bilgi kartı, Pomodoro sayacı ve Takdir/Teşekkür hesaplayıcı ile yazılılara eksiksiz hazırlan.">
   <meta property="og:url" content="https://www.lunavor.com.tr/oyss/">
   <meta property="og:image" content="https://www.lunavor.com.tr/media/oyss-icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
   <meta property="og:locale" content="tr_TR">
   <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="OYSS Yazılı Koçum | MEB Açık Uçlu Yazılı ve Sınav Hazırlık">
+  <meta name="twitter:description" content="410+ ücretsiz soru, 50 bilgi kartı, Pomodoro sayacı ve Takdir/Teşekkür hesaplayıcı ile yazılılara eksiksiz hazırlan.">
+  <meta name="twitter:image" content="https://www.lunavor.com.tr/media/oyss-icon-512.png">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <link rel="stylesheet" href="landing.css">
   <script src="landing.js" defer></script>
@@ -22,6 +31,13 @@
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Lunavor", "item": "https://www.lunavor.com.tr/" },
+          { "@type": "ListItem", "position": 2, "name": "OYSS Yazılı Koçum", "item": "https://www.lunavor.com.tr/oyss/" }
+        ]
+      },
       {
         "@type": "WebPage",
         "@id": "https://www.lunavor.com.tr/oyss/#webpage",
@@ -36,9 +52,20 @@
         "@type": "SoftwareApplication",
         "@id": "https://www.lunavor.com.tr/oyss/#app",
         "name": "OYSS Yazılı Koçum",
+        "softwareVersion": "2.1.0",
+        "inLanguage": ["tr"],
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Android",
         "identifier": "com.lunavor.oysskocum",
+        "featureList": [
+          "350 çoktan seçmeli test sorusu",
+          "60 MEB rubrikli açık uçlu yazılı sorusu",
+          "50 çevirmeli 3D bilgi kartı",
+          "45 özet ders notu",
+          "Pomodoro odak sayacı",
+          "Takdir / Teşekkür ortalama hesaplayıcı",
+          "Karanlık ve açık tema"
+        ],
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
         "installUrl": "https://play.google.com/store/apps/details?id=com.lunavor.oysskocum",
         "image": "https://www.lunavor.com.tr/media/oyss-icon-512.png",
@@ -56,6 +83,16 @@
             "@type": "Question",
             "name": "Uygulama MEB ile resmi bağlantılı mı?",
             "acceptedAnswer": { "@type": "Answer", "text": "Hayır. OYSS Yazılı Koçum, Lunavor tarafından geliştirilen bağımsız bir eğitim uygulamasıdır. Hiçbir devlet kurumunu veya Millî Eğitim Bakanlığı’nı temsil etmez." }
+          },
+          {
+            "@type": "Question",
+            "name": "OYSS Yazılı Koçum internet olmadan çalışır mı?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Evet. Tüm soru bankası, açık uçlu rubrikler, 50 bilgi kartı ve 45 ders notu cihazınızda yerel olarak saklanır; çevrimdışı çalışabilirsiniz." }
+          },
+          {
+            "@type": "Question",
+            "name": "Reklamları abonelik olmadan kaldırabilir miyim?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Evet. Tek seferlik Google Play satın alması (oyss_remove_ads) ile reklamları abonelik olmadan kalıcı olarak kapatabilirsiniz." }
           }
         ]
       }

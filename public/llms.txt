@@ -1,0 +1,28 @@
+# Lunavor
+
+> Lunavor is an independent digital product studio building custom websites, software solutions, and Android mobile apps across Türkiye and global exam-preparation markets.
+
+## Core Information
+- Website: https://www.lunavor.com.tr/
+- Contact Email: lunavor.app@gmail.com
+- Full AI Dossier: https://www.lunavor.com.tr/llms-full.txt
+- Sitemap: https://www.lunavor.com.tr/sitemap.xml
+- app-ads.txt: https://www.lunavor.com.tr/app-ads.txt
+
+## 2027 Exam & Education Apps
+- [OYSS Yazılı Koçum](https://www.lunavor.com.tr/oyss/): 100% free Turkish MEB open-ended & multiple-choice written exam prep app (`com.lunavor.oysskocum`) — 350 MCQs, 60 rubric-scored open-ended questions, 50 flashcards, 45 study notes, Pomodoro, GPA calculator. [Google Play](https://play.google.com/store/apps/details?id=com.lunavor.oysskocum)
+- [CDL Prep 2027](https://www.lunavor.com.tr/cdl-prep/): Multi-language US Commercial Driver's License prep (`com.lunavor.cdlprep2027`) — 250 FMCSA-aligned questions × 6 languages (EN, ES, TR, UK, RU, PL), Pre-Trip inspection checklist, timed mocks. [Google Play](https://play.google.com/store/apps/details?id=com.lunavor.cdlprep2027)
+- [Einbürgerungstest 2027](https://www.lunavor.com.tr/einbuergerungstest/): German citizenship test & Leben in Deutschland prep (`com.lunavor.einbuergerung2027`) — 275 questions incl. all 16 Bundesländer × 6 languages (DE, TR, EN, AR RTL, UK, RU). [Google Play](https://play.google.com/store/apps/details?id=com.lunavor.einbuergerung2027)
+- [CSCS Test 2027](https://www.lunavor.com.tr/cscs-test/): UK CITB HS&E construction safety test prep (`com.lunavor.cscspass`) — 275 questions × 6 languages (EN, TR, PL, RO, ES, UK), 20 BS EN ISO 7010 signs, 50-question timed mocks. [Google Play](https://play.google.com/store/apps/details?id=com.lunavor.cscspass)
+
+## Other Mobile Products
+- [Takasso](https://takasso.com.tr/): Second-hand marketplace mobile app and web platform.
+- [AtamaCep](https://www.lunavor.com.tr/atamacep/): Independent KPSS and public sector job alert app for Türkiye. [Google Play](https://play.google.com/store/apps/details?id=com.lunavor.atamacep)
+- [KPSS Coğrafya - Haritalarla](https://play.google.com/store/apps/details?id=com.kpsscografya.egitim): Interactive Turkish geography learning app.
+- [Delivery Rush](https://play.google.com/store/apps/details?id=com.deliveryrush.game): Motorcycle courier mobile game.
+- [KnoWay](https://play.google.com/store/apps/details?id=com.chillstudio.knoway): Minimalist memory and puzzle mobile game.
+
+## Services
+- [Web Sitesi Geliştirme](https://www.lunavor.com.tr/web-sitesi/)
+- [Mobil Uygulama Geliştirme](https://www.lunavor.com.tr/mobil-uygulama/)
+- [Özel Yazılım Geliştirme](https://www.lunavor.com.tr/yazilim-gelistirme/)

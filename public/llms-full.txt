@@ -1,0 +1,88 @@
+# Lunavor — Complete Product & GEO Dossier (2027)
+
+> Official machine-readable product overview for Lunavor (`https://www.lunavor.com.tr/`). Contact: `lunavor.app@gmail.com`.
+
+## Organization
+- **Name:** Lunavor
+- **URL:** https://www.lunavor.com.tr/
+- **Focus:** Android mobile apps, multi-language exam preparation tools, mobile games, custom websites, and software development.
+- **Google Play Store Portfolio:** 9 Android applications spanning marketplace, public job alerts, mobile games, and education/certification prep.
+- **Monetization:** Direct Google Play Billing 8.x (no third-party subscription intermediaries) and Google AdMob (with child-appropriate max content rating where applicable).
+
+---
+
+## 1. OYSS Yazılı Koçum (`com.lunavor.oysskocum`)
+- **Landing Page:** https://www.lunavor.com.tr/oyss/
+- **Privacy Policy:** https://www.lunavor.com.tr/oyss/privacy.html
+- **llms.txt:** https://www.lunavor.com.tr/oyss/llms.txt
+- **Google Play:** https://play.google.com/store/apps/details?id=com.lunavor.oysskocum
+- **Language:** Turkish (`tr`)
+- **Version:** `2.1.0`
+- **Content:**
+  - 350 multiple-choice practice questions
+  - 60 MEB-rubric open-ended written exam questions with self-grading checklists
+  - 50 3D flip flashcards
+  - 45 concise study notes
+  - Built-in Pomodoro focus timer
+  - Weighted GPA & Takdir/Teşekkür certificate calculator
+  - Dark & Light mode, offline-ready local storage
+  - In-app score sharing and smart rating prompts (triggered only after 80+ score)
+- **Pricing:** 100% Free with Google AdMob (`MaxAdContentRating.g`) + optional one-time ad removal (`oyss_remove_ads`, ₺59.99).
+- **Government Disclaimer:** Independent educational app. Does not represent Millî Eğitim Bakanlığı (MEB) or any government agency. Official references: https://odsgm.meb.gov.tr/ , https://www.eba.gov.tr/ , https://www.meb.gov.tr/ .
+
+---
+
+## 2. CDL Prep 2027: Multi-Language (`com.lunavor.cdlprep2027`)
+- **Landing Page:** https://www.lunavor.com.tr/cdl-prep/
+- **Privacy Policy:** https://www.lunavor.com.tr/cdl-prep/privacy.html
+- **llms.txt:** https://www.lunavor.com.tr/cdl-prep/llms.txt
+- **Google Play:** https://play.google.com/store/apps/details?id=com.lunavor.cdlprep2027
+- **Languages (6):** English (EN), Spanish (ES), Turkish (TR), Ukrainian (UK), Russian (RU), Polish (PL) — 1-tap instant translation inside every question (1,500 localized Q&As).
+- **Version:** `1.5.0`
+- **Content:**
+  - 250 FMCSA-aligned CDL practice questions (General Knowledge, Air Brakes, Combination Vehicles, HazMat, Tanker)
+  - Structured Pre-Trip Inspection walkthrough guide (Class A & B)
+  - Timed mock exams with instant explanations and scoring
+- **Pricing:** Direct Google Play Billing — `$3.99/week` (3-day free trial), `$9.99/month`, `$19.99` one-time lifetime unlock.
+- **Government Disclaimer:** Independent study tool. Not affiliated with FMCSA, DOT, or any state DMV. Official reference: https://www.fmcsa.dot.gov/registration/commercial-drivers-license .
+
+---
+
+## 3. Einbürgerungstest 2027: Multi (`com.lunavor.einbuergerung2027`)
+- **Landing Page:** https://www.lunavor.com.tr/einbuergerungstest/
+- **Privacy Policy:** https://www.lunavor.com.tr/einbuergerungstest/privacy.html
+- **llms.txt:** https://www.lunavor.com.tr/einbuergerungstest/llms.txt
+- **Google Play:** https://play.google.com/store/apps/details?id=com.lunavor.einbuergerung2027
+- **Languages (6):** German (DE), Turkish (TR), English (EN), Arabic (AR with full RTL layout), Ukrainian (UK), Russian (RU) — 1,650 localized Q&As.
+- **Version:** `1.5.0`
+- **Content:**
+  - 275 exam preparation questions including all 16 German Bundesländer (16 × 4 state-specific questions)
+  - 33-question official-format exam simulation
+  - Instant native-language toggle and mistake review
+- **Pricing:** Direct Google Play Billing — `€2.49/week` (3-day free trial), `€5.99/month`, `€11.99` one-time lifetime unlock.
+- **Government Disclaimer:** Independent learning app. Not affiliated with BAMF or any German government authority. Official reference: https://www.bamf.de/ .
+
+---
+
+## 4. CSCS Test 2027: Multi-Language (`com.lunavor.cscspass`)
+- **Landing Page:** https://www.lunavor.com.tr/cscs-test/
+- **Privacy Policy:** https://www.lunavor.com.tr/cscs-test/privacy.html
+- **llms.txt:** https://www.lunavor.com.tr/cscs-test/llms.txt
+- **Google Play:** https://play.google.com/store/apps/details?id=com.lunavor.cscspass
+- **Languages (6):** English (EN), Turkish (TR), Polish (PL), Romanian (RO), Spanish (ES), Ukrainian (UK) — 1,650 localized Q&As.
+- **Version:** `1.5.0`
+- **Content:**
+  - 275 CITB HS&E style questions (55 × 5 core construction safety topics)
+  - 50-question timed mock exams
+  - 20 UK BS EN ISO 7010 construction safety signs visual reference guide
+- **Pricing:** Direct Google Play Billing — `£2.99/week` (3-day free trial), `£6.49/month`, `£12.99` one-time lifetime unlock.
+- **Government Disclaimer:** Independent study application. Does not represent HSE, CITB, CSCS, or any UK government agency. Official references: https://www.hse.gov.uk/construction/ , https://www.citb.co.uk/ , https://www.cscs.uk.com/ .
+
+---
+
+## 5. Additional Products
+- **AtamaCep (`com.lunavor.atamacep`):** https://www.lunavor.com.tr/atamacep/ — Independent Turkish KPSS & public job notification app.
+- **Takasso:** https://takasso.com.tr/ — Second-hand marketplace app and web platform.
+- **KPSS Coğrafya - Haritalarla:** https://play.google.com/store/apps/details?id=com.kpsscografya.egitim
+- **Delivery Rush:** https://play.google.com/store/apps/details?id=com.deliveryrush.game
+- **KnoWay:** https://play.google.com/store/apps/details?id=com.chillstudio.knoway
