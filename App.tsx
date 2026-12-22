@@ -591,6 +591,151 @@ function HeroCatalogDeck() {
   );
 }
 
+function HeroCanvas() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let rafId = 0;
+    let visible = true;
+    const mouse = { x: -9999, y: -9999 };
+    const COUNT = window.innerWidth < 768 ? 22 : 44;
+
+    const particles = Array.from({ length: COUNT }, (_, i) => ({
+      x: Math.random(),
+      y: Math.random(),
+      vx: (Math.random() - 0.5) * 0.00028,
+      vy: (Math.random() - 0.5) * 0.00028,
+      r: 1.2 + Math.random() * 1.8,
+      hue: i % 3 === 0 ? '94, 234, 212' : i % 3 === 1 ? '122, 162, 255' : '192, 132, 252',
+    }));
+
+    const resize = () => {
+      const rect = canvas.parentElement?.getBoundingClientRect();
+      width = rect ? rect.width : window.innerWidth;
+      height = rect ? rect.height : window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+
+    const onMove = (e: MouseEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    };
+    const onLeave = () => { mouse.x = -9999; mouse.y = -9999; };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible && !rafId) rafId = window.requestAnimationFrame(tick);
+      },
+      { threshold: 0.01 },
+    );
+    io.observe(canvas);
+
+    const tick = () => {
+      if (!visible) { rafId = 0; return; }
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > 1) p.vx *= -1;
+        if (p.y < 0 || p.y > 1) p.vy *= -1;
+
+        const px = p.x * width;
+        const py = p.y * height;
+
+        // Subtle mouse link
+        const mdx = px - mouse.x;
+        const mdy = py - mouse.y;
+        const md = Math.hypot(mdx, mdy);
+        if (md < 170) {
+          ctx.strokeStyle = `rgba(156, 239, 255, ${(1 - md / 170) * 0.28})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.stroke();
+        }
+
+        // Particle-to-particle constellation lines
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const qx = q.x * width;
+          const qy = q.y * height;
+          const dist = Math.hypot(px - qx, py - qy);
+          if (dist < 135) {
+            ctx.strokeStyle = `rgba(148, 197, 255, ${(1 - dist / 135) * 0.14})`;
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(qx, qy);
+            ctx.stroke();
+          }
+        }
+
+        ctx.fillStyle = `rgba(${p.hue}, 0.72)`;
+        ctx.beginPath();
+        ctx.arc(px, py, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    window.addEventListener('resize', resize, { passive: true });
+    canvas.parentElement?.addEventListener('mousemove', onMove, { passive: true });
+    canvas.parentElement?.addEventListener('mouseleave', onLeave, { passive: true });
+    rafId = window.requestAnimationFrame(tick);
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      io.disconnect();
+      window.removeEventListener('resize', resize);
+      canvas.parentElement?.removeEventListener('mousemove', onMove);
+      canvas.parentElement?.removeEventListener('mouseleave', onLeave);
+    };
+  }, []);
+
+  return <canvas ref={canvasRef} className="hero-canvas" aria-hidden="true" />;
+}
+
+function useCountUp(target: number, duration = 1150) {
+  const [value, setValue] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setValue(target);
+      return;
+    }
+    const start = performance.now();
+    let rafId = 0;
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setValue(Math.round(target * eased));
+      if (t < 1) rafId = window.requestAnimationFrame(step);
+    };
+    rafId = window.requestAnimationFrame(step);
+    return () => { if (rafId) window.cancelAnimationFrame(rafId); };
+  }, [target, duration]);
+  return value;
+}
+
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <p className="eyebrow">
@@ -603,12 +748,19 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
   const [heroWordIndex, setHeroWordIndex] = useState(0);
   const [productFilter, setProductFilter] = useState<ProductFilter>('all');
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
   const [formStatus, setFormStatus] = useState<FormStatus>('idle');
   const scrollBarRef = useRef<HTMLDivElement>(null);
   const siteRootRef = useRef<HTMLDivElement>(null);
+  const auraRef = useRef<HTMLDivElement>(null);
+
+  const countApps = useCountUp(9, 950);
+  const countLangs = useCountUp(6, 1050);
+  const countMarkets = useCountUp(4, 1100);
+  const countQuestions = useCountUp(1210, 1400);
 
   useEffect(() => {
     let rafId = 0;
@@ -627,6 +779,7 @@ function App() {
         if (siteRootRef.current) {
           const p = Math.min(y * 0.12, 72);
           siteRootRef.current.style.setProperty('--hero-parallax', `${p.toFixed(1)}px`);
+          siteRootRef.current.style.setProperty('--scroll-shift', `${y.toFixed(0)}px`);
         }
       });
     };
@@ -636,6 +789,48 @@ function App() {
       window.removeEventListener('scroll', onScroll);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
+  }, []);
+
+  // Trailing ambient cursor aura (desktop only, zero React re-renders)
+  useEffect(() => {
+    if (window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
+    const aura = auraRef.current;
+    if (!aura) return;
+    let tx = window.innerWidth * 0.5;
+    let ty = window.innerHeight * 0.35;
+    let cx = tx;
+    let cy = ty;
+    let rafId = 0;
+    const onMove = (e: MouseEvent) => { tx = e.clientX; ty = e.clientY; };
+    const loop = () => {
+      cx += (tx - cx) * 0.1;
+      cy += (ty - cy) * 0.1;
+      aura.style.transform = `translate3d(${(cx - 260).toFixed(1)}px, ${(cy - 260).toFixed(1)}px, 0)`;
+      rafId = window.requestAnimationFrame(loop);
+    };
+    window.addEventListener('mousemove', onMove, { passive: true });
+    rafId = window.requestAnimationFrame(loop);
+    return () => {
+      window.removeEventListener('mousemove', onMove);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  // Scroll-spy active nav link
+  useEffect(() => {
+    const ids = ['services', 'mobile-products', 'work', 'process', 'contact'];
+    const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    if (!els.length || !('IntersectionObserver' in window)) return;
+    const spy = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        }
+      },
+      { rootMargin: '-38% 0px -52% 0px', threshold: 0.01 },
+    );
+    els.forEach((el) => spy.observe(el));
+    return () => spy.disconnect();
   }, []);
 
   useEffect(() => {
@@ -697,6 +892,7 @@ function App() {
 
   return (
     <div className="lunavor-site" ref={siteRootRef}>
+      <div className="cursor-aura" ref={auraRef} aria-hidden="true" />
       <div className="scroll-progress" ref={scrollBarRef} aria-hidden="true" />
       <a className="skip-link" href="#main-content">İçeriğe geç</a>
 
@@ -707,7 +903,13 @@ function App() {
 
         <nav className="desktop-nav" aria-label="Ana menü">
           {navItems.map((item) => (
-            <a key={item.href} href={item.href}>{item.label}</a>
+            <a
+              key={item.href}
+              href={item.href}
+              className={activeSection && item.href === `#${activeSection}` ? 'is-active' : undefined}
+            >
+              {item.label}
+            </a>
           ))}
         </nav>
 
@@ -737,6 +939,7 @@ function App() {
 
       <main id="main-content">
         <section id="top" className="hero section-frame">
+          <HeroCanvas />
           <div className="hero__grid" aria-hidden="true" />
           <div className="hero__glow hero__glow--one" aria-hidden="true" />
           <div className="hero__glow hero__glow--two" aria-hidden="true" />
@@ -758,9 +961,10 @@ function App() {
               <a className="button button--ghost" href="#mobile-products">Mobil ürünlerimizi gör <ChevronRight size={17} /></a>
             </div>
             <div className="hero__stats" aria-label="Lunavor özet metrikleri">
-              <div><strong>9+</strong><span>Mobil ürün</span></div>
-              <div><strong>6 Dil</strong><span>Global destek</span></div>
-              <div><strong>4 Pazar</strong><span>TR · US · DE · UK</span></div>
+              <div><strong>{countApps}+</strong><span>Mobil ürün</span></div>
+              <div><strong>{countLangs} Dil</strong><span>Global destek</span></div>
+              <div><strong>{countMarkets} Pazar</strong><span>TR · US · DE · UK</span></div>
+              <div><strong>{countQuestions.toLocaleString('tr-TR')}+</strong><span>Sınav sorusu</span></div>
             </div>
           </div>
 
@@ -769,6 +973,15 @@ function App() {
           </div>
 
           <a className="hero__scroll" href="#services"><span>Keşfet</span><span className="hero__scroll-line" /></a>
+        </section>
+
+        <section id="kinetic-ribbon" className="kinetic-ribbon" aria-hidden="true">
+          <div className="kinetic-ribbon__row kinetic-ribbon__row--left">
+            <span>LUNAVOR STUDIO <i>✦</i> MOBİL ÜRÜNLER <i>✦</i> GLOBAL YAYIN <i>✦</i> ÖZEL YAZILIM <i>✦</i> LUNAVOR STUDIO <i>✦</i> MOBİL ÜRÜNLER <i>✦</i> GLOBAL YAYIN <i>✦</i> ÖZEL YAZILIM <i>✦</i></span>
+          </div>
+          <div className="kinetic-ribbon__row kinetic-ribbon__row--right">
+            <span>OYSS <i>·</i> ATAMACEP <i>·</i> TAKASSO <i>·</i> CDL PREP <i>·</i> CSCS TEST <i>·</i> EINBÜRGERUNG <i>·</i> DELIVERY RUSH <i>·</i> KNOWAY <i>·</i> OYSS <i>·</i> ATAMACEP <i>·</i> TAKASSO <i>·</i> CDL PREP <i>·</i></span>
+          </div>
         </section>
 
         <section id="studio-pillars" className="pillars-strip" aria-label="Lunavor yaklaşımı">

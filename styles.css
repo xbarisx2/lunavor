@@ -1451,3 +1451,181 @@ body, .lunavor-site { background: #05070b; color: #f5f7fa; }
   .catalog-preview-phone, .catalog-preview-wide, .catalog-preview-pedestal { animation: none !important; }
   .hero__content, .hero__visual, .catalog-deck { transform: none !important; }
 }
+
+/* =========================================================
+   Living $100k Experience: Constellation Canvas, Cursor Aura,
+   Scroll-Scrubbed Kinetic Ribbon, Conic Borders & Floating Nav
+   Logo (.brand, .brand-mark, .brand-name) untouched!
+   ========================================================= */
+
+/* 1. CSS Houdini animated rotating specular conic border */
+@property --border-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes borderSpin {
+  to { --border-angle: 360deg; }
+}
+
+/* 2. Interactive Hero Starlight Canvas */
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+/* 3. Trailing Ambient Cursor Aura (desktop only, pure GPU) */
+.cursor-aura {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(circle, rgba(94, 234, 212, 0.11), rgba(122, 162, 255, 0.06) 38%, transparent 70%);
+  will-change: transform;
+}
+.lunavor-site > main, .lunavor-site > footer { position: relative; z-index: 2; }
+@media (pointer: coarse) { .cursor-aura { display: none; } }
+
+/* 4. Subtle Animated Dot-Grid Field behind Hero */
+.hero__grid {
+  opacity: 0.32;
+  background-image: radial-gradient(rgba(156, 239, 255, 0.28) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse at 50% 45%, black 35%, transparent 80%);
+}
+
+/* 5. Floating Glass Pill Navbar on Scroll + Scroll-Spy Active Link */
+@media (min-width: 901px) {
+  .site-header {
+    transition: top 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                left 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                right 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                border-radius 0.35s ease,
+                background 0.3s ease,
+                box-shadow 0.35s ease,
+                padding 0.3s ease;
+  }
+  .site-header--scrolled {
+    top: 0.85rem;
+    left: clamp(1.5rem, 4vw, 4rem);
+    right: clamp(1.5rem, 4vw, 4rem);
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(6, 10, 17, 0.82);
+    box-shadow: 0 1.4rem 3.5rem rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(156, 239, 255, 0.06) inset;
+    padding: 0.65rem 1.4rem;
+  }
+}
+.desktop-nav a {
+  position: relative;
+  padding: 0.4rem 0.65rem;
+  border-radius: 999px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.desktop-nav a.is-active {
+  color: #9cefff;
+  background: rgba(156, 239, 255, 0.1);
+}
+
+/* 6. Rotating Conic Specular Border on Catalog Deck */
+.catalog-deck {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(155deg, rgba(16, 24, 36, 0.96), rgba(7, 11, 18, 0.98) 72%) padding-box,
+    conic-gradient(from var(--border-angle), rgba(156, 239, 255, 0.16), var(--spotlight-accent), rgba(192, 132, 252, 0.45), rgba(156, 239, 255, 0.12) 60%, var(--spotlight-accent)) border-box;
+  animation: borderSpin 6s linear infinite;
+}
+
+/* 7. Glossy Light-Sweep Sheen on Primary Buttons */
+.button--primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.button--primary::after {
+  position: absolute;
+  inset: -40% auto -40% -60%;
+  width: 45%;
+  content: '';
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  transform: skewX(-22deg) translate3d(0, 0, 0);
+  animation: buttonSweep 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes buttonSweep {
+  0%, 55% { transform: skewX(-22deg) translate3d(0, 0, 0); }
+  100% { transform: skewX(-22deg) translate3d(420%, 0, 0); }
+}
+
+/* 8. 4-Column Hero Stats */
+.hero__stats {
+  grid-template-columns: repeat(4, max-content);
+  gap: 1.4rem 1.85rem;
+}
+@media (max-width: 620px) {
+  .hero__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.4rem; }
+}
+
+/* 9. Scroll-Scrubbed Dual Kinetic Typography Ribbon */
+.kinetic-ribbon {
+  position: relative;
+  overflow: hidden;
+  padding: 2.2rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: radial-gradient(ellipse at 50% 50%, rgba(122, 162, 255, 0.09), transparent 68%), #05080d;
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  user-select: none;
+}
+.kinetic-ribbon__row {
+  display: flex;
+  white-space: nowrap;
+  will-change: transform;
+  font-size: clamp(2.1rem, 4.8vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+.kinetic-ribbon__row span { display: inline-block; padding-right: 1rem; }
+.kinetic-ribbon__row i { font-style: normal; color: #5eead4; margin: 0 0.55rem; }
+.kinetic-ribbon__row--left {
+  color: rgba(245, 247, 250, 0.92);
+  transform: translate3d(calc(var(--scroll-shift, 0px) * -0.32), 0, 0);
+}
+.kinetic-ribbon__row--right {
+  margin-top: 0.35rem;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(156, 239, 255, 0.48);
+  transform: translate3d(calc(var(--scroll-shift, 0px) * 0.28 - 260px), 0, 0);
+}
+.kinetic-ribbon__row--right i { -webkit-text-stroke: 0; color: #c084fc; }
+
+/* 10. Dramatic 3D Editorial Unfold Scroll Reveals */
+[data-reveal] {
+  opacity: 0;
+  transform: perspective(1000px) translate3d(0, 44px, 0) scale(0.96) rotateX(6deg);
+  transition: opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: center bottom;
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: perspective(1000px) translate3d(0, 0, 0) scale(1) rotateX(0deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalog-deck, .button--primary::after { animation: none !important; }
+  .cursor-aura, .hero-canvas { display: none !important; }
+  .kinetic-ribbon__row { transform: none !important; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
