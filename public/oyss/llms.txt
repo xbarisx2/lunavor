@@ -1,0 +1,25 @@
+# OYSS Yazılı Koçum
+
+> Lunavor tarafından geliştirilen, MEB ortak yazılılarına ve açık uçlu sınavlara hazırlık sağlayan %100 ücretsiz Android eğitim uygulaması (`com.lunavor.oysskocum`).
+
+## Temel Bilgiler
+- Geliştirici: Lunavor (`https://www.lunavor.com.tr/`)
+- Paket adı: `com.lunavor.oysskocum`
+- Destek e-posta: `lunavor.app@gmail.com`
+- Resmi sayfa: `https://www.lunavor.com.tr/oyss/`
+- Gizlilik politikası: `https://www.lunavor.com.tr/oyss/privacy.html`
+- Model: %100 ücretsiz (Google AdMob reklam destekli) + tek seferlik reklamsız kullanım seçeneği (`oyss_remove_ads`).
+
+## Özellikler
+- 350 çoktan seçmeli soru
+- 60 MEB rubrikli açık uçlu soru ve öz değerlendirme anahtarı
+- 50 çevirmeli 3D bilgi kartı
+- 45 özet ders notu
+- Pomodoro odak sayacı
+- Takdir / Teşekkür ağırlıklı ortalama hesaplayıcı
+- Karanlık ve açık tema, çevrimdışı kullanım
+- 80+ puan alınan yazılılarda akıllı değerlendirme ve sonuç paylaşımı
+
+## Sorumluluk Reddi
+OYSS Yazılı Koçum bağımsız bir eğitim uygulamasıdır. Hiçbir devlet kurumunu veya Millî Eğitim Bakanlığı'nı (MEB) temsil etmez.
+Resmi kaynaklar: https://odsgm.meb.gov.tr/ , https://www.eba.gov.tr/ , https://www.meb.gov.tr/

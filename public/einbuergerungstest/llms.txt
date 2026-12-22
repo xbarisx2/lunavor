@@ -1,0 +1,20 @@
+# Einbürgerungstest 2027
+
+> Mehrsprachige Lern-App für den Einbürgerungstest und „Leben in Deutschland“ (`com.lunavor.einbuergerung2027`), entwickelt von Lunavor.
+
+## Key Facts
+- Developer: Lunavor (`https://www.lunavor.com.tr/`)
+- Package: `com.lunavor.einbuergerung2027`
+- Support: `lunavor.app@gmail.com`
+- URL: `https://www.lunavor.com.tr/einbuergerungstest/`
+- Privacy: `https://www.lunavor.com.tr/einbuergerungstest/privacy.html`
+
+## Features
+- 275 Fragen inkl. aller 16 Bundesländer (16 × 4)
+- 33-Fragen Prüfungssimulation
+- Sofort-Übersetzung in 6 Sprachen: DE, TR, EN, AR (RTL), UK, RU
+- Direct Google Play Billing (€2.49/wk with 3-day trial, €5.99/mo, €11.99 lifetime)
+
+## Disclaimer
+Unabhängige Lern-App, keine Verbindung zum BAMF oder staatlichen Stellen.
+Offizielle Quelle: https://www.bamf.de/

@@ -1,0 +1,21 @@
+# CDL Prep 2027
+
+> Multi-language US Commercial Driver's License (CDL) preparation app for Android (`com.lunavor.cdlprep2027`) developed by Lunavor.
+
+## Key Facts
+- Developer: Lunavor (`https://www.lunavor.com.tr/`)
+- Package: `com.lunavor.cdlprep2027`
+- Support: `lunavor.app@gmail.com`
+- URL: `https://www.lunavor.com.tr/cdl-prep/`
+- Privacy: `https://www.lunavor.com.tr/cdl-prep/privacy.html`
+
+## Features
+- 250 FMCSA-aligned practice questions (General Knowledge, Air Brakes, Combination, HazMat, Pre-Trip)
+- 1-tap instant translation in 6 languages: English, Spanish, Turkish, Ukrainian, Russian, Polish
+- Pre-Trip inspection checklist
+- Timed mock exams & instant explanations
+- Direct Google Play Billing ($3.99/wk with 3-day trial, $9.99/mo, $19.99 lifetime)
+
+## Disclaimer
+CDL Prep 2027 is an independent study tool and does not represent FMCSA, DOT, or any state DMV.
+Official source: https://www.fmcsa.dot.gov/registration/commercial-drivers-license

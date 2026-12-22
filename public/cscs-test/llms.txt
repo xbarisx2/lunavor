@@ -1,0 +1,21 @@
+# CSCS Test 2027
+
+> Multi-language UK CITB HS&E construction safety test preparation app (`com.lunavor.cscspass`) developed by Lunavor.
+
+## Key Facts
+- Developer: Lunavor (`https://www.lunavor.com.tr/`)
+- Package: `com.lunavor.cscspass`
+- Support: `lunavor.app@gmail.com`
+- URL: `https://www.lunavor.com.tr/cscs-test/`
+- Privacy: `https://www.lunavor.com.tr/cscs-test/privacy.html`
+
+## Features
+- 275 HS&E practice questions (55 × 5 core topics)
+- 50-question timed mock exams
+- 20 BS EN ISO 7010 UK safety signs guide
+- 1-tap instant translation in 6 languages: EN, TR, PL, RO, ES, UK
+- Direct Google Play Billing (£2.99/wk with 3-day trial, £6.49/mo, £12.99 lifetime)
+
+## Disclaimer
+CSCS Test 2027 is an independent educational app and does not represent any government agency, HSE, CITB, or CSCS.
+Official sources: https://www.hse.gov.uk/construction/ , https://www.citb.co.uk/ , https://www.cscs.uk.com/

@@ -65,13 +65,105 @@ const atamacep = PROJECTS.find((project) => project.title === 'AtamaCep')!;
 const geography = PROJECTS.find((project) => project.id === 6)!;
 const deliveryRush = PROJECTS.find((project) => project.id === 7)!;
 const knoway = PROJECTS.find((project) => project.id === 8)!;
+const oyss = PROJECTS.find((project) => project.id === 9)!;
+const cdl = PROJECTS.find((project) => project.id === 10)!;
+const einb = PROJECTS.find((project) => project.id === 11)!;
+const cscs = PROJECTS.find((project) => project.id === 12)!;
 const featuredProducts = [
   { project: takasso, href: '#takasso', theme: 'takasso', description: 'İkinci el alışveriş', status: 'Yayında' },
   { project: atamacep, href: '/atamacep/', theme: 'atamacep', description: 'KPSS ve kamu ilanları', status: 'Yayında' },
   { project: geography, href: '#kpss-cografya', theme: 'geography', description: 'Haritalarla öğren', status: 'Yayında' },
   { project: deliveryRush, href: '#delivery-rush', theme: 'delivery', description: 'Şehrin ritmini yakala', status: 'Yayında' },
   { project: knoway, href: '#knoway', theme: 'knoway', description: 'Hatırla. Yolunu bul.', status: 'Yayında' },
+  { project: oyss, href: '/oyss/', theme: 'oyss', description: 'MEB yazılı & açık uçlu', status: 'Kapalı test' },
+  { project: cdl, href: '/cdl-prep/', theme: 'cdl', description: 'ABD CDL sınavı · 6 dil', status: 'Kapalı test' },
+  { project: einb, href: '/einbuergerungstest/', theme: 'einb', description: 'Almanya vatandaşlık · 6 dil', status: 'Kapalı test' },
+  { project: cscs, href: '/cscs-test/', theme: 'cscs', description: 'UK şantiye güvenliği · 6 dil', status: 'Kapalı test' },
 ];
+
+function ExamPortfolioVisual({
+  className,
+  iconUrl,
+  brand,
+  eyebrow,
+  titleTop,
+  titleBottom,
+  topics,
+}: {
+  className: string;
+  iconUrl: string;
+  brand: string;
+  eyebrow: string;
+  titleTop: string;
+  titleBottom: string;
+  topics: string[];
+}) {
+  return (
+    <div className={`exam-card-art ${className}`}>
+      <div className="exam-card-art__pattern" aria-hidden="true" />
+      <div className="app-card-brand"><img src={iconUrl} alt={`${brand} resmî uygulama simgesi`} width="48" height="48" loading="lazy" decoding="async" /><span>{brand}</span></div>
+      <div className="exam-card-art__copy"><span>{eyebrow}</span><strong>{titleTop}<br /><em>{titleBottom}</em></strong></div>
+      <img className="exam-card-art__icon" src={iconUrl} alt={`${brand} uygulama logosu`} width="240" height="240" loading="lazy" decoding="async" />
+      <div className="exam-card-art__topics">{topics.map((topic) => <span key={topic}>{topic}</span>)}</div>
+    </div>
+  );
+}
+
+function OyssPortfolioVisual() {
+  return (
+    <ExamPortfolioVisual
+      className="oyss-card-art"
+      iconUrl={oyss.imageUrl}
+      brand="OYSS Yazılı Koçum"
+      eyebrow="MEB 2027 · %100 Ücretsiz"
+      titleTop="Yazılıya hazırlan."
+      titleBottom="Açık uçlu çöz."
+      topics={['410+ Soru', 'Bilgi Kartları', 'Pomodoro']}
+    />
+  );
+}
+
+function CdlPortfolioVisual() {
+  return (
+    <ExamPortfolioVisual
+      className="cdl-card-art"
+      iconUrl={cdl.imageUrl}
+      brand="CDL Prep 2027"
+      eyebrow="US FMCSA · 6 Languages"
+      titleTop="Pass CDL."
+      titleBottom="In your language."
+      topics={['250 Questions', 'Pre-Trip', '1-Tap Translate']}
+    />
+  );
+}
+
+function EinbuergerungPortfolioVisual() {
+  return (
+    <ExamPortfolioVisual
+      className="einb-card-art"
+      iconUrl={einb.imageUrl}
+      brand="Einbürgerungstest 2027"
+      eyebrow="BAMF · 16 Bundesländer"
+      titleTop="Sicher bestehen."
+      titleBottom="In 6 Sprachen."
+      topics={['275 Fragen', '16 Länder', 'DE · TR · AR']}
+    />
+  );
+}
+
+function CscsPortfolioVisual() {
+  return (
+    <ExamPortfolioVisual
+      className="cscs-card-art"
+      iconUrl={cscs.imageUrl}
+      brand="CSCS Test 2027"
+      eyebrow="UK CITB HS&E · 6 Languages"
+      titleTop="Get site ready."
+      titleBottom="Pass first time."
+      topics={['275 Questions', '20 UK Signs', 'Timed Mocks']}
+    />
+  );
+}
 
 function KnoWayPortfolioVisual() {
   return (
@@ -253,7 +345,7 @@ function App() {
             <div className="hero__meta"><span>01 / 05</span><span>Fikirden yayına</span></div>
           </div>
 
-          <div className="hero__visual" aria-label="Lunavor’un mobil ürünleri: Takasso, AtamaCep, KPSS Coğrafya, Delivery Rush ve KnoWay">
+          <div className="hero__visual" aria-label="Lunavor’un mobil ürünleri: Takasso, AtamaCep, KPSS Coğrafya, Delivery Rush, KnoWay, OYSS Yazılı Koçum, CDL Prep 2027, Einbürgerungstest 2027 ve CSCS Test 2027">
             <div id="product-showcase" className="product-showcase">
               <div className="product-showcase__chrome" aria-hidden="true"><span /><span /><span /><small>Lunavor · Ürün koleksiyonu</small></div>
               <div className="product-showcase__heading"><div><span className="product-showcase__eyebrow">LUNAVOR MOBİL ÜRÜNLERİ</span><h2>Kendi fikirlerimiz.<br /><em>Gerçek ürünler.</em></h2></div></div>
@@ -301,7 +393,7 @@ function App() {
         </section>
 
         <section id="mobile-products" className="mobile-projects section-frame" aria-labelledby="mobile-projects-title">
-          <div className="mobile-projects__heading"><div><Eyebrow>03 / LUNAVOR MOBİL ÜRÜNLERİ</Eyebrow><h2 id="mobile-projects-title">Kendi ürünlerimiz.<br /><em>Farklı dünyalar.</em></h2></div><p>Takasso, AtamaCep, KPSS Coğrafya, Delivery Rush ve KnoWay. Alışveriş, kariyer, eğitim ve oyun için geliştirdiğimiz bağımsız mobil ürünler.</p></div>
+          <div className="mobile-projects__heading"><div><Eyebrow>03 / LUNAVOR MOBİL ÜRÜNLERİ</Eyebrow><h2 id="mobile-projects-title">Kendi ürünlerimiz.<br /><em>Farklı dünyalar.</em></h2></div><p>Alışveriş, kariyer, oyun ve Türkiye’den global pazarlara uzanan 2027 sınav hazırlık uygulamaları. Lunavor çatısı altında geliştirilen 9 bağımsız mobil ürün.</p></div>
           <div className="mobile-projects__grid">
             <article id="takasso" className="mobile-project mobile-project--takasso" aria-labelledby="takasso-title">
               <div className="mobile-project__art"><TakassoPortfolioVisual /></div>
@@ -322,6 +414,22 @@ function App() {
             <article id="knoway" className="mobile-project mobile-project--knoway" aria-labelledby="knoway-title">
               <div className="mobile-project__art"><KnoWayPortfolioVisual /></div>
               <div className="mobile-project__body"><div className="mobile-project__meta"><span>Mobil oyun · Hafıza ve bulmaca</span><b>Yayında</b></div><h3 id="knoway-title">KnoWay</h3><p>Hafızanı test et, dizileri hatırla ve astronotunla engelleri aş. Minimalist bir dünyada dikkat, hatırlama ve koşuyu bir araya getiren mobil bulmaca oyunumuz.</p><div className="tag-row"><span>Hafıza oyunu</span><span>Android</span></div><a className="text-link" href={knoway.url} target="_blank" rel="noopener noreferrer" aria-label={knoway.linkLabel}>Google Play’de incele <ArrowUpRight size={17} /></a></div>
+            </article>
+            <article id="oyss" className="mobile-project mobile-project--oyss" aria-labelledby="oyss-title">
+              <div className="mobile-project__art"><OyssPortfolioVisual /></div>
+              <div className="mobile-project__body"><div className="mobile-project__meta"><span>MEB yazılı ve açık uçlu hazırlık</span><b>Kapalı test</b></div><h3 id="oyss-title">OYSS Yazılı Koçum</h3><p>350 test, 60 MEB rubrikli açık uçlu soru, 50 bilgi kartı, 45 ders özeti, Pomodoro sayacı ve Takdir/Teşekkür hesaplayıcı. %100 ücretsiz eğitim uygulaması.</p><div className="tag-row"><span>Ücretsiz + AdMob</span><span>Android</span></div><a className="text-link" href="/oyss/">OYSS’yi keşfet <ArrowUpRight size={17} /></a> <a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.oysskocum" target="_blank" rel="noopener noreferrer">Google Play’de incele <ArrowUpRight size={17} /></a></div>
+            </article>
+            <article id="cdl-prep" className="mobile-project mobile-project--cdl" aria-labelledby="cdl-title">
+              <div className="mobile-project__art"><CdlPortfolioVisual /></div>
+              <div className="mobile-project__body"><div className="mobile-project__meta"><span>ABD ticari ehliyet · 6 dil</span><b>Kapalı test</b></div><h3 id="cdl-title">CDL Prep 2027</h3><p>FMCSA uyumlu 250 soru, tek dokunuşla 6 dilde anında çeviri (EN, ES, TR, UK, RU, PL), Pre-Trip kontrol rehberi ve zamanlı deneme sınavları.</p><div className="tag-row"><span>6 Dil</span><span>Android</span></div><a className="text-link" href="/cdl-prep/">CDL Prep’i keşfet <ArrowUpRight size={17} /></a> <a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.cdlprep2027" target="_blank" rel="noopener noreferrer">Google Play’de incele <ArrowUpRight size={17} /></a></div>
+            </article>
+            <article id="einbuergerungstest" className="mobile-project mobile-project--einb" aria-labelledby="einb-title">
+              <div className="mobile-project__art"><EinbuergerungPortfolioVisual /></div>
+              <div className="mobile-project__body"><div className="mobile-project__meta"><span>Almanya vatandaşlık sınavı · 6 dil</span><b>Kapalı test</b></div><h3 id="einb-title">Einbürgerungstest 2027</h3><p>16 eyalet dahil 275 soru, 33 soruluk sınav simülasyonu ve 6 dilde (DE, TR, EN, AR RTL, UK, RU) anında çeviri ile Almanya vatandaşlık sınavına hazırlan.</p><div className="tag-row"><span>16 Bundesländer</span><span>Android</span></div><a className="text-link" href="/einbuergerungstest/">Einbürgerungstest’i keşfet <ArrowUpRight size={17} /></a> <a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.einbuergerung2027" target="_blank" rel="noopener noreferrer">Google Play’de incele <ArrowUpRight size={17} /></a></div>
+            </article>
+            <article id="cscs-test" className="mobile-project mobile-project--cscs" aria-labelledby="cscs-title">
+              <div className="mobile-project__art"><CscsPortfolioVisual /></div>
+              <div className="mobile-project__body"><div className="mobile-project__meta"><span>İngiltere şantiye güvenliği · 6 dil</span><b>Kapalı test</b></div><h3 id="cscs-title">CSCS Test 2027</h3><p>275 CITB HS&E sorusu, 50 soruluk zamanlı denemeler, 20 BS EN ISO 7010 güvenlik levhası ve 6 dilde (EN, TR, PL, RO, ES, UK) anında çeviri.</p><div className="tag-row"><span>6 Dil</span><span>Android</span></div><a className="text-link" href="/cscs-test/">CSCS Test’i keşfet <ArrowUpRight size={17} /></a> <a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.cscspass" target="_blank" rel="noopener noreferrer">Google Play’de incele <ArrowUpRight size={17} /></a></div>
             </article>
           </div>
         </section>
