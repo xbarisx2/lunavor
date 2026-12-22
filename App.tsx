@@ -11,6 +11,8 @@ import {
   Instagram,
   Mail,
   Menu,
+  Play,
+  Search,
   Send,
   ShieldCheck,
   Smartphone,
@@ -532,6 +534,8 @@ function HeroCatalogDeck() {
                 href={active.href}
                 target={active.external ? '_blank' : undefined}
                 rel={active.external ? 'noopener noreferrer' : undefined}
+                onMouseMove={handleMagneticMove}
+                onMouseLeave={handleMagneticLeave}
               >
                 {active.cta} <ArrowUpRight size={16} />
               </a>
@@ -592,15 +596,193 @@ function HeroCatalogDeck() {
 }
 
 const BENTO_LANGS = [
-  { code: 'TR', name: 'Türkçe' },
-  { code: 'EN', name: 'English' },
-  { code: 'DE', name: 'Deutsch' },
-  { code: 'ES', name: 'Español' },
-  { code: 'AR', name: 'العربية · RTL' },
-  { code: 'UK', name: 'Українська' },
-  { code: 'RU', name: 'Русский' },
-  { code: 'PL', name: 'Polski' },
+  { code: 'TR', name: 'Türkçe', dir: 'ltr', sample: 'Sınavına kendi dilinde hazırlan — tek tıkla anında çeviri.' },
+  { code: 'EN', name: 'English', dir: 'ltr', sample: 'Prepare for your exam in your own language — 1-tap instant translation.' },
+  { code: 'DE', name: 'Deutsch', dir: 'ltr', sample: 'Bereite dich in deiner Sprache vor — Sofort-Übersetzung mit einem Tipp.' },
+  { code: 'ES', name: 'Español', dir: 'ltr', sample: 'Prepárate para tu examen en tu idioma — traducción instantánea.' },
+  { code: 'AR', name: 'العربية · RTL', dir: 'rtl', sample: 'استعد لامتحانك بلغتك الأم — ترجمة فورية بضغطة واحدة.' },
+  { code: 'UK', name: 'Українська', dir: 'ltr', sample: 'Готуйтеся до іспиту рідною мовою — миттєвий переклад.' },
+  { code: 'RU', name: 'Русский', dir: 'ltr', sample: 'Готовьтесь к экзамену на родном языке — перевод в один клик.' },
+  { code: 'PL', name: 'Polski', dir: 'ltr', sample: 'Przygotuj się do egzaminu w swoim języku — szybkie tłumaczenie.' },
 ];
+
+const COMMAND_ITEMS = [
+  { label: 'Takasso', group: 'Mobil Ürünler', desc: 'İkinci el pazar yeri · Mobil & Web', href: 'https://takasso.com.tr/', external: true, badge: 'Yayında' },
+  { label: 'AtamaCep', group: 'Mobil Ürünler', desc: 'KPSS ve kamu ilan takibi', href: '/atamacep/', external: false, badge: 'Yayında' },
+  { label: 'OYSS Yazılı Koçum', group: 'Mobil Ürünler', desc: 'MEB açık uçlu yazılı & test · %100 Ücretsiz', href: '/oyss/', external: false, badge: 'Kapalı test' },
+  { label: 'CDL Prep 2027', group: 'Mobil Ürünler', desc: 'ABD ticari ehliyet · 6 dil', href: '/cdl-prep/', external: false, badge: 'Kapalı test' },
+  { label: 'Einbürgerungstest 2027', group: 'Mobil Ürünler', desc: 'Almanya vatandaşlık sınavı · 16 eyalet', href: '/einbuergerungstest/', external: false, badge: 'Kapalı test' },
+  { label: 'CSCS Test 2027', group: 'Mobil Ürünler', desc: 'İngiltere şantiye güvenliği · 20 levha', href: '/cscs-test/', external: false, badge: 'Kapalı test' },
+  { label: 'KPSS Coğrafya', group: 'Mobil Ürünler', desc: 'İnteraktif Türkiye haritaları', href: '#kpss-cografya', external: false, badge: 'Yayında' },
+  { label: 'Delivery Rush', group: 'Mobil Ürünler', desc: 'Motosiklet & kurye oyunu', href: '#delivery-rush', external: false, badge: 'Yayında' },
+  { label: 'KnoWay', group: 'Mobil Ürünler', desc: 'Hafıza & bulmaca oyunu', href: '#knoway', external: false, badge: 'Yayında' },
+  { label: 'Web Sitesi Geliştirme', group: 'Hizmetler', desc: '120fps web, SEO & GEO altyapısı', href: '/web-sitesi/', external: false, badge: 'Hizmet' },
+  { label: 'Mobil Uygulama Geliştirme', group: 'Hizmetler', desc: 'Flutter, Play Billing & AdMob', href: '/mobil-uygulama/', external: false, badge: 'Hizmet' },
+  { label: 'Özel Yazılım & Otomasyon', group: 'Hizmetler', desc: 'Yönetim panelleri & Play API yayın hattı', href: '/yazilim-gelistirme/', external: false, badge: 'Hizmet' },
+  { label: 'WhatsApp ile Proje Konuş', group: 'İletişim', desc: 'Hızlı görüşme başlat', href: WHATSAPP_LINK, external: true, badge: 'Canlı' },
+  { label: 'E-posta Gönder', group: 'İletişim', desc: CONTACT_EMAIL, href: EMAIL_LINK, external: false, badge: 'Mail' },
+];
+
+const handleMagneticMove = (event: React.MouseEvent<HTMLElement>) => {
+  if (window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
+  const el = event.currentTarget;
+  const rect = el.getBoundingClientRect();
+  const dx = (event.clientX - (rect.left + rect.width / 2)) * 0.22;
+  const dy = (event.clientY - (rect.top + rect.height / 2)) * 0.22;
+  el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+};
+
+const handleMagneticLeave = (event: React.MouseEvent<HTMLElement>) => {
+  event.currentTarget.style.transform = '';
+};
+
+const TERMINAL_STEPS = [
+  { text: '$ lunavor deploy --all --track=alpha', cls: '' },
+  { text: '› building signed appbundles (0 errors)...', cls: 'is-dim' },
+  { text: '✓ oyss v2.1.1+9 → alpha [completed]', cls: 'is-ok' },
+  { text: '✓ cdl v1.6.0+7 → alpha [completed]', cls: 'is-ok' },
+  { text: '✓ einb v1.6.0+7 → alpha [completed]', cls: 'is-ok' },
+  { text: '✓ cscs v1.6.0+9 → alpha [completed]', cls: 'is-ok' },
+  { text: '› 4/4 apps live via Play API v3', cls: 'is-pulse' },
+];
+
+function InteractiveDeployTerminal() {
+  const [stepCount, setStepCount] = useState(TERMINAL_STEPS.length);
+  const [running, setRunning] = useState(false);
+
+  const replay = (event: React.MouseEvent) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (running) return;
+    setRunning(true);
+    setStepCount(1);
+    let current = 1;
+    const timer = window.setInterval(() => {
+      current++;
+      setStepCount(current);
+      if (current >= TERMINAL_STEPS.length) {
+        window.clearInterval(timer);
+        setRunning(false);
+      }
+    }, 340);
+  };
+
+  return (
+    <div className="bento-terminal">
+      <div className="bento-terminal__bar">
+        <div className="bento-terminal__dots" aria-hidden="true"><i /><i /><i /></div>
+        <span>deploy.mjs</span>
+        <button type="button" className="bento-run-btn" onClick={replay} disabled={running} aria-label="Dağıtım simülasyonunu çalıştır">
+          <Play size={10} fill="currentColor" aria-hidden="true" /> {running ? 'Çalışıyor…' : 'Çalıştır'}
+        </button>
+      </div>
+      <div className="bento-terminal__lines">
+        {TERMINAL_STEPS.slice(0, stepCount).map((line, i) => (
+          <p key={i} className={line.cls}>
+            {line.text}
+            {i === stepCount - 1 && <span className="bento-cursor">_</span>}
+          </p>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const [query, setQuery] = useState('');
+  const [selected, setSelected] = useState(0);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const filtered = COMMAND_ITEMS.filter((item) => {
+    const q = query.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      item.label.toLowerCase().includes(q) ||
+      item.desc.toLowerCase().includes(q) ||
+      item.group.toLowerCase().includes(q)
+    );
+  });
+
+  useEffect(() => {
+    if (open) {
+      setQuery('');
+      setSelected(0);
+      window.setTimeout(() => inputRef.current?.focus(), 20);
+    }
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { onClose(); return; }
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setSelected((s) => (filtered.length ? (s + 1) % filtered.length : 0));
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setSelected((s) => (filtered.length ? (s - 1 + filtered.length) % filtered.length : 0));
+      } else if (e.key === 'Enter' && filtered[selected]) {
+        e.preventDefault();
+        const item = filtered[selected];
+        if (item.external) window.open(item.href, '_blank', 'noopener,noreferrer');
+        else window.location.href = item.href;
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, filtered, selected, onClose]);
+
+  if (!open) return null;
+
+  return (
+    <div className="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Hızlı komut paleti" onClick={onClose}>
+      <div className="cmd-modal" onClick={(e) => e.stopPropagation()}>
+        <div className="cmd-input-row">
+          <Search size={17} aria-hidden="true" />
+          <input
+            ref={inputRef}
+            className="cmd-input"
+            type="text"
+            placeholder="Uygulama, hizmet veya iletişim ara… (OYSS, CDL, Web)"
+            value={query}
+            onChange={(e) => { setQuery(e.target.value); setSelected(0); }}
+          />
+          <button type="button" className="cmd-esc" onClick={onClose}>ESC</button>
+        </div>
+        <div className="cmd-list" role="listbox">
+          {filtered.length === 0 ? (
+            <p className="cmd-empty">Sonuç bulunamadı.</p>
+          ) : (
+            filtered.map((item, idx) => (
+              <a
+                key={item.label}
+                href={item.href}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+                className={`cmd-item ${idx === selected ? 'cmd-item--active' : ''}`}
+                onMouseEnter={() => setSelected(idx)}
+                onClick={onClose}
+              >
+                <div className="cmd-item__copy">
+                  <strong>{item.label}</strong>
+                  <span>{item.desc}</span>
+                </div>
+                <span className="cmd-item__badge">{item.badge}</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            ))
+          )}
+        </div>
+        <div className="cmd-footer">
+          <span>↑↓ gezin</span>
+          <span>↵ aç</span>
+          <span>ESC kapat</span>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 const getCleanDomain = (url: string) => {
   try {
@@ -626,6 +808,7 @@ function HeroCanvas() {
     let rafId = 0;
     let tabVisible = !document.hidden;
     const mouse = { x: -9999, y: -9999 };
+    const ripples: { x: number; y: number; r: number; alpha: number; hue: string }[] = [];
     const COUNT = window.innerWidth < 768 ? 26 : 52;
 
     const particles = Array.from({ length: COUNT }, (_, i) => ({
@@ -653,6 +836,21 @@ function HeroCanvas() {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
     };
+    const onPointerDown = (e: PointerEvent) => {
+      const hue = ripples.length % 2 === 0 ? '94, 234, 212' : '192, 132, 252';
+      ripples.push({ x: e.clientX, y: e.clientY, r: 8, alpha: 0.55, hue });
+      // Gently push nearby particles outward
+      for (const p of particles) {
+        const dx = p.x * width - e.clientX;
+        const dy = p.y * height - e.clientY;
+        const d = Math.hypot(dx, dy);
+        if (d > 1 && d < 220) {
+          const force = (1 - d / 220) * 0.0014;
+          p.vx += (dx / d) * force;
+          p.vy += (dy / d) * force;
+        }
+      }
+    };
     const onLeave = () => { mouse.x = -9999; mouse.y = -9999; };
     const onVis = () => {
       tabVisible = !document.hidden;
@@ -663,8 +861,24 @@ function HeroCanvas() {
       if (!tabVisible) { rafId = 0; return; }
       ctx.clearRect(0, 0, width, height);
 
+      // Draw expanding click ripples
+      for (let k = ripples.length - 1; k >= 0; k--) {
+        const rp = ripples[k];
+        rp.r += 5.2;
+        rp.alpha *= 0.945;
+        if (rp.alpha < 0.02) { ripples.splice(k, 1); continue; }
+        ctx.strokeStyle = `rgba(${rp.hue}, ${rp.alpha.toFixed(3)})`;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
+        // Gentle velocity damping back to ambient drift
+        const speed = Math.hypot(p.vx, p.vy);
+        if (speed > 0.00055) { p.vx *= 0.97; p.vy *= 0.97; }
         p.x += p.vx;
         p.y += p.vy;
         if (p.x < 0 || p.x > 1) p.vx *= -1;
@@ -710,6 +924,7 @@ function HeroCanvas() {
 
     window.addEventListener('resize', resize, { passive: true });
     window.addEventListener('mousemove', onMove, { passive: true });
+    window.addEventListener('pointerdown', onPointerDown, { passive: true });
     window.addEventListener('mouseout', onLeave, { passive: true });
     document.addEventListener('visibilitychange', onVis);
     rafId = window.requestAnimationFrame(tick);
@@ -718,6 +933,7 @@ function HeroCanvas() {
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('mouseout', onLeave);
       document.removeEventListener('visibilitychange', onVis);
     };
@@ -758,6 +974,8 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const [activeLangCode, setActiveLangCode] = useState('TR');
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('');
   const [heroWordIndex, setHeroWordIndex] = useState(0);
@@ -825,6 +1043,18 @@ function App() {
       window.removeEventListener('mousemove', onMove);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
+  }, []);
+
+  // Global Cmd+K / Ctrl+K shortcut for Command Palette
+  useEffect(() => {
+    const onShortcut = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCmdOpen((open) => !open);
+      }
+    };
+    window.addEventListener('keydown', onShortcut);
+    return () => window.removeEventListener('keydown', onShortcut);
   }, []);
 
   // Scroll-spy active nav link
@@ -926,13 +1156,18 @@ function App() {
         </nav>
 
         <div className="site-header__actions">
+          <button type="button" className="cmd-trigger" onClick={() => setCmdOpen(true)} aria-label="Hızlı arama aç (Ctrl+K)">
+            <Search size={13} aria-hidden="true" />
+            <span>Ara</span>
+            <kbd>⌘K</kbd>
+          </button>
           <a className="icon-link" href={INSTAGRAM_LINK} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
             <Instagram size={17} strokeWidth={1.7} />
           </a>
           <a className="icon-link" href={EMAIL_LINK} aria-label="E-posta gönder">
             <Mail size={17} strokeWidth={1.7} />
           </a>
-          <a className="header-cta" href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">Proje konuşalım <ArrowUpRight size={15} /></a>
+          <a className="header-cta" href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" onMouseMove={handleMagneticMove} onMouseLeave={handleMagneticLeave}>Proje konuşalım <ArrowUpRight size={15} /></a>
           <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Menüyü kapat' : 'Menüyü aç'} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
             {menuOpen ? <X size={23} /> : <Menu size={23} />}
           </button>
@@ -951,6 +1186,7 @@ function App() {
 
       <main id="main-content">
         <section id="top" className="hero section-frame">
+          <div className="hero__horizon" aria-hidden="true" />
           <div className="hero__grid" aria-hidden="true" />
           <div className="hero__glow hero__glow--one" aria-hidden="true" />
           <div className="hero__glow hero__glow--two" aria-hidden="true" />
@@ -971,7 +1207,7 @@ function App() {
             </h1>
             <p className="hero__lead">Alışverişten eğitime, kariyerden oyuna kendi mobil ürünlerimizi geliştiriyor; bu deneyimi işletmenize özel web sitelerine ve yazılım çözümlerine taşıyoruz.</p>
             <div className="hero__actions">
-              <a className="button button--primary" href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">Proje konuşalım <ArrowUpRight size={17} /></a>
+              <a className="button button--primary" href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" onMouseMove={handleMagneticMove} onMouseLeave={handleMagneticLeave}>Proje konuşalım <ArrowUpRight size={17} /></a>
               <a className="button button--ghost" href="#mobile-products">Mobil ürünlerimizi gör <ChevronRight size={17} /></a>
             </div>
             <div className="hero__stats" aria-label="Lunavor özet metrikleri">
@@ -1059,13 +1295,7 @@ function App() {
               </div>
               <h3>Özel Yazılım &amp; Yayın Hattı</h3>
               <p>Tek komutla otomatik derleme, test, Play Developer API yayını ve özel yönetim panelleri.</p>
-              <div className="bento-terminal" aria-hidden="true">
-                <div className="bento-terminal__bar"><i /><i /><i /><span>deploy.mjs</span></div>
-                <p><b>$</b> lunavor deploy --all --track=alpha</p>
-                <p className="is-ok">✓ oyss v2.1.1+9 → live [completed]</p>
-                <p className="is-ok">✓ cdl · einb · cscs → live [4/4 OK]</p>
-                <p className="is-pulse">› ready for production<span className="bento-cursor">_</span></p>
-              </div>
+              <InteractiveDeployTerminal />
               <div className="bento-card__link">Yazılım çözümlerini incele <ArrowUpRight size={16} /></div>
             </a>
 
@@ -1075,12 +1305,32 @@ function App() {
                 <span className="bento-card__num">04 / GLOBAL</span>
               </div>
               <h3>8 Dilde Çok Pazarlı Ürün Motoru</h3>
-              <p>Aynı yüksek kaliteli çekirdek mimariyle ABD, Almanya, İngiltere ve Türkiye pazarlarına yerelleştirilmiş sınav ve yardımcı uygulamalar.</p>
-              <div className="bento-langs">
+              <p>Aşağıdan bir dile tıklayarak canlı önizlemeyi gör — Arapça dahil tam RTL destekli çekirdek mimari.</p>
+              <div className="bento-langs" role="group" aria-label="Canlı dil önizleme seçici">
                 {BENTO_LANGS.map((lang) => (
-                  <span key={lang.code}><b>{lang.code}</b>{lang.name}</span>
+                  <button
+                    key={lang.code}
+                    type="button"
+                    className={`bento-lang-pill ${activeLangCode === lang.code ? 'bento-lang-pill--active' : ''}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setActiveLangCode(lang.code);
+                    }}
+                  >
+                    <b>{lang.code}</b>{lang.name}
+                  </button>
                 ))}
               </div>
+              {(() => {
+                const currentLang = BENTO_LANGS.find((l) => l.code === activeLangCode) ?? BENTO_LANGS[0];
+                return (
+                  <div key={currentLang.code} className="bento-lang-preview" dir={currentLang.dir}>
+                    <span>{currentLang.code}</span>
+                    <p>{currentLang.sample}</p>
+                  </div>
+                );
+              })()}
               <div className="bento-card__link">Tüm mobil ürünleri gör <ArrowUpRight size={16} /></div>
             </a>
           </div>
@@ -1231,6 +1481,7 @@ function App() {
         </div>
         <div className="site-footer__bottom"><span>© 2026 Lunavor. Tüm hakları saklıdır.</span><nav className="site-footer__service-links" aria-label="Hizmet sayfaları"><a href="/web-sitesi/">Web</a><a href="/mobil-uygulama/">Mobil</a><a href="/yazilim-gelistirme/">Yazılım</a></nav></div>
       </footer>
+      <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} />
     </div>
   );
 }
