@@ -1235,3 +1235,219 @@ body, .lunavor-site { background: #05070b; color: #f5f7fa; }
   }
   [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+
+/* =========================================================
+   $100k Studio Polish: Fixed Italic Clip, 3D Live Preview
+   Deck, Cursor Specular Sheen, Pillars & Scroll Parallax
+   Logo (.brand, .brand-mark, .brand-name) untouched!
+   ========================================================= */
+
+/* 1. Fix italic clipping on kinetic hero word ("e", "ü", "ğ") */
+.kinetic-slot {
+  display: inline-block;
+  min-height: 1.12em;
+  vertical-align: top;
+  overflow: visible;
+  padding: 0.04em 0.28em 0.14em 0.04em;
+  margin: -0.04em -0.28em -0.14em -0.04em;
+}
+.kinetic-word {
+  padding-right: 0.16em;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+
+/* 2. Hero Scroll Depth Parallax */
+.hero__content {
+  transform: translate3d(0, calc(var(--hero-parallax, 0px) * -0.28), 0);
+  will-change: transform;
+}
+.hero__visual {
+  transform: translate3d(0, calc(var(--hero-parallax, 0px) * 0.24), 0);
+  will-change: transform;
+}
+.hero {
+  grid-template-columns: minmax(0, 0.92fr) minmax(26rem, 1.08fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+}
+
+/* 3. 3D Tilt + Cursor Specular Sheen on Catalog Deck */
+.catalog-deck {
+  max-width: 44rem;
+  transform: perspective(1300px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+  will-change: transform;
+}
+.catalog-deck::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  content: '';
+  background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(156, 239, 255, 0.11), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.catalog-deck:hover::after { opacity: 1; }
+
+/* 2-Column Stage with Real Phone / App Preview */
+.catalog-stage {
+  min-height: 24.5rem;
+  padding: 1.85rem 1.85rem 2.1rem;
+}
+.catalog-stage__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  align-items: center;
+  gap: 1.5rem;
+}
+.catalog-stage__body p { max-width: 30ch; font-size: 0.9rem; }
+.catalog-stage__preview {
+  display: grid;
+  place-items: center;
+  min-height: 18.5rem;
+}
+.catalog-preview-phone {
+  width: 11.4rem;
+  padding: 0.42rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 1.75rem;
+  background: #070a10;
+  box-shadow: 0 1.8rem 3.8rem rgba(0, 0, 0, 0.65), 0 0 2.6rem var(--spotlight-glow);
+  transform: perspective(900px) rotateY(-14deg) rotateX(4deg) translate3d(0, 0, 0);
+  animation: previewFloat 5.5s ease-in-out infinite;
+}
+.catalog-preview-phone img {
+  display: block;
+  width: 100%;
+  height: 18.5rem;
+  border-radius: 1.38rem;
+  object-fit: cover;
+  object-position: top center;
+}
+.catalog-preview-wide {
+  width: 100%;
+  max-width: 15.5rem;
+  padding: 0.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 1.2rem;
+  background: #070a10;
+  box-shadow: 0 1.8rem 3.8rem rgba(0, 0, 0, 0.65), 0 0 2.6rem var(--spotlight-glow);
+  transform: perspective(900px) rotateY(-10deg) rotateX(4deg);
+  animation: previewFloat 5.5s ease-in-out infinite;
+}
+.catalog-preview-wide img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 0.85rem;
+  object-fit: cover;
+}
+.catalog-preview-pedestal {
+  position: relative;
+  display: grid;
+  width: 11.5rem;
+  height: 11.5rem;
+  place-items: center;
+  animation: previewFloat 5.5s ease-in-out infinite;
+}
+.catalog-preview-pedestal__ring {
+  position: absolute;
+  inset: -0.9rem;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  box-shadow: 0 0 3.2rem var(--spotlight-glow) inset;
+}
+.catalog-preview-pedestal img {
+  width: 7.5rem;
+  height: 7.5rem;
+  border-radius: 1.85rem;
+  object-fit: contain;
+  box-shadow: 0 1.5rem 3.5rem rgba(0, 0, 0, 0.6), 0 0 2.5rem var(--spotlight-glow);
+}
+@keyframes previewFloat {
+  0%, 100% { transform: perspective(900px) rotateY(-12deg) rotateX(3deg) translate3d(0, 0, 0); }
+  50% { transform: perspective(900px) rotateY(-8deg) rotateX(1deg) translate3d(0, -8px, 0); }
+}
+
+/* 4. Architectural 4-Column Studio Pillars Strip (replaces marquee) */
+.pillars-strip {
+  position: relative;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, #060a10, #080d14);
+  padding: 0 clamp(1.25rem, 6vw, 6rem);
+}
+.pillars-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 75rem;
+  margin: 0 auto;
+}
+.pillar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 2rem 1.6rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
+}
+.pillar-item:last-child { border-right: 1px solid rgba(255, 255, 255, 0.07); }
+.pillar-item__num {
+  color: #5eead4;
+  font-family: monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.pillar-item strong {
+  color: #f5f7fa;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.pillar-item p {
+  margin: 0;
+  color: #8fa1af;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+/* 5. Cursor-Tracking Specular Glow on Every Bento Card */
+.service-card, .mobile-project, .process-row {
+  position: relative;
+  overflow: hidden;
+}
+.service-card::after, .mobile-project::after, .process-row::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(156, 239, 255, 0.09), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.service-card:hover::after, .mobile-project:hover::after, .process-row:hover::after { opacity: 1; }
+
+@media (max-width: 1080px) {
+  .hero { grid-template-columns: 1fr; gap: 3rem; }
+  .catalog-deck { max-width: 46rem; }
+}
+@media (max-width: 900px) {
+  .pillars-strip__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pillar-item:nth-child(3), .pillar-item:nth-child(4) { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+  .hero__content, .hero__visual { transform: none !important; }
+}
+@media (max-width: 660px) {
+  .catalog-stage__grid { grid-template-columns: 1fr; }
+  .catalog-stage__preview { min-height: auto; padding-top: 0.5rem; }
+  .catalog-preview-phone { width: 9.8rem; animation: none; transform: none; }
+  .catalog-preview-phone img { height: 15.8rem; }
+  .catalog-preview-wide, .catalog-preview-pedestal { animation: none; transform: none; }
+  .pillars-strip__grid { grid-template-columns: 1fr; }
+  .pillar-item { border-left: 0; border-right: 0; border-top: 1px solid rgba(255, 255, 255, 0.07); padding: 1.4rem 0; }
+  .pillar-item:first-child { border-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalog-preview-phone, .catalog-preview-wide, .catalog-preview-pedestal { animation: none !important; }
+  .hero__content, .hero__visual, .catalog-deck { transform: none !important; }
+}
