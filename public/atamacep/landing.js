@@ -7,7 +7,7 @@ for (const button of featureButtons) {
     for (const feature of featureButtons) {
       feature.setAttribute('aria-pressed', String(feature === button));
     }
-    screen.src = '/media/atamacep-web-' + button.dataset.screen + '.webp';
+    screen.src = '/media/atamacep-showcase-' + button.dataset.screen + '.png';
     screen.alt = button.dataset.alt;
     caption.textContent = button.dataset.caption;
   });

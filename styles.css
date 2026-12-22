@@ -2425,3 +2425,68 @@ html { scrollbar-color: rgba(156, 239, 255, 0.3) #05070b; scrollbar-width: thin;
   .qv-backdrop, .qv-modal, .qv-frame-phone img { animation: none !important; }
   .mobile-project, .work-card--browser { transform: none !important; }
 }
+
+/* =========================================================
+   Titanium Hardware Bezel Polish & Catalog Quick-View Pill
+   Logo (.brand, .brand-mark, .brand-name) untouched!
+   ========================================================= */
+
+.qv-frame-phone,
+.catalog-preview-phone {
+  position: relative;
+  border-color: rgba(255, 255, 255, 0.22);
+  background: linear-gradient(145deg, #1b222c 0%, #070a0f 38%, #04060a 100%);
+  box-shadow:
+    0 1.8rem 4.2rem rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+}
+
+.qv-frame-phone::before,
+.catalog-preview-phone::before {
+  content: '';
+  position: absolute;
+  top: 0.72rem;
+  left: 50%;
+  z-index: 3;
+  width: 2.9rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  background: rgba(6, 9, 14, 0.92);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.catalog-preview-phone::before {
+  top: 0.56rem;
+  width: 2.3rem;
+  height: 0.34rem;
+}
+
+.qv-stage {
+  border-color: color-mix(in srgb, var(--qv-accent, #9cefff) 24%, rgba(255, 255, 255, 0.08));
+  background:
+    radial-gradient(ellipse at 50% 42%, color-mix(in srgb, var(--qv-accent, #9cefff) 16%, transparent), transparent 68%),
+    rgba(4, 7, 12, 0.76);
+}
+
+.card-qv-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.56rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: #dce7ef;
+  font-size: 0.68rem;
+  font-weight: 700;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.18s ease;
+}
+
+.card-qv-btn:hover {
+  border-color: rgba(156, 239, 255, 0.55);
+  color: #9cefff;
+  background: rgba(156, 239, 255, 0.09);
+  transform: translateY(-1px);
+}

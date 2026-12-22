@@ -298,9 +298,9 @@ const APP_GALLERIES: Record<number, { playUrl?: string; screens: { src: string; 
   5: {
     playUrl: 'https://play.google.com/store/apps/details?id=com.lunavor.atamacep',
     screens: [
-      { src: '/media/atamacep-web-ilanlar.webp', caption: 'Canlı kamu ilanları & filtreleme' },
-      { src: '/media/atamacep-web-kadro.webp', caption: 'Kadro, bölüm ve şart detayı' },
-      { src: '/media/atamacep-web-bildirimler.webp', caption: 'Anlık atama bildirimleri' },
+      { src: '/media/atamacep-showcase-home.png', caption: 'Ana sayfa, günlük ilan özeti ve Pusuk' },
+      { src: '/media/atamacep-showcase-ilanlar.png', caption: 'Canlı kamu ilanları & akıllı filtreleme' },
+      { src: '/media/atamacep-showcase-bildirimler.png', caption: 'Anlık başvuru ve sınav bildirimleri' },
     ],
   },
   9: {
@@ -490,8 +490,8 @@ const CATALOG_SPOTLIGHTS = [
     href: '/atamacep/',
     external: false,
     iconUrl: '/media/atamacep-icon-512.png',
-    previewUrl: '/media/atamacep-web-ilanlar.webp',
-    previewAlt: 'AtamaCep ilan listesi ekran görüntüsü',
+    previewUrl: '/media/atamacep-showcase-home.png',
+    previewAlt: 'AtamaCep ana sayfa, günlük ilan özeti ve Pusuk arayüzü',
     previewWide: false,
     accent: '#e6ca8d',
     glow: 'rgba(230, 202, 141, 0.24)',
@@ -1299,6 +1299,11 @@ function App() {
   const showCategory = (category: Exclude<ProductFilter, 'all'>) =>
     productFilter === 'all' || productFilter === category;
 
+  const openQuickViewById = (id: number) => {
+    const item = CATALOG_SPOTLIGHTS.find((entry) => entry.id === id);
+    if (item) setQuickViewItem(item);
+  };
+
   const closeMenu = () => setMenuOpen(false);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -1556,7 +1561,7 @@ function App() {
             {showCategory('platform') && (
             <article id="atamacep" className="mobile-project mobile-project--atamacep" aria-labelledby="atamacep-title" data-reveal="" onMouseMove={handleCard3DTilt} onMouseLeave={handleCard3DReset}>
               <div className="mobile-project__art"><AtamaCepPortfolioVisual /></div>
-              <div className="mobile-project__body"><div className="mobile-project__meta"><span>KPSS ve kamu ilan takibi</span><b>Yayında</b></div><h3 id="atamacep-title">AtamaCep</h3><p>AtamaCep, Lunavor’un Android için geliştirdiği bağımsız KPSS ve kamu ilanı takip uygulamasıdır. İlanları filtrele, başvuru koşullarını incele ve son tarihleri takip et.</p><div className="tag-row"><span>Mobil uygulama</span><span>Google Play</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href="/atamacep/">AtamaCep’i keşfet <ArrowUpRight size={15} /></a><a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.atamacep" target="_blank" rel="noopener noreferrer">Google Play <ArrowUpRight size={15} /></a></div></div>
+              <div className="mobile-project__body"><div className="mobile-project__meta"><span>KPSS ve kamu ilan takibi</span><b>Yayında</b></div><h3 id="atamacep-title">AtamaCep</h3><p>AtamaCep, Lunavor’un Android için geliştirdiği bağımsız KPSS ve kamu ilanı takip uygulamasıdır. İlanları filtrele, başvuru koşullarını incele ve son tarihleri takip et.</p><div className="tag-row"><span>Mobil uygulama</span><span>Google Play</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href="/atamacep/">AtamaCep’i keşfet <ArrowUpRight size={15} /></a><button type="button" className="card-qv-btn" onClick={() => openQuickViewById(5)}><Eye size={14} aria-hidden="true" /> Ekranlar</button><a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.atamacep" target="_blank" rel="noopener noreferrer">Google Play <ArrowUpRight size={15} /></a></div></div>
             </article>
             )}
             {showCategory('exam') && (
@@ -1568,7 +1573,7 @@ function App() {
             {showCategory('game') && (
             <article id="delivery-rush" className="mobile-project mobile-project--delivery" aria-labelledby="delivery-title" data-reveal="" onMouseMove={handleCard3DTilt} onMouseLeave={handleCard3DReset}>
               <div className="mobile-project__art"><DeliveryRushPortfolioVisual /></div>
-              <div className="mobile-project__body"><div className="mobile-project__meta"><span>Mobil oyun · Motosiklet ve kurye</span><b>Yayında</b></div><h3 id="delivery-title">Delivery Rush</h3><p>Motosikletinle şehir trafiğini aş, kurye görevlerini tamamla ve motorunu geliştir. Sürüş ile teslimat heyecanını birleştiren mobil oyunumuz.</p><div className="tag-row"><span>Yarış oyunu</span><span>Android</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href={deliveryRush.url} target="_blank" rel="noopener noreferrer" aria-label={deliveryRush.linkLabel}>Google Play’de incele <ArrowUpRight size={15} /></a></div></div>
+              <div className="mobile-project__body"><div className="mobile-project__meta"><span>Mobil oyun · Motosiklet ve kurye</span><b>Yayında</b></div><h3 id="delivery-title">Delivery Rush</h3><p>Motosikletinle şehir trafiğini aş, kurye görevlerini tamamla ve motorunu geliştir. Sürüş ile teslimat heyecanını birleştiren mobil oyunumuz.</p><div className="tag-row"><span>Yarış oyunu</span><span>Android</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href={deliveryRush.url} target="_blank" rel="noopener noreferrer" aria-label={deliveryRush.linkLabel}>Google Play’de incele <ArrowUpRight size={15} /></a><button type="button" className="card-qv-btn" onClick={() => openQuickViewById(7)}><Eye size={14} aria-hidden="true" /> Ekranlar</button></div></div>
             </article>
             )}
             {showCategory('game') && (
@@ -1580,25 +1585,25 @@ function App() {
             {showCategory('exam') && (
             <article id="oyss" className="mobile-project mobile-project--oyss" aria-labelledby="oyss-title" data-reveal="" onMouseMove={handleCard3DTilt} onMouseLeave={handleCard3DReset}>
               <div className="mobile-project__art"><OyssPortfolioVisual /></div>
-              <div className="mobile-project__body"><div className="mobile-project__meta"><span>MEB yazılı ve açık uçlu hazırlık</span><b>Kapalı test</b></div><h3 id="oyss-title">OYSS Yazılı Koçum</h3><p>350 test, 60 MEB rubrikli açık uçlu soru, 50 bilgi kartı, 45 ders özeti, Pomodoro sayacı ve Takdir/Teşekkür hesaplayıcı. %100 ücretsiz eğitim uygulaması.</p><div className="tag-row"><span>Ücretsiz + AdMob</span><span>Android</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href="/oyss/">OYSS’yi keşfet <ArrowUpRight size={15} /></a><a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.oysskocum" target="_blank" rel="noopener noreferrer">Google Play <ArrowUpRight size={15} /></a></div></div>
+              <div className="mobile-project__body"><div className="mobile-project__meta"><span>MEB yazılı ve açık uçlu hazırlık</span><b>Kapalı test</b></div><h3 id="oyss-title">OYSS Yazılı Koçum</h3><p>350 test, 60 MEB rubrikli açık uçlu soru, 50 bilgi kartı, 45 ders özeti, Pomodoro sayacı ve Takdir/Teşekkür hesaplayıcı. %100 ücretsiz eğitim uygulaması.</p><div className="tag-row"><span>Ücretsiz + AdMob</span><span>Android</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href="/oyss/">OYSS’yi keşfet <ArrowUpRight size={15} /></a><button type="button" className="card-qv-btn" onClick={() => openQuickViewById(9)}><Eye size={14} aria-hidden="true" /> Ekranlar</button><a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.oysskocum" target="_blank" rel="noopener noreferrer">Google Play <ArrowUpRight size={15} /></a></div></div>
             </article>
             )}
             {showCategory('exam') && (
             <article id="cdl-prep" className="mobile-project mobile-project--cdl" aria-labelledby="cdl-title" data-reveal="" onMouseMove={handleCard3DTilt} onMouseLeave={handleCard3DReset}>
               <div className="mobile-project__art"><CdlPortfolioVisual /></div>
-              <div className="mobile-project__body"><div className="mobile-project__meta"><span>ABD ticari ehliyet · 6 dil</span><b>Kapalı test</b></div><h3 id="cdl-title">CDL Prep 2027</h3><p>FMCSA uyumlu 250 soru, tek dokunuşla 6 dilde anında çeviri (EN, ES, TR, UK, RU, PL), Pre-Trip kontrol rehberi ve zamanlı deneme sınavları.</p><div className="tag-row"><span>6 Dil</span><span>Android</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href="/cdl-prep/">CDL Prep’i keşfet <ArrowUpRight size={15} /></a><a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.cdlprep2027" target="_blank" rel="noopener noreferrer">Google Play <ArrowUpRight size={15} /></a></div></div>
+              <div className="mobile-project__body"><div className="mobile-project__meta"><span>ABD ticari ehliyet · 6 dil</span><b>Kapalı test</b></div><h3 id="cdl-title">CDL Prep 2027</h3><p>FMCSA uyumlu 250 soru, tek dokunuşla 6 dilde anında çeviri (EN, ES, TR, UK, RU, PL), Pre-Trip kontrol rehberi ve zamanlı deneme sınavları.</p><div className="tag-row"><span>6 Dil</span><span>Android</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href="/cdl-prep/">CDL Prep’i keşfet <ArrowUpRight size={15} /></a><button type="button" className="card-qv-btn" onClick={() => openQuickViewById(10)}><Eye size={14} aria-hidden="true" /> Ekranlar</button><a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.cdlprep2027" target="_blank" rel="noopener noreferrer">Google Play <ArrowUpRight size={15} /></a></div></div>
             </article>
             )}
             {showCategory('exam') && (
             <article id="einbuergerungstest" className="mobile-project mobile-project--einb" aria-labelledby="einb-title" data-reveal="" onMouseMove={handleCard3DTilt} onMouseLeave={handleCard3DReset}>
               <div className="mobile-project__art"><EinbuergerungPortfolioVisual /></div>
-              <div className="mobile-project__body"><div className="mobile-project__meta"><span>Almanya vatandaşlık sınavı · 6 dil</span><b>Kapalı test</b></div><h3 id="einb-title">Einbürgerungstest 2027</h3><p>16 eyalet dahil 275 soru, 33 soruluk sınav simülasyonu ve 6 dilde (DE, TR, EN, AR RTL, UK, RU) anında çeviri ile Almanya vatandaşlık sınavına hazırlan.</p><div className="tag-row"><span>16 Bundesländer</span><span>Android</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href="/einbuergerungstest/">Einbürgerungstest’i keşfet <ArrowUpRight size={15} /></a><a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.einbuergerung2027" target="_blank" rel="noopener noreferrer">Google Play <ArrowUpRight size={15} /></a></div></div>
+              <div className="mobile-project__body"><div className="mobile-project__meta"><span>Almanya vatandaşlık sınavı · 6 dil</span><b>Kapalı test</b></div><h3 id="einb-title">Einbürgerungstest 2027</h3><p>16 eyalet dahil 275 soru, 33 soruluk sınav simülasyonu ve 6 dilde (DE, TR, EN, AR RTL, UK, RU) anında çeviri ile Almanya vatandaşlık sınavına hazırlan.</p><div className="tag-row"><span>16 Bundesländer</span><span>Android</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href="/einbuergerungstest/">Einbürgerungstest’i keşfet <ArrowUpRight size={15} /></a><button type="button" className="card-qv-btn" onClick={() => openQuickViewById(11)}><Eye size={14} aria-hidden="true" /> Ekranlar</button><a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.einbuergerung2027" target="_blank" rel="noopener noreferrer">Google Play <ArrowUpRight size={15} /></a></div></div>
             </article>
             )}
             {showCategory('exam') && (
             <article id="cscs-test" className="mobile-project mobile-project--cscs" aria-labelledby="cscs-title" data-reveal="" onMouseMove={handleCard3DTilt} onMouseLeave={handleCard3DReset}>
               <div className="mobile-project__art"><CscsPortfolioVisual /></div>
-              <div className="mobile-project__body"><div className="mobile-project__meta"><span>İngiltere şantiye güvenliği · 6 dil</span><b>Kapalı test</b></div><h3 id="cscs-title">CSCS Test 2027</h3><p>275 CITB HS&E sorusu, 50 soruluk zamanlı denemeler, 20 BS EN ISO 7010 güvenlik levhası ve 6 dilde (EN, TR, PL, RO, ES, UK) anında çeviri.</p><div className="tag-row"><span>6 Dil</span><span>Android</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href="/cscs-test/">CSCS Test’i keşfet <ArrowUpRight size={15} /></a><a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.cscspass" target="_blank" rel="noopener noreferrer">Google Play <ArrowUpRight size={15} /></a></div></div>
+              <div className="mobile-project__body"><div className="mobile-project__meta"><span>İngiltere şantiye güvenliği · 6 dil</span><b>Kapalı test</b></div><h3 id="cscs-title">CSCS Test 2027</h3><p>275 CITB HS&E sorusu, 50 soruluk zamanlı denemeler, 20 BS EN ISO 7010 güvenlik levhası ve 6 dilde (EN, TR, PL, RO, ES, UK) anında çeviri.</p><div className="tag-row"><span>6 Dil</span><span>Android</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href="/cscs-test/">CSCS Test’i keşfet <ArrowUpRight size={15} /></a><button type="button" className="card-qv-btn" onClick={() => openQuickViewById(12)}><Eye size={14} aria-hidden="true" /> Ekranlar</button><a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.cscspass" target="_blank" rel="noopener noreferrer">Google Play <ArrowUpRight size={15} /></a></div></div>
             </article>
             )}
           </div>
