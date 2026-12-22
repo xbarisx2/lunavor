@@ -1,4 +1,4 @@
-import React, { FormEvent, useState } from 'react';
+import React, { FormEvent, useEffect, useState } from 'react';
 import {
   ArrowUpRight,
   Check,
@@ -17,6 +17,14 @@ import {
 import { CONTACT_EMAIL, EMAIL_LINK, INSTAGRAM_LINK, PROJECTS, WHATSAPP_LINK } from './constants.tsx';
 
 type FormStatus = 'idle' | 'sending' | 'success' | 'error';
+type ProductFilter = 'all' | 'exam' | 'platform' | 'game';
+
+const FILTER_TABS: { id: ProductFilter; label: string; count: number }[] = [
+  { id: 'all', label: 'Tümü', count: 9 },
+  { id: 'exam', label: 'Eğitim & Sınav', count: 5 },
+  { id: 'platform', label: 'Pazar & Kariyer', count: 2 },
+  { id: 'game', label: 'Oyun', count: 2 },
+];
 
 const navItems = [
   { label: 'Hizmetler', href: '#services' },
@@ -260,8 +268,20 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [productFilter, setProductFilter] = useState<ProductFilter>('all');
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
   const [formStatus, setFormStatus] = useState<FormStatus>('idle');
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const showCategory = (category: Exclude<ProductFilter, 'all'>) =>
+    productFilter === 'all' || productFilter === category;
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -293,7 +313,7 @@ function App() {
     <div className="lunavor-site">
       <a className="skip-link" href="#main-content">İçeriğe geç</a>
 
-      <header className={`site-header ${menuOpen ? 'site-header--open' : ''}`}>
+      <header className={`site-header ${menuOpen ? 'site-header--open' : ''} ${scrolled ? 'site-header--scrolled' : ''}`}>
         <a className="site-header__brand" href="#top" aria-label="Lunavor ana sayfa">
           <BrandMark />
         </a>
@@ -342,12 +362,16 @@ function App() {
               <a className="button button--primary" href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">Proje konuşalım <ArrowUpRight size={17} /></a>
               <a className="button button--ghost" href="#mobile-products">Mobil ürünlerimizi gör <ChevronRight size={17} /></a>
             </div>
-            <div className="hero__meta"><span>01 / 05</span><span>Fikirden yayına</span></div>
+            <div className="hero__stats" aria-label="Lunavor özet metrikleri">
+              <div><strong>9+</strong><span>Mobil ürün</span></div>
+              <div><strong>6 Dil</strong><span>Global destek</span></div>
+              <div><strong>4 Pazar</strong><span>TR · US · DE · UK</span></div>
+            </div>
           </div>
 
           <div className="hero__visual" aria-label="Lunavor’un mobil ürünleri: Takasso, AtamaCep, KPSS Coğrafya, Delivery Rush, KnoWay, OYSS Yazılı Koçum, CDL Prep 2027, Einbürgerungstest 2027 ve CSCS Test 2027">
             <div id="product-showcase" className="product-showcase">
-              <div className="product-showcase__chrome" aria-hidden="true"><span /><span /><span /><small>Lunavor · Ürün koleksiyonu</small></div>
+              <div className="product-showcase__chrome" aria-hidden="true"><span /><span /><span /><small>Lunavor · 9 ürün</small></div>
               <div className="product-showcase__heading"><div><span className="product-showcase__eyebrow">LUNAVOR MOBİL ÜRÜNLERİ</span><h2>Kendi fikirlerimiz.<br /><em>Gerçek ürünler.</em></h2></div></div>
               <div className="product-showcase__grid">
                 {featuredProducts.map(({ project, href, theme, description, status }) => (
@@ -394,43 +418,75 @@ function App() {
 
         <section id="mobile-products" className="mobile-projects section-frame" aria-labelledby="mobile-projects-title">
           <div className="mobile-projects__heading"><div><Eyebrow>03 / LUNAVOR MOBİL ÜRÜNLERİ</Eyebrow><h2 id="mobile-projects-title">Kendi ürünlerimiz.<br /><em>Farklı dünyalar.</em></h2></div><p>Alışveriş, kariyer, oyun ve Türkiye’den global pazarlara uzanan 2027 sınav hazırlık uygulamaları. Lunavor çatısı altında geliştirilen 9 bağımsız mobil ürün.</p></div>
+          <div className="filter-bar" role="tablist" aria-label="Mobil ürün kategorileri">
+            {FILTER_TABS.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={productFilter === tab.id}
+                className={`filter-pill ${productFilter === tab.id ? 'filter-pill--active' : ''}`}
+                onClick={() => setProductFilter(tab.id)}
+              >
+                {tab.label} <span>{tab.count}</span>
+              </button>
+            ))}
+          </div>
           <div className="mobile-projects__grid">
+            {showCategory('platform') && (
             <article id="takasso" className="mobile-project mobile-project--takasso" aria-labelledby="takasso-title">
               <div className="mobile-project__art"><TakassoPortfolioVisual /></div>
-              <div className="mobile-project__body"><div className="mobile-project__meta"><span>İkinci el alışveriş uygulaması</span><b>Yayında</b></div><h3 id="takasso-title">Takasso</h3><p>İkinci el ürünleri keşfetmek, ilan vermek ve satıcılarla doğrudan mesajlaşmak için geliştirdiğimiz pazar yeri uygulaması.</p><div className="tag-row"><span>Mobil uygulama</span><span>Web platformu</span></div><a className="text-link" href={takasso.url} target="_blank" rel="noopener noreferrer">Takasso’yu keşfet <ArrowUpRight size={17} /></a></div>
+              <div className="mobile-project__body"><div className="mobile-project__meta"><span>İkinci el alışveriş uygulaması</span><b>Yayında</b></div><h3 id="takasso-title">Takasso</h3><p>İkinci el ürünleri keşfetmek, ilan vermek ve satıcılarla doğrudan mesajlaşmak için geliştirdiğimiz pazar yeri uygulaması.</p><div className="tag-row"><span>Mobil uygulama</span><span>Web platformu</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href={takasso.url} target="_blank" rel="noopener noreferrer">Takasso’yu keşfet <ArrowUpRight size={15} /></a></div></div>
             </article>
+            )}
+            {showCategory('platform') && (
             <article id="atamacep" className="mobile-project mobile-project--atamacep" aria-labelledby="atamacep-title">
               <div className="mobile-project__art"><AtamaCepPortfolioVisual /></div>
-              <div className="mobile-project__body"><div className="mobile-project__meta"><span>KPSS ve kamu ilan takibi</span><b>Yayında</b></div><h3 id="atamacep-title">AtamaCep</h3><p>AtamaCep, Lunavor’un Android için geliştirdiği bağımsız KPSS ve kamu ilanı takip uygulamasıdır. İlanları filtrele, başvuru koşullarını incele ve son tarihleri takip et.</p><div className="tag-row"><span>Mobil uygulama</span><span>Google Play</span></div><a className="text-link" href="/atamacep/">AtamaCep’i keşfet <ArrowUpRight size={17} /></a> <a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.atamacep">Google Play’de AtamaCep <ArrowUpRight size={17} /></a></div>
+              <div className="mobile-project__body"><div className="mobile-project__meta"><span>KPSS ve kamu ilan takibi</span><b>Yayında</b></div><h3 id="atamacep-title">AtamaCep</h3><p>AtamaCep, Lunavor’un Android için geliştirdiği bağımsız KPSS ve kamu ilanı takip uygulamasıdır. İlanları filtrele, başvuru koşullarını incele ve son tarihleri takip et.</p><div className="tag-row"><span>Mobil uygulama</span><span>Google Play</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href="/atamacep/">AtamaCep’i keşfet <ArrowUpRight size={15} /></a><a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.atamacep" target="_blank" rel="noopener noreferrer">Google Play <ArrowUpRight size={15} /></a></div></div>
             </article>
+            )}
+            {showCategory('exam') && (
             <article id="kpss-cografya" className="mobile-project mobile-project--geography" aria-labelledby="geography-title">
               <div className="mobile-project__art"><GeographyPortfolioVisual /></div>
-              <div className="mobile-project__body"><div className="mobile-project__meta"><span>Eğitim · İnteraktif haritalar</span><b>Yayında</b></div><h3 id="geography-title">KPSS Coğrafya <span>Haritalarla</span></h3><p>Türkiye coğrafyasını interaktif haritalarla öğrenmek, konumları bulmak ve bilgileri tekrar etmek için geliştirdiğimiz KPSS hazırlık uygulaması.</p><div className="tag-row"><span>Eğitim uygulaması</span><span>Android</span></div><a className="text-link" href={geography.url} target="_blank" rel="noopener noreferrer" aria-label={geography.linkLabel}>Google Play’de incele <ArrowUpRight size={17} /></a></div>
+              <div className="mobile-project__body"><div className="mobile-project__meta"><span>Eğitim · İnteraktif haritalar</span><b>Yayında</b></div><h3 id="geography-title">KPSS Coğrafya <span>Haritalarla</span></h3><p>Türkiye coğrafyasını interaktif haritalarla öğrenmek, konumları bulmak ve bilgileri tekrar etmek için geliştirdiğimiz KPSS hazırlık uygulaması.</p><div className="tag-row"><span>Eğitim uygulaması</span><span>Android</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href={geography.url} target="_blank" rel="noopener noreferrer" aria-label={geography.linkLabel}>Google Play’de incele <ArrowUpRight size={15} /></a></div></div>
             </article>
+            )}
+            {showCategory('game') && (
             <article id="delivery-rush" className="mobile-project mobile-project--delivery" aria-labelledby="delivery-title">
               <div className="mobile-project__art"><DeliveryRushPortfolioVisual /></div>
-              <div className="mobile-project__body"><div className="mobile-project__meta"><span>Mobil oyun · Motosiklet ve kurye</span><b>Yayında</b></div><h3 id="delivery-title">Delivery Rush</h3><p>Motosikletinle şehir trafiğini aş, kurye görevlerini tamamla ve motorunu geliştir. Sürüş ile teslimat heyecanını birleştiren mobil oyunumuz.</p><div className="tag-row"><span>Yarış oyunu</span><span>Android</span></div><a className="text-link" href={deliveryRush.url} target="_blank" rel="noopener noreferrer" aria-label={deliveryRush.linkLabel}>Google Play’de incele <ArrowUpRight size={17} /></a></div>
+              <div className="mobile-project__body"><div className="mobile-project__meta"><span>Mobil oyun · Motosiklet ve kurye</span><b>Yayında</b></div><h3 id="delivery-title">Delivery Rush</h3><p>Motosikletinle şehir trafiğini aş, kurye görevlerini tamamla ve motorunu geliştir. Sürüş ile teslimat heyecanını birleştiren mobil oyunumuz.</p><div className="tag-row"><span>Yarış oyunu</span><span>Android</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href={deliveryRush.url} target="_blank" rel="noopener noreferrer" aria-label={deliveryRush.linkLabel}>Google Play’de incele <ArrowUpRight size={15} /></a></div></div>
             </article>
-            <article id="knoway" className="mobile-project mobile-project--knoway" aria-labelledby="knoway-title">
+            )}
+            {showCategory('game') && (
+            <article id="knoway" className={`mobile-project mobile-project--knoway ${productFilter === 'all' ? 'mobile-project--wide' : ''}`} aria-labelledby="knoway-title">
               <div className="mobile-project__art"><KnoWayPortfolioVisual /></div>
-              <div className="mobile-project__body"><div className="mobile-project__meta"><span>Mobil oyun · Hafıza ve bulmaca</span><b>Yayında</b></div><h3 id="knoway-title">KnoWay</h3><p>Hafızanı test et, dizileri hatırla ve astronotunla engelleri aş. Minimalist bir dünyada dikkat, hatırlama ve koşuyu bir araya getiren mobil bulmaca oyunumuz.</p><div className="tag-row"><span>Hafıza oyunu</span><span>Android</span></div><a className="text-link" href={knoway.url} target="_blank" rel="noopener noreferrer" aria-label={knoway.linkLabel}>Google Play’de incele <ArrowUpRight size={17} /></a></div>
+              <div className="mobile-project__body"><div className="mobile-project__meta"><span>Mobil oyun · Hafıza ve bulmaca</span><b>Yayında</b></div><h3 id="knoway-title">KnoWay</h3><p>Hafızanı test et, dizileri hatırla ve astronotunla engelleri aş. Minimalist bir dünyada dikkat, hatırlama ve koşuyu bir araya getiren mobil bulmaca oyunumuz.</p><div className="tag-row"><span>Hafıza oyunu</span><span>Android</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href={knoway.url} target="_blank" rel="noopener noreferrer" aria-label={knoway.linkLabel}>Google Play’de incele <ArrowUpRight size={15} /></a></div></div>
             </article>
+            )}
+            {showCategory('exam') && (
             <article id="oyss" className="mobile-project mobile-project--oyss" aria-labelledby="oyss-title">
               <div className="mobile-project__art"><OyssPortfolioVisual /></div>
-              <div className="mobile-project__body"><div className="mobile-project__meta"><span>MEB yazılı ve açık uçlu hazırlık</span><b>Kapalı test</b></div><h3 id="oyss-title">OYSS Yazılı Koçum</h3><p>350 test, 60 MEB rubrikli açık uçlu soru, 50 bilgi kartı, 45 ders özeti, Pomodoro sayacı ve Takdir/Teşekkür hesaplayıcı. %100 ücretsiz eğitim uygulaması.</p><div className="tag-row"><span>Ücretsiz + AdMob</span><span>Android</span></div><a className="text-link" href="/oyss/">OYSS’yi keşfet <ArrowUpRight size={17} /></a> <a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.oysskocum" target="_blank" rel="noopener noreferrer">Google Play’de incele <ArrowUpRight size={17} /></a></div>
+              <div className="mobile-project__body"><div className="mobile-project__meta"><span>MEB yazılı ve açık uçlu hazırlık</span><b>Kapalı test</b></div><h3 id="oyss-title">OYSS Yazılı Koçum</h3><p>350 test, 60 MEB rubrikli açık uçlu soru, 50 bilgi kartı, 45 ders özeti, Pomodoro sayacı ve Takdir/Teşekkür hesaplayıcı. %100 ücretsiz eğitim uygulaması.</p><div className="tag-row"><span>Ücretsiz + AdMob</span><span>Android</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href="/oyss/">OYSS’yi keşfet <ArrowUpRight size={15} /></a><a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.oysskocum" target="_blank" rel="noopener noreferrer">Google Play <ArrowUpRight size={15} /></a></div></div>
             </article>
+            )}
+            {showCategory('exam') && (
             <article id="cdl-prep" className="mobile-project mobile-project--cdl" aria-labelledby="cdl-title">
               <div className="mobile-project__art"><CdlPortfolioVisual /></div>
-              <div className="mobile-project__body"><div className="mobile-project__meta"><span>ABD ticari ehliyet · 6 dil</span><b>Kapalı test</b></div><h3 id="cdl-title">CDL Prep 2027</h3><p>FMCSA uyumlu 250 soru, tek dokunuşla 6 dilde anında çeviri (EN, ES, TR, UK, RU, PL), Pre-Trip kontrol rehberi ve zamanlı deneme sınavları.</p><div className="tag-row"><span>6 Dil</span><span>Android</span></div><a className="text-link" href="/cdl-prep/">CDL Prep’i keşfet <ArrowUpRight size={17} /></a> <a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.cdlprep2027" target="_blank" rel="noopener noreferrer">Google Play’de incele <ArrowUpRight size={17} /></a></div>
+              <div className="mobile-project__body"><div className="mobile-project__meta"><span>ABD ticari ehliyet · 6 dil</span><b>Kapalı test</b></div><h3 id="cdl-title">CDL Prep 2027</h3><p>FMCSA uyumlu 250 soru, tek dokunuşla 6 dilde anında çeviri (EN, ES, TR, UK, RU, PL), Pre-Trip kontrol rehberi ve zamanlı deneme sınavları.</p><div className="tag-row"><span>6 Dil</span><span>Android</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href="/cdl-prep/">CDL Prep’i keşfet <ArrowUpRight size={15} /></a><a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.cdlprep2027" target="_blank" rel="noopener noreferrer">Google Play <ArrowUpRight size={15} /></a></div></div>
             </article>
+            )}
+            {showCategory('exam') && (
             <article id="einbuergerungstest" className="mobile-project mobile-project--einb" aria-labelledby="einb-title">
               <div className="mobile-project__art"><EinbuergerungPortfolioVisual /></div>
-              <div className="mobile-project__body"><div className="mobile-project__meta"><span>Almanya vatandaşlık sınavı · 6 dil</span><b>Kapalı test</b></div><h3 id="einb-title">Einbürgerungstest 2027</h3><p>16 eyalet dahil 275 soru, 33 soruluk sınav simülasyonu ve 6 dilde (DE, TR, EN, AR RTL, UK, RU) anında çeviri ile Almanya vatandaşlık sınavına hazırlan.</p><div className="tag-row"><span>16 Bundesländer</span><span>Android</span></div><a className="text-link" href="/einbuergerungstest/">Einbürgerungstest’i keşfet <ArrowUpRight size={17} /></a> <a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.einbuergerung2027" target="_blank" rel="noopener noreferrer">Google Play’de incele <ArrowUpRight size={17} /></a></div>
+              <div className="mobile-project__body"><div className="mobile-project__meta"><span>Almanya vatandaşlık sınavı · 6 dil</span><b>Kapalı test</b></div><h3 id="einb-title">Einbürgerungstest 2027</h3><p>16 eyalet dahil 275 soru, 33 soruluk sınav simülasyonu ve 6 dilde (DE, TR, EN, AR RTL, UK, RU) anında çeviri ile Almanya vatandaşlık sınavına hazırlan.</p><div className="tag-row"><span>16 Bundesländer</span><span>Android</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href="/einbuergerungstest/">Einbürgerungstest’i keşfet <ArrowUpRight size={15} /></a><a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.einbuergerung2027" target="_blank" rel="noopener noreferrer">Google Play <ArrowUpRight size={15} /></a></div></div>
             </article>
+            )}
+            {showCategory('exam') && (
             <article id="cscs-test" className="mobile-project mobile-project--cscs" aria-labelledby="cscs-title">
               <div className="mobile-project__art"><CscsPortfolioVisual /></div>
-              <div className="mobile-project__body"><div className="mobile-project__meta"><span>İngiltere şantiye güvenliği · 6 dil</span><b>Kapalı test</b></div><h3 id="cscs-title">CSCS Test 2027</h3><p>275 CITB HS&E sorusu, 50 soruluk zamanlı denemeler, 20 BS EN ISO 7010 güvenlik levhası ve 6 dilde (EN, TR, PL, RO, ES, UK) anında çeviri.</p><div className="tag-row"><span>6 Dil</span><span>Android</span></div><a className="text-link" href="/cscs-test/">CSCS Test’i keşfet <ArrowUpRight size={17} /></a> <a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.cscspass" target="_blank" rel="noopener noreferrer">Google Play’de incele <ArrowUpRight size={17} /></a></div>
+              <div className="mobile-project__body"><div className="mobile-project__meta"><span>İngiltere şantiye güvenliği · 6 dil</span><b>Kapalı test</b></div><h3 id="cscs-title">CSCS Test 2027</h3><p>275 CITB HS&E sorusu, 50 soruluk zamanlı denemeler, 20 BS EN ISO 7010 güvenlik levhası ve 6 dilde (EN, TR, PL, RO, ES, UK) anında çeviri.</p><div className="tag-row"><span>6 Dil</span><span>Android</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href="/cscs-test/">CSCS Test’i keşfet <ArrowUpRight size={15} /></a><a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.cscspass" target="_blank" rel="noopener noreferrer">Google Play <ArrowUpRight size={15} /></a></div></div>
             </article>
+            )}
           </div>
         </section>
 
@@ -475,6 +531,15 @@ function App() {
 
       <footer className="site-footer">
         <div className="site-footer__top"><a href="#top" aria-label="Lunavor ana sayfa"><BrandMark /></a><p>Kişiye ve işletmeye özel web siteleri, mobil uygulamalar ve yazılım çözümleri.</p><div className="site-footer__links"><a href={INSTAGRAM_LINK} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Instagram size={18} /></a><a href={EMAIL_LINK} aria-label="E-posta"><Mail size={18} /></a></div></div>
+        <div className="site-footer__apps">
+          <nav aria-label="Mobil ürün sayfaları">
+            <a href="/atamacep/">AtamaCep</a>
+            <a href="/oyss/">OYSS Yazılı Koçum</a>
+            <a href="/cdl-prep/">CDL Prep 2027</a>
+            <a href="/einbuergerungstest/">Einbürgerungstest 2027</a>
+            <a href="/cscs-test/">CSCS Test 2027</a>
+          </nav>
+        </div>
         <div className="site-footer__bottom"><span>© 2026 Lunavor. Tüm hakları saklıdır.</span><nav className="site-footer__service-links" aria-label="Hizmet sayfaları"><a href="/web-sitesi/">Web</a><a href="/mobil-uygulama/">Mobil</a><a href="/yazilim-gelistirme/">Yazılım</a></nav></div>
       </footer>
     </div>
