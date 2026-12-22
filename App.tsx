@@ -1,5 +1,4 @@
-import React, { FormEvent, useEffect, useState } from 'react';
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import React, { FormEvent, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -391,6 +390,7 @@ const CATALOG_SPOTLIGHTS = [
 ];
 
 const AUTO_ADVANCE_MS = 4500;
+const HERO_WORDS = ['mobil ürüne', 'web deneyimine', 'özel yazılıma'];
 
 function HeroCatalogDeck() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -409,13 +409,10 @@ function HeroCatalogDeck() {
   const goNext = () => setActiveIndex((i) => (i + 1) % CATALOG_SPOTLIGHTS.length);
 
   return (
-    <motion.div
+    <div
       id="product-showcase"
       className="catalog-deck"
-      initial={{ opacity: 0, y: 28, scale: 0.97 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      style={{ '--spotlight-accent': active.accent, '--spotlight-glow': active.glow } as Record<string, string>}
+      style={{ '--spotlight-accent': active.accent, '--spotlight-glow': active.glow } as React.CSSProperties}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -433,61 +430,46 @@ function HeroCatalogDeck() {
 
       <div className="catalog-stage">
         <div className="catalog-stage__glow" aria-hidden="true" />
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={active.id}
-            className="catalog-stage__content"
-            initial={{ opacity: 0, y: 16, filter: 'blur(4px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            exit={{ opacity: 0, y: -12, filter: 'blur(4px)' }}
-            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="catalog-stage__head">
-              <motion.div
-                className="catalog-stage__icon-wrap"
-                initial={{ scale: 0.85, rotate: -6 }}
-                animate={{ scale: 1, rotate: 0 }}
-                transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-              >
-                <img src={active.iconUrl} alt={`${active.title} uygulama simgesi`} width="76" height="76" decoding="async" />
-              </motion.div>
-              <div className="catalog-stage__meta">
-                <span className={`catalog-status ${active.status === 'Kapalı test' ? 'catalog-status--test' : ''}`}>{active.status}</span>
-                <p className="catalog-stage__eyebrow">{active.eyebrow}</p>
-              </div>
+        <div key={active.id} className="catalog-stage__content catalog-stage__content--enter">
+          <div className="catalog-stage__head">
+            <div className="catalog-stage__icon-wrap">
+              <img src={active.iconUrl} alt={`${active.title} uygulama simgesi`} width="76" height="76" decoding="async" />
             </div>
+            <div className="catalog-stage__meta">
+              <span className={`catalog-status ${active.status === 'Kapalı test' ? 'catalog-status--test' : ''}`}>{active.status}</span>
+              <p className="catalog-stage__eyebrow">{active.eyebrow}</p>
+            </div>
+          </div>
 
-            <div className="catalog-stage__body">
-              <h2>{active.title}</h2>
-              <p>{active.tagline}</p>
-            </div>
+          <div className="catalog-stage__body">
+            <h2>{active.title}</h2>
+            <p>{active.tagline}</p>
+          </div>
 
-            <div className="catalog-stage__chips">
-              {active.chips.map((chip) => (
-                <span key={chip}>{chip}</span>
-              ))}
-            </div>
+          <div className="catalog-stage__chips">
+            {active.chips.map((chip) => (
+              <span key={chip}>{chip}</span>
+            ))}
+          </div>
 
-            <div className="catalog-stage__actions">
-              <a
-                className="catalog-cta"
-                href={active.href}
-                target={active.external ? '_blank' : undefined}
-                rel={active.external ? 'noopener noreferrer' : undefined}
-              >
-                {active.cta} <ArrowUpRight size={16} />
-              </a>
-              <a className="catalog-secondary-link" href="#mobile-products">Tüm liste <ArrowRight size={14} /></a>
-            </div>
-          </motion.div>
-        </AnimatePresence>
+          <div className="catalog-stage__actions">
+            <a
+              className="catalog-cta"
+              href={active.href}
+              target={active.external ? '_blank' : undefined}
+              rel={active.external ? 'noopener noreferrer' : undefined}
+            >
+              {active.cta} <ArrowUpRight size={16} />
+            </a>
+            <a className="catalog-secondary-link" href="#mobile-products">Tüm liste <ArrowRight size={14} /></a>
+          </div>
+        </div>
 
         <div className="catalog-progress" aria-hidden="true">
-          <motion.span
+          <span
             key={`${active.id}-${paused ? 'p' : 'r'}`}
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: paused ? 0.3 : 1 }}
-            transition={{ duration: paused ? 0.25 : AUTO_ADVANCE_MS / 1000, ease: 'linear' }}
+            className={paused ? 'is-paused' : 'is-running'}
+            style={{ animationDuration: `${AUTO_ADVANCE_MS}ms` }}
           />
         </div>
       </div>
@@ -507,14 +489,6 @@ function HeroCatalogDeck() {
               onClick={() => setActiveIndex(idx)}
               onMouseEnter={() => setActiveIndex(idx)}
             >
-              {isActive && (
-                <motion.span
-                  layoutId="dock-active"
-                  className="catalog-dock__ring"
-                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  aria-hidden="true"
-                />
-              )}
               <img src={item.iconUrl} alt="" width="40" height="40" decoding="async" />
             </button>
           );
@@ -525,7 +499,7 @@ function HeroCatalogDeck() {
         <span>9 bağımsız mobil ürün · TR · US · DE · UK</span>
         <span>Tüm kataloğu gör <ArrowUpRight size={14} /></span>
       </a>
-    </motion.div>
+    </div>
   );
 }
 
@@ -541,16 +515,63 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [heroWordIndex, setHeroWordIndex] = useState(0);
   const [productFilter, setProductFilter] = useState<ProductFilter>('all');
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
   const [formStatus, setFormStatus] = useState<FormStatus>('idle');
+  const scrollBarRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        const y = window.scrollY;
+        setScrolled(y > 24);
+        const bar = scrollBarRef.current;
+        if (bar) {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+          bar.style.transform = `scaleX(${pct})`;
+        }
+      });
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
+
+  useEffect(() => {
+    const wordTimer = window.setInterval(() => {
+      setHeroWordIndex((i) => (i + 1) % HERO_WORDS.length);
+    }, 2800);
+    return () => window.clearInterval(wordTimer);
+  }, []);
+
+  useEffect(() => {
+    const targets = document.querySelectorAll('[data-reveal]');
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+    );
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [productFilter]);
 
   const showCategory = (category: Exclude<ProductFilter, 'all'>) =>
     productFilter === 'all' || productFilter === category;
@@ -582,8 +603,8 @@ function App() {
   };
 
   return (
-    <MotionConfig reducedMotion="user">
     <div className="lunavor-site">
+      <div className="scroll-progress" ref={scrollBarRef} aria-hidden="true" />
       <a className="skip-link" href="#main-content">İçeriğe geç</a>
 
       <header className={`site-header ${menuOpen ? 'site-header--open' : ''} ${scrolled ? 'site-header--scrolled' : ''}`}>
@@ -627,14 +648,17 @@ function App() {
           <div className="hero__glow hero__glow--one" aria-hidden="true" />
           <div className="hero__glow hero__glow--two" aria-hidden="true" />
 
-          <motion.div
-            className="hero__content"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <div className="hero__content hero__content--enter">
             <Eyebrow>KİŞİYE ÖZEL DİJİTAL ÜRÜNLER</Eyebrow>
-            <h1>Fikrinizi <em>dijital</em><br />bir ürüne<br /><span>dönüştürelim.</span></h1>
+            <h1>
+              Fikrinizi<br />
+              <span className="kinetic-slot">
+                <em key={HERO_WORDS[heroWordIndex]} className="kinetic-word">
+                  {HERO_WORDS[heroWordIndex]}
+                </em>
+              </span><br />
+              <span className="hero-outline">dönüştürelim.</span>
+            </h1>
             <p className="hero__lead">Alışverişten eğitime, kariyerden oyuna kendi mobil ürünlerimizi geliştiriyor; bu deneyimi işletmenize özel web sitelerine ve yazılım çözümlerine taşıyoruz.</p>
             <div className="hero__actions">
               <a className="button button--primary" href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">Proje konuşalım <ArrowUpRight size={17} /></a>
@@ -645,7 +669,7 @@ function App() {
               <div><strong>6 Dil</strong><span>Global destek</span></div>
               <div><strong>4 Pazar</strong><span>TR · US · DE · UK</span></div>
             </div>
-          </motion.div>
+          </div>
 
           <div className="hero__visual" aria-label="Lunavor interaktif ürün kataloğu">
             <HeroCatalogDeck />
@@ -670,21 +694,19 @@ function App() {
           </div>
           <div className="service-grid">
             {serviceCards.map((service, index) => (
-              <motion.a
+              <a
                 className="service-card"
                 href={service.href}
                 key={service.number}
                 aria-label={`${service.title} geliştirme hizmetini incele`}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: index * 0.08 }}
+                data-reveal=""
+                style={{ transitionDelay: `${index * 65}ms` }}
               >
                 <div className="service-card__top"><span className="service-card__icon">{service.icon}</span><span className="service-card__number">{service.number}</span></div>
                 <div className="service-card__copy"><h3>{service.title}</h3><p>{service.description}</p></div>
                 <ul className="service-card__features">{service.features.map((feature) => <li key={feature}><Check size={14} aria-hidden="true" />{feature}</li>)}</ul>
                 <div className="service-card__bottom"><span>Hizmeti incele</span><ArrowUpRight size={17} /></div>
-              </motion.a>
+              </a>
             ))}
           </div>
         </section>
@@ -784,16 +806,14 @@ function App() {
           <div className="process-section__heading"><Eyebrow>05 / NASIL ÇALIŞIYORUZ?</Eyebrow><h2>Az gürültü.<br /><em>Çok netlik.</em></h2><p>İhtiyacı anlayıp sade bir planla tasarım, geliştirme, test ve yayın adımlarını birlikte yürütürüz.</p></div>
           <div className="process-list">
             {processSteps.map((step, index) => (
-              <motion.div
+              <div
                 className="process-row"
                 key={step.number}
-                initial={{ opacity: 0, x: -16 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.4, delay: index * 0.07 }}
+                data-reveal=""
+                style={{ transitionDelay: `${index * 60}ms` }}
               >
                 <span className="process-row__number">{step.number}</span><h3>{step.title}</h3><p>{step.text}</p><ArrowUpRight size={19} />
-              </motion.div>
+              </div>
             ))}
           </div>
           <div className="principles"><span><Check size={15} /> SEO temeli</span><span><Check size={15} /> Mobil uyum</span><span><Check size={15} /> Bakımı kolay kod</span><span><ShieldCheck size={15} /> Güvenli başlangıç</span></div>
@@ -825,7 +845,6 @@ function App() {
         <div className="site-footer__bottom"><span>© 2026 Lunavor. Tüm hakları saklıdır.</span><nav className="site-footer__service-links" aria-label="Hizmet sayfaları"><a href="/web-sitesi/">Web</a><a href="/mobil-uygulama/">Mobil</a><a href="/yazilim-gelistirme/">Yazılım</a></nav></div>
       </footer>
     </div>
-    </MotionConfig>
   );
 }
 
