@@ -1,5 +1,8 @@
 import React, { FormEvent, useEffect, useState } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import {
+  ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   Check,
   ChevronRight,
@@ -12,6 +15,7 @@ import {
   Send,
   ShieldCheck,
   Smartphone,
+  Sparkles,
   X,
 } from 'lucide-react';
 import { CONTACT_EMAIL, EMAIL_LINK, INSTAGRAM_LINK, PROJECTS, WHATSAPP_LINK } from './constants.tsx';
@@ -257,6 +261,274 @@ function TakassoPortfolioVisual() {
   );
 }
 
+const CATALOG_SPOTLIGHTS = [
+  {
+    id: 1,
+    title: 'Takasso',
+    eyebrow: 'Pazar Yeri · Mobil & Web',
+    tagline: 'İkinci el ürünleri keşfet, hızlı ilan ver ve satıcılarla doğrudan mesajlaş.',
+    status: 'Yayında',
+    chips: ['Android & Web', 'Doğrudan mesaj', 'Yerel keşif'],
+    href: 'https://takasso.com.tr/',
+    external: true,
+    iconUrl: '/media/takasso-app-icon-512.jpg',
+    accent: '#efb879',
+    glow: 'rgba(239, 184, 121, 0.24)',
+    cta: 'Takasso’yu aç',
+  },
+  {
+    id: 5,
+    title: 'AtamaCep',
+    eyebrow: 'KPSS & Kamu İlan Takibi',
+    tagline: 'KPSS ve KPSS’siz kamu personel alımlarını filtrele, son başvuru tarihlerini kaçırma.',
+    status: 'Yayında',
+    chips: ['Canlı ilanlar', 'Kadro detayı', 'Bildirimler'],
+    href: '/atamacep/',
+    external: false,
+    iconUrl: '/media/atamacep-icon-512.png',
+    accent: '#e6ca8d',
+    glow: 'rgba(230, 202, 141, 0.24)',
+    cta: 'AtamaCep’i keşfet',
+  },
+  {
+    id: 9,
+    title: 'OYSS Yazılı Koçum',
+    eyebrow: 'MEB 2027 · %100 Ücretsiz',
+    tagline: '350 test, 60 MEB rubrikli açık uçlu soru, 50 bilgi kartı, Pomodoro ve ortalama hesaplayıcı.',
+    status: 'Kapalı test',
+    chips: ['410+ soru', 'Açık uçlu rubrik', 'Pomodoro'],
+    href: '/oyss/',
+    external: false,
+    iconUrl: '/media/oyss-icon-512.png',
+    accent: '#5eead4',
+    glow: 'rgba(94, 234, 212, 0.24)',
+    cta: 'OYSS’yi keşfet',
+  },
+  {
+    id: 10,
+    title: 'CDL Prep 2027',
+    eyebrow: 'US FMCSA · 6 Languages',
+    tagline: '250 ABD ticari ehliyet sorusu, tek tıkla 6 dilde çeviri ve Pre-Trip kontrol rehberi.',
+    status: 'Kapalı test',
+    chips: ['250 soru', '6 dil çeviri', 'Pre-Trip'],
+    href: '/cdl-prep/',
+    external: false,
+    iconUrl: '/media/cdl-icon-512.png',
+    accent: '#fbbf24',
+    glow: 'rgba(251, 191, 36, 0.24)',
+    cta: 'CDL Prep’i keşfet',
+  },
+  {
+    id: 11,
+    title: 'Einbürgerungstest 2027',
+    eyebrow: 'Almanya BAMF · 16 Bundesländer',
+    tagline: '16 eyalet dahil 275 soru, 33 soruluk sınav simülasyonu ve AR RTL dahil 6 dilde çeviri.',
+    status: 'Kapalı test',
+    chips: ['275 soru', '16 eyalet', 'DE · TR · AR'],
+    href: '/einbuergerungstest/',
+    external: false,
+    iconUrl: '/media/einb-icon-512.png',
+    accent: '#f5c354',
+    glow: 'rgba(245, 195, 84, 0.22)',
+    cta: 'İncele',
+  },
+  {
+    id: 12,
+    title: 'CSCS Test 2027',
+    eyebrow: 'UK CITB HS&E · 6 Languages',
+    tagline: '275 şantiye güvenliği sorusu, 50 soruluk denemeler ve 20 ISO 7010 güvenlik levhası.',
+    status: 'Kapalı test',
+    chips: ['275 soru', '20 levha', '6 dil çeviri'],
+    href: '/cscs-test/',
+    external: false,
+    iconUrl: '/media/cscs-icon-512.png',
+    accent: '#facc15',
+    glow: 'rgba(250, 204, 21, 0.24)',
+    cta: 'CSCS Test’i keşfet',
+  },
+  {
+    id: 6,
+    title: 'KPSS Coğrafya',
+    eyebrow: 'Eğitim · İnteraktif Haritalar',
+    tagline: 'Türkiye coğrafyasını interaktif haritalarla keşfet, konumları öğren ve hızla tekrar et.',
+    status: 'Yayında',
+    chips: ['Haritalar', 'Konu tekrar', 'Android'],
+    href: '#kpss-cografya',
+    external: false,
+    iconUrl: '/media/kpss-cografya-icon.webp',
+    accent: '#9cc8bf',
+    glow: 'rgba(156, 200, 191, 0.24)',
+    cta: 'Ürünü incele',
+  },
+  {
+    id: 7,
+    title: 'Delivery Rush',
+    eyebrow: 'Mobil Oyun · Motosiklet & Kurye',
+    tagline: 'Şehir trafiğini aş, kurye görevlerini tamamla ve motorunu yükselterek hız rekoru kır.',
+    status: 'Yayında',
+    chips: ['Yarış oyunu', 'Görevler', 'Android'],
+    href: '#delivery-rush',
+    external: false,
+    iconUrl: '/media/delivery-rush-icon.webp',
+    accent: '#a0bee8',
+    glow: 'rgba(160, 190, 232, 0.24)',
+    cta: 'Oyunu incele',
+  },
+  {
+    id: 8,
+    title: 'KnoWay',
+    eyebrow: 'Mobil Oyun · Hafıza & Bulmaca',
+    tagline: 'Minimalist bir dünyada dizileri hatırla, refleksini test et ve astronotunla yolunu bul.',
+    status: 'Yayında',
+    chips: ['Hafıza', 'Bulmaca', 'Android'],
+    href: '#knoway',
+    external: false,
+    iconUrl: '/media/knoway-icon.webp',
+    accent: '#9dddbb',
+    glow: 'rgba(157, 221, 187, 0.24)',
+    cta: 'Oyunu incele',
+  },
+];
+
+const AUTO_ADVANCE_MS = 4500;
+
+function HeroCatalogDeck() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % CATALOG_SPOTLIGHTS.length);
+    }, AUTO_ADVANCE_MS);
+    return () => window.clearInterval(timer);
+  }, [paused]);
+
+  const active = CATALOG_SPOTLIGHTS[activeIndex];
+  const goPrev = () => setActiveIndex((i) => (i - 1 + CATALOG_SPOTLIGHTS.length) % CATALOG_SPOTLIGHTS.length);
+  const goNext = () => setActiveIndex((i) => (i + 1) % CATALOG_SPOTLIGHTS.length);
+
+  return (
+    <motion.div
+      id="product-showcase"
+      className="catalog-deck"
+      initial={{ opacity: 0, y: 28, scale: 0.97 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      style={{ '--spotlight-accent': active.accent, '--spotlight-glow': active.glow } as Record<string, string>}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      <div className="catalog-deck__chrome">
+        <div className="catalog-deck__dots" aria-hidden="true"><span /><span /><span /></div>
+        <div className="catalog-deck__label"><Sparkles size={12} aria-hidden="true" /> Lunavor · Ürün Kataloğu</div>
+        <div className="catalog-deck__controls">
+          <span className="catalog-deck__counter">{String(activeIndex + 1).padStart(2, '0')} / {String(CATALOG_SPOTLIGHTS.length).padStart(2, '0')}</span>
+          <button type="button" className="catalog-nav-btn" onClick={goPrev} aria-label="Önceki ürün"><ArrowLeft size={13} /></button>
+          <button type="button" className="catalog-nav-btn" onClick={goNext} aria-label="Sonraki ürün"><ArrowRight size={13} /></button>
+        </div>
+      </div>
+
+      <div className="catalog-stage">
+        <div className="catalog-stage__glow" aria-hidden="true" />
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={active.id}
+            className="catalog-stage__content"
+            initial={{ opacity: 0, y: 16, filter: 'blur(4px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            exit={{ opacity: 0, y: -12, filter: 'blur(4px)' }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="catalog-stage__head">
+              <motion.div
+                className="catalog-stage__icon-wrap"
+                initial={{ scale: 0.85, rotate: -6 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+              >
+                <img src={active.iconUrl} alt={`${active.title} uygulama simgesi`} width="76" height="76" decoding="async" />
+              </motion.div>
+              <div className="catalog-stage__meta">
+                <span className={`catalog-status ${active.status === 'Kapalı test' ? 'catalog-status--test' : ''}`}>{active.status}</span>
+                <p className="catalog-stage__eyebrow">{active.eyebrow}</p>
+              </div>
+            </div>
+
+            <div className="catalog-stage__body">
+              <h2>{active.title}</h2>
+              <p>{active.tagline}</p>
+            </div>
+
+            <div className="catalog-stage__chips">
+              {active.chips.map((chip) => (
+                <span key={chip}>{chip}</span>
+              ))}
+            </div>
+
+            <div className="catalog-stage__actions">
+              <a
+                className="catalog-cta"
+                href={active.href}
+                target={active.external ? '_blank' : undefined}
+                rel={active.external ? 'noopener noreferrer' : undefined}
+              >
+                {active.cta} <ArrowUpRight size={16} />
+              </a>
+              <a className="catalog-secondary-link" href="#mobile-products">Tüm liste <ArrowRight size={14} /></a>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+
+        <div className="catalog-progress" aria-hidden="true">
+          <motion.span
+            key={`${active.id}-${paused ? 'p' : 'r'}`}
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: paused ? 0.3 : 1 }}
+            transition={{ duration: paused ? 0.25 : AUTO_ADVANCE_MS / 1000, ease: 'linear' }}
+          />
+        </div>
+      </div>
+
+      <div className="catalog-dock" role="tablist" aria-label="Lunavor ürünleri hızlı seçici">
+        {CATALOG_SPOTLIGHTS.map((item, idx) => {
+          const isActive = idx === activeIndex;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              aria-label={`${item.title} — ${item.status}`}
+              title={item.title}
+              className={`catalog-dock__item ${isActive ? 'catalog-dock__item--active' : ''}`}
+              onClick={() => setActiveIndex(idx)}
+              onMouseEnter={() => setActiveIndex(idx)}
+            >
+              {isActive && (
+                <motion.span
+                  layoutId="dock-active"
+                  className="catalog-dock__ring"
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  aria-hidden="true"
+                />
+              )}
+              <img src={item.iconUrl} alt="" width="40" height="40" decoding="async" />
+            </button>
+          );
+        })}
+      </div>
+
+      <a className="catalog-deck__footer" href="#mobile-products">
+        <span>9 bağımsız mobil ürün · TR · US · DE · UK</span>
+        <span>Tüm kataloğu gör <ArrowUpRight size={14} /></span>
+      </a>
+    </motion.div>
+  );
+}
+
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <p className="eyebrow">
@@ -310,6 +582,7 @@ function App() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="lunavor-site">
       <a className="skip-link" href="#main-content">İçeriğe geç</a>
 
@@ -354,7 +627,12 @@ function App() {
           <div className="hero__glow hero__glow--one" aria-hidden="true" />
           <div className="hero__glow hero__glow--two" aria-hidden="true" />
 
-          <div className="hero__content">
+          <motion.div
+            className="hero__content"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          >
             <Eyebrow>KİŞİYE ÖZEL DİJİTAL ÜRÜNLER</Eyebrow>
             <h1>Fikrinizi <em>dijital</em><br />bir ürüne<br /><span>dönüştürelim.</span></h1>
             <p className="hero__lead">Alışverişten eğitime, kariyerden oyuna kendi mobil ürünlerimizi geliştiriyor; bu deneyimi işletmenize özel web sitelerine ve yazılım çözümlerine taşıyoruz.</p>
@@ -367,24 +645,10 @@ function App() {
               <div><strong>6 Dil</strong><span>Global destek</span></div>
               <div><strong>4 Pazar</strong><span>TR · US · DE · UK</span></div>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="hero__visual" aria-label="Lunavor’un mobil ürünleri: Takasso, AtamaCep, KPSS Coğrafya, Delivery Rush, KnoWay, OYSS Yazılı Koçum, CDL Prep 2027, Einbürgerungstest 2027 ve CSCS Test 2027">
-            <div id="product-showcase" className="product-showcase">
-              <div className="product-showcase__chrome" aria-hidden="true"><span /><span /><span /><small>Lunavor · 9 ürün</small></div>
-              <div className="product-showcase__heading"><div><span className="product-showcase__eyebrow">LUNAVOR MOBİL ÜRÜNLERİ</span><h2>Kendi fikirlerimiz.<br /><em>Gerçek ürünler.</em></h2></div></div>
-              <div className="product-showcase__grid">
-                {featuredProducts.map(({ project, href, theme, description, status }) => (
-                  <a className={`product-tile product-tile--${theme}`} href={href} key={project.id} aria-label={`${project.title} · ${description} · ${status}`}>
-                    <img className="product-tile__icon" src={project.imageUrl} alt={`${project.title} logosu`} width="56" height="56" decoding="async" />
-                    <ArrowUpRight className="product-tile__arrow" size={18} aria-hidden="true" />
-                    <span className="product-tile__copy"><strong>{project.title}</strong><small>{description}</small></span>
-                    <span className={`product-tile__status ${status === 'Kapalı test' ? 'product-tile__status--test' : ''}`}>{status}</span>
-                  </a>
-                ))}
-              </div>
-              <a className="product-showcase__footer" href="#mobile-products"><span>Her birinin ayrı bir hikâyesi var.</span><span>Tüm ürünler <ArrowUpRight size={15} /></span></a>
-            </div>
+          <div className="hero__visual" aria-label="Lunavor interaktif ürün kataloğu">
+            <HeroCatalogDeck />
           </div>
 
           <a className="hero__scroll" href="#services"><span>Keşfet</span><span className="hero__scroll-line" /></a>
@@ -405,13 +669,22 @@ function App() {
             <p>Web sitesi, mobil uygulama veya özel yazılım. Fikrinizi net bir planla tasarlıyor, geliştiriyor ve yayına hazırlıyoruz.</p>
           </div>
           <div className="service-grid">
-            {serviceCards.map((service) => (
-              <a className="service-card" href={service.href} key={service.number} aria-label={`${service.title} geliştirme hizmetini incele`}>
+            {serviceCards.map((service, index) => (
+              <motion.a
+                className="service-card"
+                href={service.href}
+                key={service.number}
+                aria-label={`${service.title} geliştirme hizmetini incele`}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: index * 0.08 }}
+              >
                 <div className="service-card__top"><span className="service-card__icon">{service.icon}</span><span className="service-card__number">{service.number}</span></div>
                 <div className="service-card__copy"><h3>{service.title}</h3><p>{service.description}</p></div>
                 <ul className="service-card__features">{service.features.map((feature) => <li key={feature}><Check size={14} aria-hidden="true" />{feature}</li>)}</ul>
                 <div className="service-card__bottom"><span>Hizmeti incele</span><ArrowUpRight size={17} /></div>
-              </a>
+              </motion.a>
             ))}
           </div>
         </section>
@@ -510,8 +783,17 @@ function App() {
         <section id="process" className="process-section section-frame">
           <div className="process-section__heading"><Eyebrow>05 / NASIL ÇALIŞIYORUZ?</Eyebrow><h2>Az gürültü.<br /><em>Çok netlik.</em></h2><p>İhtiyacı anlayıp sade bir planla tasarım, geliştirme, test ve yayın adımlarını birlikte yürütürüz.</p></div>
           <div className="process-list">
-            {processSteps.map((step) => (
-              <div className="process-row" key={step.number}><span className="process-row__number">{step.number}</span><h3>{step.title}</h3><p>{step.text}</p><ArrowUpRight size={19} /></div>
+            {processSteps.map((step, index) => (
+              <motion.div
+                className="process-row"
+                key={step.number}
+                initial={{ opacity: 0, x: -16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.4, delay: index * 0.07 }}
+              >
+                <span className="process-row__number">{step.number}</span><h3>{step.title}</h3><p>{step.text}</p><ArrowUpRight size={19} />
+              </motion.div>
             ))}
           </div>
           <div className="principles"><span><Check size={15} /> SEO temeli</span><span><Check size={15} /> Mobil uyum</span><span><Check size={15} /> Bakımı kolay kod</span><span><ShieldCheck size={15} /> Güvenli başlangıç</span></div>
@@ -543,6 +825,7 @@ function App() {
         <div className="site-footer__bottom"><span>© 2026 Lunavor. Tüm hakları saklıdır.</span><nav className="site-footer__service-links" aria-label="Hizmet sayfaları"><a href="/web-sitesi/">Web</a><a href="/mobil-uygulama/">Mobil</a><a href="/yazilim-gelistirme/">Yazılım</a></nav></div>
       </footer>
     </div>
+    </MotionConfig>
   );
 }
 
