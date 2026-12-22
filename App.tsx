@@ -2,11 +2,13 @@ import React, { FormEvent, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUp,
   ArrowUpRight,
   Check,
   ChevronRight,
   Code2,
   ExternalLink,
+  Eye,
   Globe2,
   Instagram,
   Mail,
@@ -269,6 +271,191 @@ const STUDIO_PILLARS = [
   { num: '04', title: '120fps Performans', desc: 'Hafif mimari, GPU animasyonları ve SEO/GEO temeli.' },
 ];
 
+const SCOPE_OPTIONS = [
+  {
+    id: 'web',
+    label: 'Web Sitesi',
+    msg: 'Merhaba Lunavor, işletmem için hızlı ve SEO/GEO uyumlu bir web sitesi yaptırmak istiyorum.',
+  },
+  {
+    id: 'mobile',
+    label: 'Mobil Uygulama',
+    msg: 'Merhaba Lunavor, Android ve iOS için sıfırdan bir mobil uygulama geliştirmek istiyorum.',
+  },
+  {
+    id: 'software',
+    label: 'Özel Yazılım',
+    msg: 'Merhaba Lunavor, iş akışımıza özel yazılım veya otomasyon paneli hakkında görüşmek istiyorum.',
+  },
+  {
+    id: 'exam',
+    label: 'Çok Dilli 2027 App',
+    msg: 'Merhaba Lunavor, çok dilli eğitim/sınav uygulaması veya yayın desteği hakkında bilgi almak istiyorum.',
+  },
+];
+
+const APP_GALLERIES: Record<number, { playUrl?: string; screens: { src: string; caption: string }[] }> = {
+  5: {
+    playUrl: 'https://play.google.com/store/apps/details?id=com.lunavor.atamacep',
+    screens: [
+      { src: '/media/atamacep-web-ilanlar.webp', caption: 'Canlı kamu ilanları & filtreleme' },
+      { src: '/media/atamacep-web-kadro.webp', caption: 'Kadro, bölüm ve şart detayı' },
+      { src: '/media/atamacep-web-bildirimler.webp', caption: 'Anlık atama bildirimleri' },
+    ],
+  },
+  9: {
+    playUrl: 'https://play.google.com/store/apps/details?id=com.lunavor.oysskocum',
+    screens: [
+      { src: '/media/oyss-web-acik-uclu.png', caption: 'MEB rubrikli açık uçlu sorular' },
+      { src: '/media/oyss-web-kartlar.png', caption: '50 adet 3D bilgi kartı' },
+      { src: '/media/oyss-web-pomodoro.png', caption: 'Pomodoro odak sayacı' },
+      { src: '/media/oyss-web-hesaplayici.png', caption: 'Takdir / Teşekkür hesaplayıcı' },
+    ],
+  },
+  10: {
+    playUrl: 'https://play.google.com/store/apps/details?id=com.lunavor.cdlprep2027',
+    screens: [
+      { src: '/media/cdl-web-mock.png', caption: 'Zamanlı CDL deneme sınavları' },
+      { src: '/media/cdl-web-translate.png', caption: '6 dilde tek tıkla çeviri' },
+      { src: '/media/cdl-web-pretrip.png', caption: 'Pre-Trip kontrol rehberi' },
+    ],
+  },
+  11: {
+    playUrl: 'https://play.google.com/store/apps/details?id=com.lunavor.einbuergerung2027',
+    screens: [
+      { src: '/media/einb-web-exam.png', caption: '33 soruluk sınav simülasyonu' },
+      { src: '/media/einb-web-translate.png', caption: '6 dilde çeviri (AR RTL dahil)' },
+      { src: '/media/einb-web-states.png', caption: '16 Bundesländer seçici' },
+    ],
+  },
+  12: {
+    playUrl: 'https://play.google.com/store/apps/details?id=com.lunavor.cscspass',
+    screens: [
+      { src: '/media/cscs-web-mock.png', caption: '50 soruluk zamanlı denemeler' },
+      { src: '/media/cscs-web-translate.png', caption: '6 dilde anında çeviri' },
+      { src: '/media/cscs-web-signs.png', caption: '20 BS EN ISO 7010 levha' },
+    ],
+  },
+  7: {
+    playUrl: 'https://play.google.com/store/apps/details?id=com.deliveryrush.game',
+    screens: [
+      { src: '/media/delivery-rush-cover.webp', caption: 'Şehir trafiğinde kurye aksiyonu' },
+    ],
+  },
+};
+
+type SpotlightItem = (typeof CATALOG_SPOTLIGHTS)[number];
+
+const handleCard3DTilt = (event: React.MouseEvent<HTMLElement>) => {
+  const el = event.currentTarget;
+  const rect = el.getBoundingClientRect();
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+  el.style.setProperty('--mx', `${x}px`);
+  el.style.setProperty('--my', `${y}px`);
+  if (!window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) {
+    const px = x / rect.width;
+    const py = y / rect.height;
+    el.style.setProperty('--rx', `${((0.5 - py) * 4.5).toFixed(2)}deg`);
+    el.style.setProperty('--ry', `${((px - 0.5) * 4.5).toFixed(2)}deg`);
+  }
+};
+
+const handleCard3DReset = (event: React.MouseEvent<HTMLElement>) => {
+  event.currentTarget.style.setProperty('--rx', '0deg');
+  event.currentTarget.style.setProperty('--ry', '0deg');
+};
+
+function AppQuickViewModal({ item, onClose }: { item: SpotlightItem | null; onClose: () => void }) {
+  const [screenIdx, setScreenIdx] = useState(0);
+
+  useEffect(() => {
+    setScreenIdx(0);
+  }, [item?.id]);
+
+  useEffect(() => {
+    if (!item) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [item, onClose]);
+
+  if (!item) return null;
+  const gallery = APP_GALLERIES[item.id];
+  const screens = gallery?.screens ?? (item.previewUrl ? [{ src: item.previewUrl, caption: item.title }] : []);
+  const activeScreen = screens[screenIdx];
+
+  return (
+    <div className="qv-backdrop" role="dialog" aria-modal="true" aria-label={`${item.title} hızlı önizleme`} onClick={onClose}>
+      <div className="qv-modal" onClick={(e) => e.stopPropagation()} style={{ '--qv-accent': item.accent } as React.CSSProperties}>
+        <button type="button" className="qv-close" onClick={onClose} aria-label="Önizlemeyi kapat"><X size={18} /></button>
+
+        <div className="qv-grid">
+          <div className="qv-stage">
+            {activeScreen ? (
+              <>
+                <div className={item.previewWide ? 'qv-frame-wide' : 'qv-frame-phone'}>
+                  <img key={activeScreen.src} src={activeScreen.src} alt={activeScreen.caption} decoding="async" />
+                </div>
+                <p className="qv-caption">{activeScreen.caption}</p>
+                {screens.length > 1 && (
+                  <div className="qv-thumbs" role="tablist" aria-label="Ekran görüntüleri">
+                    {screens.map((s, i) => (
+                      <button
+                        key={s.src}
+                        type="button"
+                        role="tab"
+                        aria-selected={i === screenIdx}
+                        className={`qv-thumb ${i === screenIdx ? 'qv-thumb--active' : ''}`}
+                        onClick={() => setScreenIdx(i)}
+                      >
+                        <img src={s.src} alt={s.caption} decoding="async" />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="qv-empty-icon"><img src={item.iconUrl} alt={item.title} width="128" height="128" /></div>
+            )}
+          </div>
+
+          <div className="qv-info">
+            <div className="qv-head">
+              <img src={item.iconUrl} alt="" width="56" height="56" />
+              <div>
+                <span className="qv-badge">{item.status}</span>
+                <h3>{item.title}</h3>
+              </div>
+            </div>
+            <p className="qv-eyebrow">{item.eyebrow}</p>
+            <p className="qv-desc">{item.tagline}</p>
+            <div className="qv-chips">
+              {item.chips.map((c) => <span key={c}>{c}</span>)}
+            </div>
+            <div className="qv-actions">
+              <a
+                className="qv-cta"
+                href={item.href}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+                onClick={onClose}
+              >
+                {item.cta} <ArrowUpRight size={16} />
+              </a>
+              {gallery?.playUrl && (
+                <a className="qv-secondary" href={gallery.playUrl} target="_blank" rel="noopener noreferrer">
+                  Google Play <ArrowUpRight size={15} />
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const handleCardSpotlight = (event: React.MouseEvent<HTMLElement>) => {
   const rect = event.currentTarget.getBoundingClientRect();
   event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`);
@@ -434,7 +621,7 @@ const CATALOG_SPOTLIGHTS = [
 const AUTO_ADVANCE_MS = 4500;
 const HERO_WORDS = ['mobil ürüne', 'web deneyimine', 'özel yazılıma'];
 
-function HeroCatalogDeck() {
+function HeroCatalogDeck({ onQuickView }: { onQuickView: (item: SpotlightItem) => void }) {
   const [activeIndex, setActiveIndex] = useState(2); // Start on OYSS (live screenshot!) or Takasso? Let's start on OYSS or AtamaCep — actually index 1 (AtamaCep) or 2 (OYSS) looks insane with a real phone screenshot immediately on load!
   const [paused, setPaused] = useState(false);
   const deckRef = useRef<HTMLDivElement>(null);
@@ -540,10 +727,13 @@ function HeroCatalogDeck() {
                 {active.cta} <ArrowUpRight size={16} />
               </a>
               <a className="catalog-secondary-link" href="#mobile-products">Tüm liste <ArrowRight size={14} /></a>
+              <button type="button" className="catalog-qv-btn" onClick={() => onQuickView(active)}>
+                <Eye size={13} aria-hidden="true" /> Önizle
+              </button>
             </div>
           </div>
 
-          <div className="catalog-stage__preview" aria-hidden="true">
+          <div className="catalog-stage__preview" aria-label={`${active.title} ekranlarını büyüt`} onClick={() => onQuickView(active)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onQuickView(active); } }}>
             {active.previewUrl ? (
               <div className={active.previewWide ? 'catalog-preview-wide' : 'catalog-preview-phone'}>
                 <img src={active.previewUrl} alt={active.previewAlt} loading="eager" decoding="async" />
@@ -975,6 +1165,9 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [quickViewItem, setQuickViewItem] = useState<SpotlightItem | null>(null);
+  const [selectedScope, setSelectedScope] = useState<string>('mobile');
+  const [showTopBtn, setShowTopBtn] = useState(false);
   const [activeLangCode, setActiveLangCode] = useState('TR');
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('');
@@ -999,6 +1192,7 @@ function App() {
         rafId = 0;
         const y = window.scrollY;
         setScrolled(y > 24);
+        setShowTopBtn(y > 600);
         const bar = scrollBarRef.current;
         if (bar) {
           const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -1219,7 +1413,7 @@ function App() {
           </div>
 
           <div className="hero__visual" aria-label="Lunavor interaktif ürün kataloğu">
-            <HeroCatalogDeck />
+            <HeroCatalogDeck onQuickView={setQuickViewItem} />
           </div>
 
           <a className="hero__scroll" href="#services"><span>Keşfet</span><span className="hero__scroll-line" /></a>
@@ -1354,55 +1548,55 @@ function App() {
           </div>
           <div className="mobile-projects__grid">
             {showCategory('platform') && (
-            <article id="takasso" className="mobile-project mobile-project--takasso" aria-labelledby="takasso-title" data-reveal="" onMouseMove={handleCardSpotlight}>
+            <article id="takasso" className="mobile-project mobile-project--takasso" aria-labelledby="takasso-title" data-reveal="" onMouseMove={handleCard3DTilt} onMouseLeave={handleCard3DReset}>
               <div className="mobile-project__art"><TakassoPortfolioVisual /></div>
               <div className="mobile-project__body"><div className="mobile-project__meta"><span>İkinci el alışveriş uygulaması</span><b>Yayında</b></div><h3 id="takasso-title">Takasso</h3><p>İkinci el ürünleri keşfetmek, ilan vermek ve satıcılarla doğrudan mesajlaşmak için geliştirdiğimiz pazar yeri uygulaması.</p><div className="tag-row"><span>Mobil uygulama</span><span>Web platformu</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href={takasso.url} target="_blank" rel="noopener noreferrer">Takasso’yu keşfet <ArrowUpRight size={15} /></a></div></div>
             </article>
             )}
             {showCategory('platform') && (
-            <article id="atamacep" className="mobile-project mobile-project--atamacep" aria-labelledby="atamacep-title" data-reveal="" onMouseMove={handleCardSpotlight}>
+            <article id="atamacep" className="mobile-project mobile-project--atamacep" aria-labelledby="atamacep-title" data-reveal="" onMouseMove={handleCard3DTilt} onMouseLeave={handleCard3DReset}>
               <div className="mobile-project__art"><AtamaCepPortfolioVisual /></div>
               <div className="mobile-project__body"><div className="mobile-project__meta"><span>KPSS ve kamu ilan takibi</span><b>Yayında</b></div><h3 id="atamacep-title">AtamaCep</h3><p>AtamaCep, Lunavor’un Android için geliştirdiği bağımsız KPSS ve kamu ilanı takip uygulamasıdır. İlanları filtrele, başvuru koşullarını incele ve son tarihleri takip et.</p><div className="tag-row"><span>Mobil uygulama</span><span>Google Play</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href="/atamacep/">AtamaCep’i keşfet <ArrowUpRight size={15} /></a><a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.atamacep" target="_blank" rel="noopener noreferrer">Google Play <ArrowUpRight size={15} /></a></div></div>
             </article>
             )}
             {showCategory('exam') && (
-            <article id="kpss-cografya" className="mobile-project mobile-project--geography" aria-labelledby="geography-title" data-reveal="" onMouseMove={handleCardSpotlight}>
+            <article id="kpss-cografya" className="mobile-project mobile-project--geography" aria-labelledby="geography-title" data-reveal="" onMouseMove={handleCard3DTilt} onMouseLeave={handleCard3DReset}>
               <div className="mobile-project__art"><GeographyPortfolioVisual /></div>
               <div className="mobile-project__body"><div className="mobile-project__meta"><span>Eğitim · İnteraktif haritalar</span><b>Yayında</b></div><h3 id="geography-title">KPSS Coğrafya <span>Haritalarla</span></h3><p>Türkiye coğrafyasını interaktif haritalarla öğrenmek, konumları bulmak ve bilgileri tekrar etmek için geliştirdiğimiz KPSS hazırlık uygulaması.</p><div className="tag-row"><span>Eğitim uygulaması</span><span>Android</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href={geography.url} target="_blank" rel="noopener noreferrer" aria-label={geography.linkLabel}>Google Play’de incele <ArrowUpRight size={15} /></a></div></div>
             </article>
             )}
             {showCategory('game') && (
-            <article id="delivery-rush" className="mobile-project mobile-project--delivery" aria-labelledby="delivery-title" data-reveal="" onMouseMove={handleCardSpotlight}>
+            <article id="delivery-rush" className="mobile-project mobile-project--delivery" aria-labelledby="delivery-title" data-reveal="" onMouseMove={handleCard3DTilt} onMouseLeave={handleCard3DReset}>
               <div className="mobile-project__art"><DeliveryRushPortfolioVisual /></div>
               <div className="mobile-project__body"><div className="mobile-project__meta"><span>Mobil oyun · Motosiklet ve kurye</span><b>Yayında</b></div><h3 id="delivery-title">Delivery Rush</h3><p>Motosikletinle şehir trafiğini aş, kurye görevlerini tamamla ve motorunu geliştir. Sürüş ile teslimat heyecanını birleştiren mobil oyunumuz.</p><div className="tag-row"><span>Yarış oyunu</span><span>Android</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href={deliveryRush.url} target="_blank" rel="noopener noreferrer" aria-label={deliveryRush.linkLabel}>Google Play’de incele <ArrowUpRight size={15} /></a></div></div>
             </article>
             )}
             {showCategory('game') && (
-            <article id="knoway" className={`mobile-project mobile-project--knoway ${productFilter === 'all' ? 'mobile-project--wide' : ''}`} aria-labelledby="knoway-title" data-reveal="" onMouseMove={handleCardSpotlight}>
+            <article id="knoway" className={`mobile-project mobile-project--knoway ${productFilter === 'all' ? 'mobile-project--wide' : ''}`} aria-labelledby="knoway-title" data-reveal="" onMouseMove={handleCard3DTilt} onMouseLeave={handleCard3DReset}>
               <div className="mobile-project__art"><KnoWayPortfolioVisual /></div>
               <div className="mobile-project__body"><div className="mobile-project__meta"><span>Mobil oyun · Hafıza ve bulmaca</span><b>Yayında</b></div><h3 id="knoway-title">KnoWay</h3><p>Hafızanı test et, dizileri hatırla ve astronotunla engelleri aş. Minimalist bir dünyada dikkat, hatırlama ve koşuyu bir araya getiren mobil bulmaca oyunumuz.</p><div className="tag-row"><span>Hafıza oyunu</span><span>Android</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href={knoway.url} target="_blank" rel="noopener noreferrer" aria-label={knoway.linkLabel}>Google Play’de incele <ArrowUpRight size={15} /></a></div></div>
             </article>
             )}
             {showCategory('exam') && (
-            <article id="oyss" className="mobile-project mobile-project--oyss" aria-labelledby="oyss-title" data-reveal="" onMouseMove={handleCardSpotlight}>
+            <article id="oyss" className="mobile-project mobile-project--oyss" aria-labelledby="oyss-title" data-reveal="" onMouseMove={handleCard3DTilt} onMouseLeave={handleCard3DReset}>
               <div className="mobile-project__art"><OyssPortfolioVisual /></div>
               <div className="mobile-project__body"><div className="mobile-project__meta"><span>MEB yazılı ve açık uçlu hazırlık</span><b>Kapalı test</b></div><h3 id="oyss-title">OYSS Yazılı Koçum</h3><p>350 test, 60 MEB rubrikli açık uçlu soru, 50 bilgi kartı, 45 ders özeti, Pomodoro sayacı ve Takdir/Teşekkür hesaplayıcı. %100 ücretsiz eğitim uygulaması.</p><div className="tag-row"><span>Ücretsiz + AdMob</span><span>Android</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href="/oyss/">OYSS’yi keşfet <ArrowUpRight size={15} /></a><a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.oysskocum" target="_blank" rel="noopener noreferrer">Google Play <ArrowUpRight size={15} /></a></div></div>
             </article>
             )}
             {showCategory('exam') && (
-            <article id="cdl-prep" className="mobile-project mobile-project--cdl" aria-labelledby="cdl-title" data-reveal="" onMouseMove={handleCardSpotlight}>
+            <article id="cdl-prep" className="mobile-project mobile-project--cdl" aria-labelledby="cdl-title" data-reveal="" onMouseMove={handleCard3DTilt} onMouseLeave={handleCard3DReset}>
               <div className="mobile-project__art"><CdlPortfolioVisual /></div>
               <div className="mobile-project__body"><div className="mobile-project__meta"><span>ABD ticari ehliyet · 6 dil</span><b>Kapalı test</b></div><h3 id="cdl-title">CDL Prep 2027</h3><p>FMCSA uyumlu 250 soru, tek dokunuşla 6 dilde anında çeviri (EN, ES, TR, UK, RU, PL), Pre-Trip kontrol rehberi ve zamanlı deneme sınavları.</p><div className="tag-row"><span>6 Dil</span><span>Android</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href="/cdl-prep/">CDL Prep’i keşfet <ArrowUpRight size={15} /></a><a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.cdlprep2027" target="_blank" rel="noopener noreferrer">Google Play <ArrowUpRight size={15} /></a></div></div>
             </article>
             )}
             {showCategory('exam') && (
-            <article id="einbuergerungstest" className="mobile-project mobile-project--einb" aria-labelledby="einb-title" data-reveal="" onMouseMove={handleCardSpotlight}>
+            <article id="einbuergerungstest" className="mobile-project mobile-project--einb" aria-labelledby="einb-title" data-reveal="" onMouseMove={handleCard3DTilt} onMouseLeave={handleCard3DReset}>
               <div className="mobile-project__art"><EinbuergerungPortfolioVisual /></div>
               <div className="mobile-project__body"><div className="mobile-project__meta"><span>Almanya vatandaşlık sınavı · 6 dil</span><b>Kapalı test</b></div><h3 id="einb-title">Einbürgerungstest 2027</h3><p>16 eyalet dahil 275 soru, 33 soruluk sınav simülasyonu ve 6 dilde (DE, TR, EN, AR RTL, UK, RU) anında çeviri ile Almanya vatandaşlık sınavına hazırlan.</p><div className="tag-row"><span>16 Bundesländer</span><span>Android</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href="/einbuergerungstest/">Einbürgerungstest’i keşfet <ArrowUpRight size={15} /></a><a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.einbuergerung2027" target="_blank" rel="noopener noreferrer">Google Play <ArrowUpRight size={15} /></a></div></div>
             </article>
             )}
             {showCategory('exam') && (
-            <article id="cscs-test" className="mobile-project mobile-project--cscs" aria-labelledby="cscs-title" data-reveal="" onMouseMove={handleCardSpotlight}>
+            <article id="cscs-test" className="mobile-project mobile-project--cscs" aria-labelledby="cscs-title" data-reveal="" onMouseMove={handleCard3DTilt} onMouseLeave={handleCard3DReset}>
               <div className="mobile-project__art"><CscsPortfolioVisual /></div>
               <div className="mobile-project__body"><div className="mobile-project__meta"><span>İngiltere şantiye güvenliği · 6 dil</span><b>Kapalı test</b></div><h3 id="cscs-title">CSCS Test 2027</h3><p>275 CITB HS&E sorusu, 50 soruluk zamanlı denemeler, 20 BS EN ISO 7010 güvenlik levhası ve 6 dilde (EN, TR, PL, RO, ES, UK) anında çeviri.</p><div className="tag-row"><span>6 Dil</span><span>Android</span></div><div className="mobile-project__actions"><a className="card-pill-cta" href="/cscs-test/">CSCS Test’i keşfet <ArrowUpRight size={15} /></a><a className="text-link" href="https://play.google.com/store/apps/details?id=com.lunavor.cscspass" target="_blank" rel="noopener noreferrer">Google Play <ArrowUpRight size={15} /></a></div></div>
             </article>
@@ -1414,7 +1608,7 @@ function App() {
           <div className="work-section__heading" data-reveal=""><div><Eyebrow>04 / WEB SİTESİ PROJELERİ</Eyebrow><h2>İşletmelere özel<br /><em>web deneyimleri.</em></h2></div><p>Alüminyum, ahşap ve dekorasyon sektörleri için geliştirdiğimiz kurumsal web siteleri ve hizmet portfolyoları.</p></div>
           <div className="work-grid">
             {PROJECTS.filter((project) => project.kind !== 'mobile').map((project, index) => (
-              <article className={`work-card work-card--web work-card--browser ${index === 2 ? 'work-card--wide' : ''}`} key={project.id} data-reveal="" style={{ transitionDelay: `${index * 70}ms` }}>
+              <article className={`work-card work-card--web work-card--browser ${index === 2 ? 'work-card--wide' : ''}`} key={project.id} data-reveal="" style={{ transitionDelay: `${index * 70}ms` }} onMouseMove={handleCard3DTilt} onMouseLeave={handleCard3DReset}>
                 <div className="work-browser-bar" aria-hidden="true">
                   <div className="work-browser-bar__dots"><i /><i /><i /></div>
                   <span>{getCleanDomain(project.url)}</span>
@@ -1455,16 +1649,45 @@ function App() {
         </section>
 
         <section id="contact" className="contact-section-wrap section-frame section-frame--accent">
-          <div className="contact-shell" data-reveal="">
-            <div className="contact-section__intro"><Eyebrow>06 / BİRLİKTE ÜRETELİM</Eyebrow><h2>Bir sonraki<br /><em>ürün ne?</em></h2><p>Fikrinizi ve hedefinizi kısaca anlatın. Size uygun yolu birlikte bulalım.</p><a className="contact-email" href={EMAIL_LINK}><Mail size={17} />{CONTACT_EMAIL}</a><a className="contact-whatsapp" href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer"><span>WhatsApp'tan proje konuşalım</span><ArrowUpRight size={17} /></a></div>
-            <form className="contact-form" onSubmit={handleSubmit}>
-              <div className="form-field"><label htmlFor="contact-name">Ad soyad / Firma</label><input id="contact-name" name="name" type="text" placeholder="Adınızı yazın" required value={formState.name} onChange={(event) => setFormState({ ...formState, name: event.target.value })} /></div>
-              <div className="form-field"><label htmlFor="contact-email">E-posta adresi</label><input id="contact-email" name="email" type="email" placeholder="example@mail.com" required value={formState.email} onChange={(event) => setFormState({ ...formState, email: event.target.value })} /></div>
-              <div className="form-field"><label htmlFor="contact-message">Proje detayları</label><textarea id="contact-message" name="message" rows={4} placeholder="Projenizden ve hedefinizden bahsedin..." required value={formState.message} onChange={(event) => setFormState({ ...formState, message: event.target.value })} /></div>
-              <button className={`submit-button submit-button--${formStatus}`} type="submit" disabled={formStatus === 'sending'}>{formStatus === 'sending' ? 'Gönderiliyor...' : formStatus === 'success' ? 'Mesaj alındı ✓' : formStatus === 'error' ? 'Tekrar deneyin' : <>Mesajı gönder <Send size={17} /></>}</button>
-              <p className="form-status" aria-live="polite">{formStatus === 'success' ? 'Teşekkürler, en kısa sürede dönüş yapacağız.' : formStatus === 'error' ? 'Mesaj gönderilemedi. E-posta ile de ulaşabilirsiniz.' : 'Formu doldurarak doğrudan bize ulaşabilirsiniz.'}</p>
-            </form>
-          </div>
+          {(() => {
+            const activeScope = SCOPE_OPTIONS.find((s) => s.id === selectedScope) ?? SCOPE_OPTIONS[1];
+            const dynamicWhatsapp = `https://wa.me/905050627876?text=${encodeURIComponent(activeScope.msg)}`;
+            return (
+              <div className="contact-shell" data-reveal="">
+                <div className="contact-section__intro">
+                  <Eyebrow>06 / BİRLİKTE ÜRETELİM</Eyebrow>
+                  <h2>Bir sonraki<br /><em>ürün ne?</em></h2>
+                  <p>İhtiyacını seç — mesajın otomatik hazırlansın. Doğrudan form veya WhatsApp’tan bize ulaş.</p>
+                  <div className="scope-chips" role="group" aria-label="Proje türü seç">
+                    {SCOPE_OPTIONS.map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        className={`scope-chip ${selectedScope === opt.id ? 'scope-chip--active' : ''}`}
+                        onClick={() => {
+                          setSelectedScope(opt.id);
+                          setFormState((prev) => ({ ...prev, message: opt.msg }));
+                        }}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="contact-links-row">
+                    <a className="contact-email" href={EMAIL_LINK}><Mail size={17} />{CONTACT_EMAIL}</a>
+                    <a className="contact-whatsapp" href={dynamicWhatsapp} target="_blank" rel="noopener noreferrer"><span>WhatsApp’tan başlat</span><ArrowUpRight size={17} /></a>
+                  </div>
+                </div>
+                <form className="contact-form" onSubmit={handleSubmit}>
+                  <div className="form-field"><label htmlFor="contact-name">Ad soyad / Firma</label><input id="contact-name" name="name" type="text" placeholder="Adınızı yazın" required value={formState.name} onChange={(event) => setFormState({ ...formState, name: event.target.value })} /></div>
+                  <div className="form-field"><label htmlFor="contact-email">E-posta adresi</label><input id="contact-email" name="email" type="email" placeholder="example@mail.com" required value={formState.email} onChange={(event) => setFormState({ ...formState, email: event.target.value })} /></div>
+                  <div className="form-field"><label htmlFor="contact-message">Proje detayları</label><textarea id="contact-message" name="message" rows={4} placeholder="Projenizden ve hedefinizden bahsedin..." required value={formState.message} onChange={(event) => setFormState({ ...formState, message: event.target.value })} /></div>
+                  <button className={`submit-button submit-button--${formStatus}`} type="submit" disabled={formStatus === 'sending'}>{formStatus === 'sending' ? 'Gönderiliyor...' : formStatus === 'success' ? 'Mesaj alındı ✓' : formStatus === 'error' ? 'Tekrar deneyin' : <>Mesajı gönder <Send size={17} /></>}</button>
+                  <p className="form-status" aria-live="polite">{formStatus === 'success' ? 'Teşekkürler, en kısa sürede dönüş yapacağız.' : formStatus === 'error' ? 'Mesaj gönderilemedi. E-posta ile de ulaşabilirsiniz.' : 'Formu doldurarak doğrudan bize ulaşabilirsiniz.'}</p>
+                </form>
+              </div>
+            );
+          })()}
         </section>
       </main>
 
@@ -1478,10 +1701,20 @@ function App() {
             <a href="/einbuergerungstest/">Einbürgerungstest 2027</a>
             <a href="/cscs-test/">CSCS Test 2027</a>
           </nav>
+          <span className="footer-status"><i aria-hidden="true" />Tüm sistemler aktif · 9 mobil ürün · Vercel Edge</span>
         </div>
         <div className="site-footer__bottom"><span>© 2026 Lunavor. Tüm hakları saklıdır.</span><nav className="site-footer__service-links" aria-label="Hizmet sayfaları"><a href="/web-sitesi/">Web</a><a href="/mobil-uygulama/">Mobil</a><a href="/yazilim-gelistirme/">Yazılım</a></nav></div>
       </footer>
+      <button
+        type="button"
+        className={`back-to-top ${showTopBtn ? 'back-to-top--visible' : ''}`}
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        aria-label="Yukarı çık"
+      >
+        <ArrowUp size={18} />
+      </button>
       <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} />
+      <AppQuickViewModal item={quickViewItem} onClose={() => setQuickViewItem(null)} />
     </div>
   );
 }
