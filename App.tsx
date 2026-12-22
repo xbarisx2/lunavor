@@ -591,6 +591,25 @@ function HeroCatalogDeck() {
   );
 }
 
+const BENTO_LANGS = [
+  { code: 'TR', name: 'Türkçe' },
+  { code: 'EN', name: 'English' },
+  { code: 'DE', name: 'Deutsch' },
+  { code: 'ES', name: 'Español' },
+  { code: 'AR', name: 'العربية · RTL' },
+  { code: 'UK', name: 'Українська' },
+  { code: 'RU', name: 'Русский' },
+  { code: 'PL', name: 'Polski' },
+];
+
+const getCleanDomain = (url: string) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+};
+
 function HeroCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -605,23 +624,22 @@ function HeroCanvas() {
     let height = 0;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let rafId = 0;
-    let visible = true;
+    let tabVisible = !document.hidden;
     const mouse = { x: -9999, y: -9999 };
-    const COUNT = window.innerWidth < 768 ? 22 : 44;
+    const COUNT = window.innerWidth < 768 ? 26 : 52;
 
     const particles = Array.from({ length: COUNT }, (_, i) => ({
       x: Math.random(),
       y: Math.random(),
-      vx: (Math.random() - 0.5) * 0.00028,
-      vy: (Math.random() - 0.5) * 0.00028,
-      r: 1.2 + Math.random() * 1.8,
+      vx: (Math.random() - 0.5) * 0.00024,
+      vy: (Math.random() - 0.5) * 0.00024,
+      r: 1.1 + Math.random() * 1.7,
       hue: i % 3 === 0 ? '94, 234, 212' : i % 3 === 1 ? '122, 162, 255' : '192, 132, 252',
     }));
 
     const resize = () => {
-      const rect = canvas.parentElement?.getBoundingClientRect();
-      width = rect ? rect.width : window.innerWidth;
-      height = rect ? rect.height : window.innerHeight;
+      width = window.innerWidth;
+      height = window.innerHeight;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
@@ -632,23 +650,17 @@ function HeroCanvas() {
     resize();
 
     const onMove = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
     };
     const onLeave = () => { mouse.x = -9999; mouse.y = -9999; };
-
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting;
-        if (visible && !rafId) rafId = window.requestAnimationFrame(tick);
-      },
-      { threshold: 0.01 },
-    );
-    io.observe(canvas);
+    const onVis = () => {
+      tabVisible = !document.hidden;
+      if (tabVisible && !rafId) rafId = window.requestAnimationFrame(tick);
+    };
 
     const tick = () => {
-      if (!visible) { rafId = 0; return; }
+      if (!tabVisible) { rafId = 0; return; }
       ctx.clearRect(0, 0, width, height);
 
       for (let i = 0; i < particles.length; i++) {
@@ -661,12 +673,11 @@ function HeroCanvas() {
         const px = p.x * width;
         const py = p.y * height;
 
-        // Subtle mouse link
         const mdx = px - mouse.x;
         const mdy = py - mouse.y;
         const md = Math.hypot(mdx, mdy);
-        if (md < 170) {
-          ctx.strokeStyle = `rgba(156, 239, 255, ${(1 - md / 170) * 0.28})`;
+        if (md < 185) {
+          ctx.strokeStyle = `rgba(156, 239, 255, ${(1 - md / 185) * 0.34})`;
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(px, py);
@@ -674,15 +685,14 @@ function HeroCanvas() {
           ctx.stroke();
         }
 
-        // Particle-to-particle constellation lines
         for (let j = i + 1; j < particles.length; j++) {
           const q = particles[j];
           const qx = q.x * width;
           const qy = q.y * height;
           const dist = Math.hypot(px - qx, py - qy);
-          if (dist < 135) {
-            ctx.strokeStyle = `rgba(148, 197, 255, ${(1 - dist / 135) * 0.14})`;
-            ctx.lineWidth = 0.8;
+          if (dist < 140) {
+            ctx.strokeStyle = `rgba(148, 197, 255, ${(1 - dist / 140) * 0.14})`;
+            ctx.lineWidth = 0.75;
             ctx.beginPath();
             ctx.moveTo(px, py);
             ctx.lineTo(qx, qy);
@@ -690,7 +700,7 @@ function HeroCanvas() {
           }
         }
 
-        ctx.fillStyle = `rgba(${p.hue}, 0.72)`;
+        ctx.fillStyle = `rgba(${p.hue}, 0.78)`;
         ctx.beginPath();
         ctx.arc(px, py, p.r, 0, Math.PI * 2);
         ctx.fill();
@@ -699,20 +709,21 @@ function HeroCanvas() {
     };
 
     window.addEventListener('resize', resize, { passive: true });
-    canvas.parentElement?.addEventListener('mousemove', onMove, { passive: true });
-    canvas.parentElement?.addEventListener('mouseleave', onLeave, { passive: true });
+    window.addEventListener('mousemove', onMove, { passive: true });
+    window.addEventListener('mouseout', onLeave, { passive: true });
+    document.addEventListener('visibilitychange', onVis);
     rafId = window.requestAnimationFrame(tick);
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
-      io.disconnect();
       window.removeEventListener('resize', resize);
-      canvas.parentElement?.removeEventListener('mousemove', onMove);
-      canvas.parentElement?.removeEventListener('mouseleave', onLeave);
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseout', onLeave);
+      document.removeEventListener('visibilitychange', onVis);
     };
   }, []);
 
-  return <canvas ref={canvasRef} className="hero-canvas" aria-hidden="true" />;
+  return <canvas ref={canvasRef} className="hero-canvas hero-canvas--global" aria-hidden="true" />;
 }
 
 function useCountUp(target: number, duration = 1150) {
@@ -892,6 +903,7 @@ function App() {
 
   return (
     <div className="lunavor-site" ref={siteRootRef}>
+      <HeroCanvas />
       <div className="cursor-aura" ref={auraRef} aria-hidden="true" />
       <div className="scroll-progress" ref={scrollBarRef} aria-hidden="true" />
       <a className="skip-link" href="#main-content">İçeriğe geç</a>
@@ -939,13 +951,15 @@ function App() {
 
       <main id="main-content">
         <section id="top" className="hero section-frame">
-          <HeroCanvas />
           <div className="hero__grid" aria-hidden="true" />
           <div className="hero__glow hero__glow--one" aria-hidden="true" />
           <div className="hero__glow hero__glow--two" aria-hidden="true" />
 
           <div className="hero__content hero__content--enter">
-            <Eyebrow>KİŞİYE ÖZEL DİJİTAL ÜRÜNLER</Eyebrow>
+            <div className="hero-beacon">
+              <span className="hero-beacon__dot" aria-hidden="true" />
+              <span>2027 Serisi · 9 Mobil Ürün · TR · US · DE · UK</span>
+            </div>
             <h1>
               Fikrinizi<br />
               <span className="kinetic-slot">
@@ -984,40 +998,91 @@ function App() {
           </div>
         </section>
 
-        <section id="studio-pillars" className="pillars-strip" aria-label="Lunavor yaklaşımı">
-          <div className="pillars-strip__grid">
-            {STUDIO_PILLARS.map((pillar, index) => (
-              <div className="pillar-item" key={pillar.num} data-reveal="" style={{ transitionDelay: `${index * 60}ms` }}>
-                <span className="pillar-item__num">{pillar.num}</span>
-                <strong>{pillar.title}</strong>
-                <p>{pillar.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section id="services" className="answer-section section-frame section-frame--light" aria-labelledby="services-title">
+        <section id="services" className="answer-section section-frame bento-studio" aria-labelledby="services-title">
           <div className="section-intro" data-reveal="">
-            <div><Eyebrow>02 / HİZMETLERİMİZ</Eyebrow><h2 id="services-title">İhtiyacınıza uygun<br /><em>dijital çözümler.</em></h2></div>
-            <p>Web sitesi, mobil uygulama veya özel yazılım. Fikrinizi net bir planla tasarlıyor, geliştiriyor ve yayına hazırlıyoruz.</p>
+            <div><Eyebrow>02 / LUNAVOR STÜDYO</Eyebrow><h2 id="services-title">Fikirden küresel<br /><em>dijital imparatorluğa.</em></h2></div>
+            <p>Kendi mobil ürünlerimizi sıfırdan geliştirip yayınlıyor; aynı mühendislik kalitesini markanızın web ve yazılım projelerine taşıyoruz.</p>
           </div>
-          <div className="service-grid">
-            {serviceCards.map((service, index) => (
-              <a
-                className="service-card"
-                href={service.href}
-                key={service.number}
-                aria-label={`${service.title} geliştirme hizmetini incele`}
-                data-reveal=""
-                style={{ transitionDelay: `${index * 65}ms` }}
-                onMouseMove={handleCardSpotlight}
-              >
-                <div className="service-card__top"><span className="service-card__icon">{service.icon}</span><span className="service-card__number">{service.number}</span></div>
-                <div className="service-card__copy"><h3>{service.title}</h3><p>{service.description}</p></div>
-                <ul className="service-card__features">{service.features.map((feature) => <li key={feature}><Check size={14} aria-hidden="true" />{feature}</li>)}</ul>
-                <div className="service-card__bottom"><span>Hizmeti incele</span><ArrowUpRight size={17} /></div>
-              </a>
-            ))}
+
+          <div className="bento-grid">
+            <a className="bento-card bento-card--wide" href="/mobil-uygulama/" data-reveal="" onMouseMove={handleCardSpotlight}>
+              <div className="bento-card__head">
+                <span className="bento-card__icon bento-card__icon--teal"><Smartphone size={20} strokeWidth={1.8} /></span>
+                <span className="bento-card__num">01 / MOBİL</span>
+              </div>
+              <h3>Mobil Uygulama &amp; Ürün Stüdyosu</h3>
+              <p>Flutter ve modern Android/iOS mimarisiyle çevrimdışı çalışan, abonelik ve reklam altyapısı hazır, mağaza onaylı ürünler.</p>
+              <div className="bento-app-cluster" aria-hidden="true">
+                {CATALOG_SPOTLIGHTS.slice(0, 6).map((item) => (
+                  <img key={item.id} src={item.iconUrl} alt="" width="44" height="44" loading="lazy" decoding="async" />
+                ))}
+                <span>+3</span>
+              </div>
+              <div className="bento-metrics">
+                <span>Play Billing 8.x</span>
+                <span>AdMob G-Rated</span>
+                <span>Offline-First</span>
+              </div>
+              <div className="bento-card__link">Mobil geliştirmeyi incele <ArrowUpRight size={16} /></div>
+            </a>
+
+            <a className="bento-card bento-card--narrow" href="/web-sitesi/" data-reveal="" style={{ transitionDelay: '70ms' }} onMouseMove={handleCardSpotlight}>
+              <div className="bento-card__head">
+                <span className="bento-card__icon bento-card__icon--blue"><Globe2 size={20} strokeWidth={1.8} /></span>
+                <span className="bento-card__num">02 / WEB &amp; GEO</span>
+              </div>
+              <h3>Ultra Hızlı Web &amp; AI SEO</h3>
+              <p>120fps arayüz, <code>llms.txt</code> ve zengin Schema.org ile hem Google’da hem yapay zekâ aramalarında öne çıkın.</p>
+              <div className="bento-gauges" aria-label="Hedef performans skorları">
+                {[
+                  { label: 'Hız', score: '100', color: '#5eead4' },
+                  { label: 'SEO', score: '100', color: '#7aa2ff' },
+                  { label: 'GEO', score: '100', color: '#c084fc' },
+                ].map((g) => (
+                  <div className="bento-gauge" key={g.label}>
+                    <svg viewBox="0 0 64 64" width="60" height="60" aria-hidden="true">
+                      <circle cx="32" cy="32" r="26" className="bento-gauge__track" />
+                      <circle cx="32" cy="32" r="26" className="bento-gauge__arc" style={{ stroke: g.color }} />
+                    </svg>
+                    <strong>{g.score}</strong>
+                    <span>{g.label}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="bento-card__link">Web hizmetini incele <ArrowUpRight size={16} /></div>
+            </a>
+
+            <a className="bento-card bento-card--narrow" href="/yazilim-gelistirme/" data-reveal="" style={{ transitionDelay: '120ms' }} onMouseMove={handleCardSpotlight}>
+              <div className="bento-card__head">
+                <span className="bento-card__icon bento-card__icon--violet"><Code2 size={20} strokeWidth={1.8} /></span>
+                <span className="bento-card__num">03 / OTOMASYON</span>
+              </div>
+              <h3>Özel Yazılım &amp; Yayın Hattı</h3>
+              <p>Tek komutla otomatik derleme, test, Play Developer API yayını ve özel yönetim panelleri.</p>
+              <div className="bento-terminal" aria-hidden="true">
+                <div className="bento-terminal__bar"><i /><i /><i /><span>deploy.mjs</span></div>
+                <p><b>$</b> lunavor deploy --all --track=alpha</p>
+                <p className="is-ok">✓ oyss v2.1.1+9 → live [completed]</p>
+                <p className="is-ok">✓ cdl · einb · cscs → live [4/4 OK]</p>
+                <p className="is-pulse">› ready for production<span className="bento-cursor">_</span></p>
+              </div>
+              <div className="bento-card__link">Yazılım çözümlerini incele <ArrowUpRight size={16} /></div>
+            </a>
+
+            <a className="bento-card bento-card--wide" href="#mobile-products" data-reveal="" style={{ transitionDelay: '170ms' }} onMouseMove={handleCardSpotlight}>
+              <div className="bento-card__head">
+                <span className="bento-card__icon bento-card__icon--amber"><Sparkles size={20} strokeWidth={1.8} /></span>
+                <span className="bento-card__num">04 / GLOBAL</span>
+              </div>
+              <h3>8 Dilde Çok Pazarlı Ürün Motoru</h3>
+              <p>Aynı yüksek kaliteli çekirdek mimariyle ABD, Almanya, İngiltere ve Türkiye pazarlarına yerelleştirilmiş sınav ve yardımcı uygulamalar.</p>
+              <div className="bento-langs">
+                {BENTO_LANGS.map((lang) => (
+                  <span key={lang.code}><b>{lang.code}</b>{lang.name}</span>
+                ))}
+              </div>
+              <div className="bento-card__link">Tüm mobil ürünleri gör <ArrowUpRight size={16} /></div>
+            </a>
           </div>
         </section>
 
@@ -1099,7 +1164,12 @@ function App() {
           <div className="work-section__heading" data-reveal=""><div><Eyebrow>04 / WEB SİTESİ PROJELERİ</Eyebrow><h2>İşletmelere özel<br /><em>web deneyimleri.</em></h2></div><p>Alüminyum, ahşap ve dekorasyon sektörleri için geliştirdiğimiz kurumsal web siteleri ve hizmet portfolyoları.</p></div>
           <div className="work-grid">
             {PROJECTS.filter((project) => project.kind !== 'mobile').map((project, index) => (
-              <article className={`work-card work-card--web ${index === 2 ? 'work-card--wide' : ''}`} key={project.id} data-reveal="" style={{ transitionDelay: `${index * 70}ms` }}>
+              <article className={`work-card work-card--web work-card--browser ${index === 2 ? 'work-card--wide' : ''}`} key={project.id} data-reveal="" style={{ transitionDelay: `${index * 70}ms` }}>
+                <div className="work-browser-bar" aria-hidden="true">
+                  <div className="work-browser-bar__dots"><i /><i /><i /></div>
+                  <span>{getCleanDomain(project.url)}</span>
+                  <ExternalLink size={12} />
+                </div>
                 <a href={project.url} target={project.url.startsWith('https://') ? '_blank' : undefined} rel={project.url.startsWith('https://') ? 'noopener noreferrer' : undefined} aria-label={project.linkLabel ?? `${project.title} projesini görüntüle`}>
                   {project.status && <span className="work-card__status">{project.status}</span>}
                   <div className="work-card__image">
@@ -1114,31 +1184,37 @@ function App() {
 
         <section id="process" className="process-section section-frame">
           <div className="process-section__heading" data-reveal=""><Eyebrow>05 / NASIL ÇALIŞIYORUZ?</Eyebrow><h2>Az gürültü.<br /><em>Çok netlik.</em></h2><p>İhtiyacı anlayıp sade bir planla tasarım, geliştirme, test ve yayın adımlarını birlikte yürütürüz.</p></div>
-          <div className="process-list">
-            {processSteps.map((step, index) => (
-              <div
-                className="process-row"
-                key={step.number}
-                data-reveal=""
-                style={{ transitionDelay: `${index * 60}ms` }}
-                onMouseMove={handleCardSpotlight}
-              >
-                <span className="process-row__number">{step.number}</span><h3>{step.title}</h3><p>{step.text}</p><ArrowUpRight size={19} />
-              </div>
-            ))}
+          <div className="process-timeline-wrap">
+            <div className="process-timeline-beam" aria-hidden="true" />
+            <div className="process-list">
+              {processSteps.map((step, index) => (
+                <div
+                  className="process-row"
+                  key={step.number}
+                  data-reveal=""
+                  style={{ transitionDelay: `${index * 60}ms` }}
+                  onMouseMove={handleCardSpotlight}
+                >
+                  <div className="process-node" aria-hidden="true" />
+                  <span className="process-row__number">{step.number}</span><h3>{step.title}</h3><p>{step.text}</p><ArrowUpRight size={19} />
+                </div>
+              ))}
+            </div>
           </div>
           <div className="principles"><span><Check size={15} /> SEO temeli</span><span><Check size={15} /> Mobil uyum</span><span><Check size={15} /> Bakımı kolay kod</span><span><ShieldCheck size={15} /> Güvenli başlangıç</span></div>
         </section>
 
-        <section id="contact" className="contact-section section-frame section-frame--accent">
-          <div className="contact-section__intro" data-reveal=""><Eyebrow>06 / BİRLİKTE ÜRETELİM</Eyebrow><h2>Bir sonraki<br /><em>ürün ne?</em></h2><p>Fikrinizi ve hedefinizi kısaca anlatın. Size uygun yolu birlikte bulalım.</p><a className="contact-email" href={EMAIL_LINK}><Mail size={17} />{CONTACT_EMAIL}</a><a className="contact-whatsapp" href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer"><span>WhatsApp'tan proje konuşalım</span><ArrowUpRight size={17} /></a></div>
-          <form className="contact-form" onSubmit={handleSubmit} data-reveal="">
-            <div className="form-field"><label htmlFor="contact-name">Ad soyad / Firma</label><input id="contact-name" name="name" type="text" placeholder="Adınızı yazın" required value={formState.name} onChange={(event) => setFormState({ ...formState, name: event.target.value })} /></div>
-            <div className="form-field"><label htmlFor="contact-email">E-posta adresi</label><input id="contact-email" name="email" type="email" placeholder="example@mail.com" required value={formState.email} onChange={(event) => setFormState({ ...formState, email: event.target.value })} /></div>
-            <div className="form-field"><label htmlFor="contact-message">Proje detayları</label><textarea id="contact-message" name="message" rows={4} placeholder="Projenizden ve hedefinizden bahsedin..." required value={formState.message} onChange={(event) => setFormState({ ...formState, message: event.target.value })} /></div>
-            <button className={`submit-button submit-button--${formStatus}`} type="submit" disabled={formStatus === 'sending'}>{formStatus === 'sending' ? 'Gönderiliyor...' : formStatus === 'success' ? 'Mesaj alındı ✓' : formStatus === 'error' ? 'Tekrar deneyin' : <>Mesajı gönder <Send size={17} /></>}</button>
-            <p className="form-status" aria-live="polite">{formStatus === 'success' ? 'Teşekkürler, en kısa sürede dönüş yapacağız.' : formStatus === 'error' ? 'Mesaj gönderilemedi. E-posta ile de ulaşabilirsiniz.' : 'Formu doldurarak doğrudan bize ulaşabilirsiniz.'}</p>
-          </form>
+        <section id="contact" className="contact-section-wrap section-frame section-frame--accent">
+          <div className="contact-shell" data-reveal="">
+            <div className="contact-section__intro"><Eyebrow>06 / BİRLİKTE ÜRETELİM</Eyebrow><h2>Bir sonraki<br /><em>ürün ne?</em></h2><p>Fikrinizi ve hedefinizi kısaca anlatın. Size uygun yolu birlikte bulalım.</p><a className="contact-email" href={EMAIL_LINK}><Mail size={17} />{CONTACT_EMAIL}</a><a className="contact-whatsapp" href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer"><span>WhatsApp'tan proje konuşalım</span><ArrowUpRight size={17} /></a></div>
+            <form className="contact-form" onSubmit={handleSubmit}>
+              <div className="form-field"><label htmlFor="contact-name">Ad soyad / Firma</label><input id="contact-name" name="name" type="text" placeholder="Adınızı yazın" required value={formState.name} onChange={(event) => setFormState({ ...formState, name: event.target.value })} /></div>
+              <div className="form-field"><label htmlFor="contact-email">E-posta adresi</label><input id="contact-email" name="email" type="email" placeholder="example@mail.com" required value={formState.email} onChange={(event) => setFormState({ ...formState, email: event.target.value })} /></div>
+              <div className="form-field"><label htmlFor="contact-message">Proje detayları</label><textarea id="contact-message" name="message" rows={4} placeholder="Projenizden ve hedefinizden bahsedin..." required value={formState.message} onChange={(event) => setFormState({ ...formState, message: event.target.value })} /></div>
+              <button className={`submit-button submit-button--${formStatus}`} type="submit" disabled={formStatus === 'sending'}>{formStatus === 'sending' ? 'Gönderiliyor...' : formStatus === 'success' ? 'Mesaj alındı ✓' : formStatus === 'error' ? 'Tekrar deneyin' : <>Mesajı gönder <Send size={17} /></>}</button>
+              <p className="form-status" aria-live="polite">{formStatus === 'success' ? 'Teşekkürler, en kısa sürede dönüş yapacağız.' : formStatus === 'error' ? 'Mesaj gönderilemedi. E-posta ile de ulaşabilirsiniz.' : 'Formu doldurarak doğrudan bize ulaşabilirsiniz.'}</p>
+            </form>
+          </div>
         </section>
       </main>
 
