@@ -69,10 +69,10 @@ const serviceCards = [
 ];
 
 const processSteps = [
-  { number: '01', title: 'Dinleriz', text: 'Fikri, ihtiyacı ve ulaşmak istediğiniz kişiyi netleştiririz.' },
-  { number: '02', title: 'Planlarız', text: 'Kapsamı, deneyimi ve yayın hedefini sade bir yol haritasına çeviririz.' },
-  { number: '03', title: 'Üretiriz', text: 'Tasarım ve geliştirmeyi aynı hedef etrafında birlikte ilerletiriz.' },
-  { number: '04', title: 'Yayınlarız', text: 'Test, mağaza hazırlığı ve teslim adımlarını tamamlarız.' },
+  { number: '01', title: 'Dinleriz', text: 'Fikri, ihtiyacı ve ulaşmak istediğiniz kişiyi netleştiririz.', deliverable: 'Keşif & Kapsam' },
+  { number: '02', title: 'Planlarız', text: 'Kapsamı, deneyimi ve yayın hedefini sade bir yol haritasına çeviririz.', deliverable: 'UI/UX & Mimari' },
+  { number: '03', title: 'Üretiriz', text: 'Tasarım ve geliştirmeyi aynı hedef etrafında birlikte ilerletiriz.', deliverable: 'Kod & Test' },
+  { number: '04', title: 'Yayınlarız', text: 'Test, mağaza hazırlığı ve teslim adımlarını tamamlarız.', deliverable: 'Mağaza & Canlı Yayın' },
 ];
 
 const takasso = PROJECTS.find((project) => project.title === 'Takasso') ?? PROJECTS[0];
@@ -1459,10 +1459,14 @@ function App() {
                     >
                       <img src={item.iconUrl} alt="" width="24" height="24" loading="lazy" decoding="async" />
                       <span>{item.title}</span>
+                      <i className={item.status === 'Yayında' ? 'is-live' : 'is-test'} aria-hidden="true" />
                     </button>
                   ))}
                 </div>
-                <div className="studio-cell__meta">Flutter · Play Billing 8.x · AdMob · Offline-First</div>
+                <div className="studio-cell__meta">
+                  <span>Flutter · Play Billing 8.x · AdMob · Offline-First</span>
+                  <b>9 ürün · 4 pazar</b>
+                </div>
               </div>
 
               <div className="studio-cell studio-cell--narrow" onMouseMove={handleCardSpotlight}>
@@ -1490,6 +1494,10 @@ function App() {
                     </div>
                   ))}
                 </dl>
+                <div className="studio-cell__meta">
+                  <span>Core Web Vitals · Structured Data</span>
+                  <b>Google + AI Hazır</b>
+                </div>
               </div>
 
               <div className="studio-cell studio-cell--narrow" onMouseMove={handleCardSpotlight}>
@@ -1650,7 +1658,8 @@ function App() {
                   onMouseMove={handleCardSpotlight}
                 >
                   <div className="process-node" aria-hidden="true" />
-                  <span className="process-row__number">{step.number}</span><h3>{step.title}</h3><p>{step.text}</p><ArrowUpRight size={19} />
+                  <span className="process-row__number">{step.number}</span><h3>{step.title}</h3><p>{step.text}</p>
+                  <div className="process-row__foot"><span>{step.deliverable}</span><ArrowUpRight size={16} /></div>
                 </div>
               ))}
             </div>
@@ -1702,18 +1711,64 @@ function App() {
       </main>
 
       <footer className="site-footer">
-        <div className="site-footer__top"><a href="#top" aria-label="Lunavor ana sayfa"><BrandMark /></a><p>Kişiye ve işletmeye özel web siteleri, mobil uygulamalar ve yazılım çözümleri.</p><div className="site-footer__links"><a href={INSTAGRAM_LINK} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Instagram size={18} /></a><a href={EMAIL_LINK} aria-label="E-posta"><Mail size={18} /></a></div></div>
-        <div className="site-footer__apps">
-          <nav aria-label="Mobil ürün sayfaları">
-            <a href="/atamacep/">AtamaCep</a>
-            <a href="/oyss/">OYSS Yazılı Koçum</a>
-            <a href="/cdl-prep/">CDL Prep 2027</a>
-            <a href="/einbuergerungstest/">Einbürgerungstest 2027</a>
-            <a href="/cscs-test/">CSCS Test 2027</a>
-          </nav>
-          <span className="footer-status"><i aria-hidden="true" />Tüm sistemler aktif · 9 mobil ürün · Vercel Edge</span>
+        <div className="footer-inner">
+          <div className="footer-grid">
+            <div className="footer-brand">
+              <a href="#top" aria-label="Lunavor ana sayfa"><BrandMark /></a>
+              <p>Kişiye ve işletmeye özel web siteleri, mobil uygulamalar ve ölçeklenebilir yazılım çözümleri.</p>
+              <span className="footer-status"><i aria-hidden="true" />Tüm sistemler aktif · 9 mobil ürün</span>
+              <div className="site-footer__links">
+                <a href={INSTAGRAM_LINK} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Instagram size={17} /></a>
+                <a href={EMAIL_LINK} aria-label="E-posta"><Mail size={17} /></a>
+              </div>
+            </div>
+
+            <div className="footer-col">
+              <h3>Mobil Ürünler</h3>
+              <nav aria-label="Mobil ürün sayfaları">
+                <a href="/atamacep/">AtamaCep</a>
+                <a href="/oyss/">OYSS Yazılı Koçum</a>
+                <a href="/cdl-prep/">CDL Prep 2027</a>
+                <a href="/einbuergerungstest/">Einbürgerungstest 2027</a>
+                <a href="/cscs-test/">CSCS Test 2027</a>
+              </nav>
+            </div>
+
+            <div className="footer-col">
+              <h3>Hizmetler</h3>
+              <nav aria-label="Hizmet sayfaları">
+                <a href="/web-sitesi/">Web Sitesi</a>
+                <a href="/mobil-uygulama/">Mobil Uygulama</a>
+                <a href="/yazilim-gelistirme/">Özel Yazılım</a>
+                <a href="#mobile-products">Tüm Mobil Ürünler</a>
+              </nav>
+            </div>
+
+            <div className="footer-col">
+              <h3>İletişim</h3>
+              <nav aria-label="İletişim kanalları">
+                <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">WhatsApp · Proje Konuşalım</a>
+                <a href={EMAIL_LINK}>{CONTACT_EMAIL}</a>
+                <a href={INSTAGRAM_LINK} target="_blank" rel="noopener noreferrer">Instagram</a>
+              </nav>
+              <button type="button" className="footer-cmd-btn" onClick={() => setCmdOpen(true)}>
+                <Search size={13} aria-hidden="true" /> Hızlı Arama <kbd>⌘K</kbd>
+              </button>
+            </div>
+          </div>
+
+          <div className="footer-bottom">
+            <span>© 2026 Lunavor. Tüm hakları saklıdır.</span>
+            <span className="footer-bottom__markets">TR · US · DE · UK</span>
+            <nav className="site-footer__service-links" aria-label="Alt hizmet bağlantıları">
+              <a href="/web-sitesi/">Web</a>
+              <a href="/mobil-uygulama/">Mobil</a>
+              <a href="/yazilim-gelistirme/">Yazılım</a>
+            </nav>
+          </div>
+
+          <div className="footer-wordmark" aria-hidden="true">LUNAVOR</div>
         </div>
-        <div className="site-footer__bottom"><span>© 2026 Lunavor. Tüm hakları saklıdır.</span><nav className="site-footer__service-links" aria-label="Hizmet sayfaları"><a href="/web-sitesi/">Web</a><a href="/mobil-uygulama/">Mobil</a><a href="/yazilim-gelistirme/">Yazılım</a></nav></div>
       </footer>
       <button
         type="button"
