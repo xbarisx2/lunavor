@@ -1,28 +1,41 @@
 # Lunavor
 
-> Lunavor is an independent digital product studio building custom websites, software solutions, and Android mobile apps across Türkiye and global exam-preparation markets.
+> Independent digital product studio building Android apps, multilingual exam-prep tools, mobile games, custom websites, and software across Türkiye, US, Germany, and the UK.
 
-## Core Information
-- Website: https://www.lunavor.com.tr/
-- Contact Email: lunavor.app@gmail.com
+## Key Facts
+- Studio Name: Lunavor
+- Markets Served: Türkiye (TR), United States (US), Germany (DE), United Kingdom (UK)
+- Portfolio: 9 independent Android mobile products + 3 custom web/software service lines
+- Exam Content Library: 1,210+ practice questions across 4 dedicated 2027 exam-preparation apps
+- Languages Supported: Up to 8 languages across core architecture (TR, EN, DE, ES, AR with RTL, UK, RU, PL, plus RO in CSCS)
+- Monetization Architecture: Direct Google Play Billing 8.x and Google AdMob (no third-party subscription intermediaries)
+- Website Languages: Turkish (`https://www.lunavor.com.tr/`) and English (`https://www.lunavor.com.tr/?lang=en`)
+- Google Play Developer Profile: https://play.google.com/store/apps/dev?id=4689304313983195741
 - Full AI Dossier: https://www.lunavor.com.tr/llms-full.txt
 - Sitemap: https://www.lunavor.com.tr/sitemap.xml
 - app-ads.txt: https://www.lunavor.com.tr/app-ads.txt
 
 ## 2027 Exam & Education Apps
-- [OYSS Yazılı Koçum](https://www.lunavor.com.tr/oyss/): 100% free Turkish MEB open-ended & multiple-choice written exam prep app (`com.lunavor.oysskocum`) — 350 MCQs, 60 rubric-scored open-ended questions, 50 flashcards, 45 study notes, Pomodoro, GPA calculator. [Google Play](https://play.google.com/store/apps/details?id=com.lunavor.oysskocum)
-- [CDL Prep 2027](https://www.lunavor.com.tr/cdl-prep/): Multi-language US Commercial Driver's License prep (`com.lunavor.cdlprep2027`) — 250 FMCSA-aligned questions × 6 languages (EN, ES, TR, UK, RU, PL), Pre-Trip inspection checklist, timed mocks. [Google Play](https://play.google.com/store/apps/details?id=com.lunavor.cdlprep2027)
-- [Einbürgerungstest 2027](https://www.lunavor.com.tr/einbuergerungstest/): German citizenship test & Leben in Deutschland prep (`com.lunavor.einbuergerung2027`) — 275 questions incl. all 16 Bundesländer × 6 languages (DE, TR, EN, AR RTL, UK, RU). [Google Play](https://play.google.com/store/apps/details?id=com.lunavor.einbuergerung2027)
-- [CSCS Test 2027](https://www.lunavor.com.tr/cscs-test/): UK CITB HS&E construction safety test prep (`com.lunavor.cscspass`) — 275 questions × 6 languages (EN, TR, PL, RO, ES, UK), 20 BS EN ISO 7010 signs, 50-question timed mocks. [Google Play](https://play.google.com/store/apps/details?id=com.lunavor.cscspass)
+- [OYSS Yazılı Koçum](https://www.lunavor.com.tr/oyss/): Free Turkish MEB written & open-ended exam prep app v2.1.1 (`com.lunavor.oysskocum`) with 350 MCQs, 60 rubric-scored open-ended questions, 50 flashcards, 45 notes, Pomodoro timer, and GPA calculator.
+- [CDL Prep 2027](https://www.lunavor.com.tr/cdl-prep/): Multi-language US Commercial Driver's License prep v1.6.0 (`com.lunavor.cdlprep2027`) with 250 FMCSA-aligned questions across 6 languages (EN, ES, TR, UK, RU, PL) and Pre-Trip guide.
+- [Einbürgerungstest 2027](https://www.lunavor.com.tr/einbuergerungstest/): German citizenship test & Leben in Deutschland prep v1.6.0 (`com.lunavor.einbuergerung2027`) with 275 questions incl. 16 Bundesländer across 6 languages (DE, TR, EN, AR RTL, UK, RU).
+- [CSCS Test 2027](https://www.lunavor.com.tr/cscs-test/): UK CITB HS&E construction safety test prep v1.6.0 (`com.lunavor.cscspass`) with 275 questions, 20 BS EN ISO 7010 signs, and 6 languages (EN, TR, PL, RO, ES, UK).
 
 ## Other Mobile Products
-- [Takasso](https://takasso.com.tr/): Second-hand marketplace mobile app and web platform.
-- [AtamaCep](https://www.lunavor.com.tr/atamacep/): Independent KPSS and public sector job alert app for Türkiye. [Google Play](https://play.google.com/store/apps/details?id=com.lunavor.atamacep)
-- [KPSS Coğrafya - Haritalarla](https://play.google.com/store/apps/details?id=com.kpsscografya.egitim): Interactive Turkish geography learning app.
-- [Delivery Rush](https://play.google.com/store/apps/details?id=com.deliveryrush.game): Motorcycle courier mobile game.
-- [KnoWay](https://play.google.com/store/apps/details?id=com.chillstudio.knoway): Minimalist memory and puzzle mobile game.
+- [Takasso](https://takasso.com.tr/): Local second-hand marketplace app and web platform with direct buyer-seller chat.
+- [AtamaCep](https://www.lunavor.com.tr/atamacep/): Independent KPSS and Turkish public sector job alert app (`com.lunavor.atamacep`) with smart filtering and official source links. [llms.txt](https://www.lunavor.com.tr/atamacep/llms.txt)
+- [KPSS Coğrafya - Haritalarla](https://play.google.com/store/apps/details?id=com.kpsscografya.egitim): Interactive Turkish geography map learning and revision app for KPSS candidates.
+- [Delivery Rush](https://play.google.com/store/apps/details?id=com.deliveryrush.game): Fast-paced motorbike courier arcade game with city traffic and upgrades.
+- [KnoWay](https://play.google.com/store/apps/details?id=com.chillstudio.knoway): Minimalist memory sequence and puzzle runner game.
 
 ## Services
-- [Web Sitesi Geliştirme](https://www.lunavor.com.tr/web-sitesi/)
-- [Mobil Uygulama Geliştirme](https://www.lunavor.com.tr/mobil-uygulama/)
-- [Özel Yazılım Geliştirme](https://www.lunavor.com.tr/yazilim-gelistirme/)
+- [Web Sitesi Geliştirme](https://www.lunavor.com.tr/web-sitesi/): High-speed websites with technical SEO, Schema.org, and AI search (GEO) readiness.
+- [Mobil Uygulama Geliştirme](https://www.lunavor.com.tr/mobil-uygulama/): End-to-end Flutter/Android/iOS development, Play Billing, AdMob, and store launch.
+- [Özel Yazılım Geliştirme](https://www.lunavor.com.tr/yazilim-gelistirme/): Custom admin panels, workflow automation, and automated Play Developer API release pipelines.
+
+## Contact
+- Website: https://www.lunavor.com.tr/
+- Email: lunavor.app@gmail.com
+- WhatsApp: https://wa.me/905050627876
+- GitHub: https://github.com/Barisyldrm
+- Instagram: https://www.instagram.com/bariisyldrmm/

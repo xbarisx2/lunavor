@@ -1,40 +1,109 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.lunavor.com.tr/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="tr-TR" href="https://www.lunavor.com.tr/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lunavor.com.tr/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lunavor.com.tr/" />
   </url>
   <url>
     <loc>https://www.lunavor.com.tr/web-sitesi/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.lunavor.com.tr/mobil-uygulama/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.lunavor.com.tr/yazilim-gelistirme/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
-  <url><loc>https://www.lunavor.com.tr/atamacep/</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://www.lunavor.com.tr/atamacep/kpss-kamu-ilanlari.html</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://www.lunavor.com.tr/atamacep/kpsssiz-kamu-personel-alimi.html</loc><lastmod>2026-11-14</lastmod></url>
-  <url><loc>https://www.lunavor.com.tr/atamacep/atama-bildirimleri.html</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://www.lunavor.com.tr/atamacep/kpss-puan-turu-yil-taban-puan.html</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://www.lunavor.com.tr/oyss/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.lunavor.com.tr/oyss/privacy.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://www.lunavor.com.tr/cdl-prep/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.lunavor.com.tr/cdl-prep/privacy.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://www.lunavor.com.tr/einbuergerungstest/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.lunavor.com.tr/einbuergerungstest/privacy.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://www.lunavor.com.tr/cscs-test/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.lunavor.com.tr/cscs-test/privacy.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url>
+    <loc>https://www.lunavor.com.tr/atamacep/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.lunavor.com.tr/atamacep/kpss-kamu-ilanlari.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.lunavor.com.tr/atamacep/kpsssiz-kamu-personel-alimi.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.lunavor.com.tr/atamacep/atama-bildirimleri.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.lunavor.com.tr/atamacep/kpss-puan-turu-yil-taban-puan.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.lunavor.com.tr/oyss/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.lunavor.com.tr/oyss/privacy.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.lunavor.com.tr/cdl-prep/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.lunavor.com.tr/cdl-prep/privacy.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.lunavor.com.tr/einbuergerungstest/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.lunavor.com.tr/einbuergerungstest/privacy.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.lunavor.com.tr/cscs-test/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.lunavor.com.tr/cscs-test/privacy.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>

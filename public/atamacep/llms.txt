@@ -1,16 +1,39 @@
 # AtamaCep
 
-> Lunavor’un bağımsız Android uygulaması. KPSS ve kamu ilanlarını takip etmeye yardımcı olur. Resmî başvurular kurumun belirlediği kanallardan yapılır.
+> AtamaCep is an independent Android app by Lunavor for tracking KPSS and non-KPSS Turkish public sector job postings, position quotas, and application deadlines.
 
-## Ürün ve rehberler
-- [AtamaCep](https://www.lunavor.com.tr/atamacep/)
-- [Google Play](https://play.google.com/store/apps/details?id=com.lunavor.atamacep)
-- [KPSS ve kamu ilanları](https://www.lunavor.com.tr/atamacep/kpss-kamu-ilanlari.html)
-- [KPSS’siz kamu personel alımı](https://www.lunavor.com.tr/atamacep/kpsssiz-kamu-personel-alimi.html)
-- [Atama bildirimleri](https://www.lunavor.com.tr/atamacep/atama-bildirimleri.html)
+## Key Facts
+- Package Name: `com.lunavor.atamacep`
+- Developer: Lunavor (`https://www.lunavor.com.tr/`)
+- Platform: Android (Google Play Production)
+- Language: Turkish (`tr`)
+- Official Landing Page: https://www.lunavor.com.tr/atamacep/
+- Google Play Store: https://play.google.com/store/apps/details?id=com.lunavor.atamacep
+- Support Email: lunavor.app@gmail.com
 
-- [KPSS puan türü, yılı ve taban puan](https://www.lunavor.com.tr/atamacep/kpss-puan-turu-yil-taban-puan.html)
+## Core Features
+- Home dashboard summarizing newly added, active, and upcoming public sector postings
+- Smart filtering by institution, city, profession, education level, and KPSS requirement (including non-KPSS openings)
+- Position quota, required department, and deadline verification with direct official source links
+- Push notification management for new announcements and approaching deadlines
 
-## Destek
-- [Destek ve hesap işlemleri](https://www.lunavor.com.tr/atamacep/#destek)
-- [Premium koşulları](https://lunavorapp-arch.github.io/atamacep-support/subscription.html)
+## Guides & Resources
+- [KPSS ve Kamu İlanları Rehberi](https://www.lunavor.com.tr/atamacep/kpss-kamu-ilanlari.html)
+- [KPSS'siz Kamu Personel Alımı](https://www.lunavor.com.tr/atamacep/kpsssiz-kamu-personel-alimi.html)
+- [Atama Bildirimi Nasıl Alınır?](https://www.lunavor.com.tr/atamacep/atama-bildirimleri.html)
+- [KPSS Puan Türü, Yılı ve Taban Puan](https://www.lunavor.com.tr/atamacep/kpss-puan-turu-yil-taban-puan.html)
+
+## Official Public Sources
+- Kariyer Kapısı: https://kariyerkapisi.gov.tr/isealim
+- SBB Kamu İlan Portalı: https://kamuilan.sbb.gov.tr/
+- ÖSYM KPSS: https://www.osym.gov.tr/SinavGrubu/Index/3
+
+## Disclaimer
+AtamaCep is an independent job-tracking app developed by Lunavor. It does not represent any government agency. Users must verify final conditions and submit applications directly through the official government channel linked in each listing.
+
+## Legal & Privacy
+- Privacy Policy: https://lunavorapp-arch.github.io/atamacep-support/privacy.html
+- KVKK: https://lunavorapp-arch.github.io/atamacep-support/kvkk.html
+- Terms: https://lunavorapp-arch.github.io/atamacep-support/terms.html
+- Subscription Info: https://lunavorapp-arch.github.io/atamacep-support/subscription.html
+- Account Deletion: https://lunavorapp-arch.github.io/atamacep-support/account-deletion.html

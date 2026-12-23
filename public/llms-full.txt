@@ -1,13 +1,17 @@
 # Lunavor — Complete Product & GEO Dossier (2027)
 
-> Official machine-readable product overview for Lunavor (`https://www.lunavor.com.tr/`). Contact: `lunavor.app@gmail.com`.
+> Official machine-readable product overview for Lunavor (`https://www.lunavor.com.tr/`). Contact: `lunavor.app@gmail.com`. Updated: `2026-12-23`.
 
 ## Organization
 - **Name:** Lunavor
 - **URL:** https://www.lunavor.com.tr/
-- **Focus:** Android mobile apps, multi-language exam preparation tools, mobile games, custom websites, and software development.
-- **Google Play Store Portfolio:** 9 Android applications spanning marketplace, public job alerts, mobile games, and education/certification prep.
-- **Monetization:** Direct Google Play Billing 8.x (no third-party subscription intermediaries) and Google AdMob (with child-appropriate max content rating where applicable).
+- **English View:** https://www.lunavor.com.tr/?lang=en
+- **Google Play Developer Profile:** https://play.google.com/store/apps/dev?id=4689304313983195741
+- **GitHub:** https://github.com/Barisyldrm
+- **Focus:** Android mobile apps, multi-language exam preparation tools, mobile games, custom websites, technical SEO/GEO, and software automation.
+- **Portfolio:** 9 Android applications spanning marketplace, public sector job alerts, mobile games, and education/certification prep across Türkiye, United States, Germany, and the United Kingdom.
+- **Monetization:** Direct Google Play Billing 8.x (no third-party subscription intermediaries) and Google AdMob (with child-appropriate `MaxAdContentRating.g` where applicable).
+- **Release Automation:** Automated signed AAB deployment via Google Play Developer API v3.
 
 ---
 
@@ -17,7 +21,8 @@
 - **llms.txt:** https://www.lunavor.com.tr/oyss/llms.txt
 - **Google Play:** https://play.google.com/store/apps/details?id=com.lunavor.oysskocum
 - **Language:** Turkish (`tr`)
-- **Version:** `2.1.0`
+- **Current Version:** `2.1.1`
+- **Status:** Closed Testing (Google Play Alpha)
 - **Content:**
   - 350 multiple-choice practice questions
   - 60 MEB-rubric open-ended written exam questions with self-grading checklists
@@ -38,11 +43,13 @@
 - **llms.txt:** https://www.lunavor.com.tr/cdl-prep/llms.txt
 - **Google Play:** https://play.google.com/store/apps/details?id=com.lunavor.cdlprep2027
 - **Languages (6):** English (EN), Spanish (ES), Turkish (TR), Ukrainian (UK), Russian (RU), Polish (PL) — 1-tap instant translation inside every question (1,500 localized Q&As).
-- **Version:** `1.5.0`
+- **Current Version:** `1.6.0`
+- **Status:** Closed Testing (Google Play Alpha)
 - **Content:**
   - 250 FMCSA-aligned CDL practice questions (General Knowledge, Air Brakes, Combination Vehicles, HazMat, Tanker)
   - Structured Pre-Trip Inspection walkthrough guide (Class A & B)
   - Timed mock exams with instant explanations and scoring
+  - Smart in-app review prompt (≥80% score, 14-day cooldown) and R8-hardened Android build
 - **Pricing:** Direct Google Play Billing — `$3.99/week` (3-day free trial), `$9.99/month`, `$19.99` one-time lifetime unlock.
 - **Government Disclaimer:** Independent study tool. Not affiliated with FMCSA, DOT, or any state DMV. Official reference: https://www.fmcsa.dot.gov/registration/commercial-drivers-license .
 
@@ -54,11 +61,13 @@
 - **llms.txt:** https://www.lunavor.com.tr/einbuergerungstest/llms.txt
 - **Google Play:** https://play.google.com/store/apps/details?id=com.lunavor.einbuergerung2027
 - **Languages (6):** German (DE), Turkish (TR), English (EN), Arabic (AR with full RTL layout), Ukrainian (UK), Russian (RU) — 1,650 localized Q&As.
-- **Version:** `1.5.0`
+- **Current Version:** `1.6.0`
+- **Status:** Closed Testing (Google Play Alpha)
 - **Content:**
   - 275 exam preparation questions including all 16 German Bundesländer (16 × 4 state-specific questions)
   - 33-question official-format exam simulation
   - Instant native-language toggle and mistake review
+  - Smart in-app review prompt (≥80% score, 14-day cooldown) and R8-hardened Android build
 - **Pricing:** Direct Google Play Billing — `€2.49/week` (3-day free trial), `€5.99/month`, `€11.99` one-time lifetime unlock.
 - **Government Disclaimer:** Independent learning app. Not affiliated with BAMF or any German government authority. Official reference: https://www.bamf.de/ .
 
@@ -70,19 +79,67 @@
 - **llms.txt:** https://www.lunavor.com.tr/cscs-test/llms.txt
 - **Google Play:** https://play.google.com/store/apps/details?id=com.lunavor.cscspass
 - **Languages (6):** English (EN), Turkish (TR), Polish (PL), Romanian (RO), Spanish (ES), Ukrainian (UK) — 1,650 localized Q&As.
-- **Version:** `1.5.0`
+- **Current Version:** `1.6.0`
+- **Status:** Closed Testing (Google Play Alpha)
 - **Content:**
   - 275 CITB HS&E style questions (55 × 5 core construction safety topics)
   - 50-question timed mock exams
   - 20 UK BS EN ISO 7010 construction safety signs visual reference guide
+  - Smart in-app review prompt (≥80% score, 14-day cooldown) and R8-hardened Android build
 - **Pricing:** Direct Google Play Billing — `£2.99/week` (3-day free trial), `£6.49/month`, `£12.99` one-time lifetime unlock.
 - **Government Disclaimer:** Independent study application. Does not represent HSE, CITB, CSCS, or any UK government agency. Official references: https://www.hse.gov.uk/construction/ , https://www.citb.co.uk/ , https://www.cscs.uk.com/ .
 
 ---
 
 ## 5. Additional Products
-- **AtamaCep (`com.lunavor.atamacep`):** https://www.lunavor.com.tr/atamacep/ — Independent Turkish KPSS & public job notification app.
-- **Takasso:** https://takasso.com.tr/ — Second-hand marketplace app and web platform.
-- **KPSS Coğrafya - Haritalarla:** https://play.google.com/store/apps/details?id=com.kpsscografya.egitim
-- **Delivery Rush:** https://play.google.com/store/apps/details?id=com.deliveryrush.game
-- **KnoWay:** https://play.google.com/store/apps/details?id=com.chillstudio.knoway
+
+### AtamaCep (`com.lunavor.atamacep`)
+- **Landing Page:** https://www.lunavor.com.tr/atamacep/
+- **llms.txt:** https://www.lunavor.com.tr/atamacep/llms.txt
+- **Google Play:** https://play.google.com/store/apps/details?id=com.lunavor.atamacep
+- **Status:** Live on Google Play Production
+- **Summary:** Independent Turkish Android app for tracking KPSS and non-KPSS public sector recruitment postings, position quotas, degree requirements, application deadlines, and push notifications. Features the Pusuk mascot and links directly to official sources (Kariyer Kapısı, SBB Kamu İlan Portalı, ÖSYM KPSS).
+- **Legal Docs:** Privacy (`https://lunavorapp-arch.github.io/atamacep-support/privacy.html`), KVKK (`https://lunavorapp-arch.github.io/atamacep-support/kvkk.html`), Terms (`https://lunavorapp-arch.github.io/atamacep-support/terms.html`), Account Deletion (`https://lunavorapp-arch.github.io/atamacep-support/account-deletion.html`).
+- **Government Disclaimer:** Independent tracker developed by Lunavor; users submit all applications through official government channels.
+
+### Takasso
+- **Website:** https://takasso.com.tr/
+- **Status:** Live (Mobile & Web)
+- **Summary:** Local second-hand marketplace platform for discovering pre-owned items, publishing listings quickly, and messaging sellers directly without unnecessary friction.
+
+### KPSS Coğrafya - Haritalarla
+- **Google Play:** https://play.google.com/store/apps/details?id=com.kpsscografya.egitim
+- **Status:** Live on Google Play
+- **Summary:** Interactive Turkish geography study app designed for KPSS candidates using visual maps, pin exercises, and rapid recall drills.
+
+### Delivery Rush
+- **Google Play:** https://play.google.com/store/apps/details?id=com.deliveryrush.game
+- **Status:** Live on Google Play
+- **Summary:** Fast-paced Android motorbike courier game combining city traffic weaving, delivery missions, and motorcycle upgrades.
+
+### KnoWay
+- **Google Play:** https://play.google.com/store/apps/details?id=com.chillstudio.knoway
+- **Status:** Live on Google Play
+- **Summary:** Minimalist memory sequence and puzzle runner game where players remember patterns and guide an astronaut through obstacles.
+
+---
+
+## 6. Frequently Asked Questions (Citable Passages)
+
+### What is Lunavor?
+Lunavor is an independent digital product studio founded by Barış Yıldırım (`lunavor.app@gmail.com`). Lunavor designs, engineers, and publishes 9 Android mobile applications spanning Türkiye, the United States, Germany, and the United Kingdom — alongside custom websites, technical SEO/GEO systems, and software automation for businesses.
+
+### Which global multilingual exam apps does Lunavor develop?
+Lunavor builds three 6-language 2027 certification prep apps with instant 1-tap translation inside every question: **CDL Prep 2027** (US FMCSA, 250 questions in EN/ES/TR/UK/RU/PL), **Einbürgerungstest 2027** (Germany BAMF, 275 questions incl. 16 Bundesländer in DE/TR/EN/AR RTL/UK/RU), and **CSCS Test 2027** (UK CITB HS&E, 275 questions & 20 ISO 7010 signs in EN/TR/PL/RO/ES/UK).
+
+### Is OYSS Yazılı Koçum free?
+Yes. OYSS Yazılı Koçum (`com.lunavor.oysskocum`) is 100% free to use with all 350 multiple-choice questions, 60 MEB-rubric open-ended written exam questions, 50 flashcards, 45 study notes, Pomodoro timer, and Takdir/Teşekkür calculator unlocked. It is supported by child-appropriate Google AdMob (`MaxAdContentRating.g`) with an optional one-time ad removal purchase (`oyss_remove_ads`, ₺59.99).
+
+### What is AtamaCep and is it an official government app?
+AtamaCep (`com.lunavor.atamacep`) is an independent KPSS and Turkish public sector job alert app built by Lunavor. It is not an official government app and does not submit applications on a user's behalf; it aggregates announcement details, position quotas, and deadlines while linking directly to official sources such as Kariyer Kapısı, SBB Kamu İlan Portalı, and ÖSYM.
+
+### How does Lunavor handle subscriptions and payments?
+All paid Lunavor apps use native, direct Google Play Billing 8.x with transparent weekly (3-day trial), monthly, and one-time lifetime unlock options — without third-party subscription intermediaries. OYSS Yazılı Koçum uses a one-time ad removal product instead of recurring subscriptions.
+
+### What services does Lunavor offer to businesses?
+Lunavor delivers three core services: high-speed responsive websites built for Google SEO and AI search (GEO) with `llms.txt` and Schema.org (`/web-sitesi/`), end-to-end Flutter/Android/iOS mobile apps (`/mobil-uygulama/`), and custom software, dashboards, and automated Google Play API release pipelines (`/yazilim-gelistirme/`).
