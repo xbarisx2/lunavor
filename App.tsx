@@ -1007,7 +1007,7 @@ function HeroCanvas() {
       vx: (Math.random() - 0.5) * 0.00024,
       vy: (Math.random() - 0.5) * 0.00024,
       r: 1.1 + Math.random() * 1.7,
-      hue: i % 3 === 0 ? '94, 234, 212' : i % 3 === 1 ? '122, 162, 255' : '192, 132, 252',
+      hue: i % 3 === 0 ? '226, 232, 240' : i % 3 === 1 ? '186, 230, 253' : '148, 163, 184',
     }));
 
     const resize = () => {
@@ -1027,8 +1027,8 @@ function HeroCanvas() {
       mouse.y = e.clientY;
     };
     const onPointerDown = (e: PointerEvent) => {
-      const hue = ripples.length % 2 === 0 ? '94, 234, 212' : '192, 132, 252';
-      ripples.push({ x: e.clientX, y: e.clientY, r: 8, alpha: 0.55, hue });
+      const hue = ripples.length % 2 === 0 ? '226, 232, 240' : '156, 239, 255';
+      ripples.push({ x: e.clientX, y: e.clientY, r: 8, alpha: 0.42, hue });
       // Gently push nearby particles outward
       for (const p of particles) {
         const dx = p.x * width - e.clientX;
@@ -1435,103 +1435,108 @@ function App() {
 
         <section id="services" className="answer-section section-frame bento-studio" aria-labelledby="services-title">
           <div className="section-intro" data-reveal="">
-            <div><Eyebrow>02 / LUNAVOR STÜDYO</Eyebrow><h2 id="services-title">Fikirden küresel<br /><em>dijital imparatorluğa.</em></h2></div>
-            <p>Kendi mobil ürünlerimizi sıfırdan geliştirip yayınlıyor; aynı mühendislik kalitesini markanızın web ve yazılım projelerine taşıyoruz.</p>
+            <div><Eyebrow>02 / LUNAVOR STÜDYO</Eyebrow><h2 id="services-title">Tasarlıyor, geliştiriyor,<br /><em>yayına alıyoruz.</em></h2></div>
+            <p>Kendi mobil ürünlerimizi sıfırdan geliştirip yayınlıyor; aynı mühendislik disiplinini işletmenizin web ve yazılım projelerine taşıyoruz.</p>
           </div>
 
-          <div className="bento-grid">
-            <a className="bento-card bento-card--wide" href="/mobil-uygulama/" data-reveal="" onMouseMove={handleCardSpotlight}>
-              <div className="bento-card__head">
-                <span className="bento-card__icon bento-card__icon--teal"><Smartphone size={20} strokeWidth={1.8} /></span>
-                <span className="bento-card__num">01 / MOBİL</span>
+          <div className="studio-matrix-frame" data-reveal="">
+            <div className="studio-matrix">
+              <div className="studio-cell studio-cell--wide" onMouseMove={handleCardSpotlight}>
+                <div className="studio-cell__head">
+                  <span className="studio-cell__tag">01 · MOBİL ÜRÜN</span>
+                  <a className="studio-cell__arrow" href="/mobil-uygulama/">İncele <ArrowUpRight size={14} /></a>
+                </div>
+                <h3>Kendi ürünlerimizi geliştiriyor, aynı disiplinle sizinkini kuruyoruz.</h3>
+                <p>Flutter ve modern Android/iOS mimarisiyle çevrimdışı çalışan, abonelik ve reklam altyapısı hazır, mağaza onaylı ürünler.</p>
+                <div className="studio-app-rail" role="group" aria-label="Hızlı ürün önizleme">
+                  {CATALOG_SPOTLIGHTS.slice(0, 6).map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className="studio-app-chip"
+                      onClick={() => setQuickViewItem(item)}
+                      title={`${item.title} ekranlarını önizle`}
+                    >
+                      <img src={item.iconUrl} alt="" width="24" height="24" loading="lazy" decoding="async" />
+                      <span>{item.title}</span>
+                    </button>
+                  ))}
+                </div>
+                <div className="studio-cell__meta">Flutter · Play Billing 8.x · AdMob · Offline-First</div>
               </div>
-              <h3>Mobil Uygulama &amp; Ürün Stüdyosu</h3>
-              <p>Flutter ve modern Android/iOS mimarisiyle çevrimdışı çalışan, abonelik ve reklam altyapısı hazır, mağaza onaylı ürünler.</p>
-              <div className="bento-app-cluster" aria-hidden="true">
-                {CATALOG_SPOTLIGHTS.slice(0, 6).map((item) => (
-                  <img key={item.id} src={item.iconUrl} alt="" width="44" height="44" loading="lazy" decoding="async" />
-                ))}
-                <span>+3</span>
-              </div>
-              <div className="bento-metrics">
-                <span>Play Billing 8.x</span>
-                <span>AdMob G-Rated</span>
-                <span>Offline-First</span>
-              </div>
-              <div className="bento-card__link">Mobil geliştirmeyi incele <ArrowUpRight size={16} /></div>
-            </a>
 
-            <a className="bento-card bento-card--narrow" href="/web-sitesi/" data-reveal="" style={{ transitionDelay: '70ms' }} onMouseMove={handleCardSpotlight}>
-              <div className="bento-card__head">
-                <span className="bento-card__icon bento-card__icon--blue"><Globe2 size={20} strokeWidth={1.8} /></span>
-                <span className="bento-card__num">02 / WEB &amp; GEO</span>
+              <div className="studio-cell studio-cell--narrow" onMouseMove={handleCardSpotlight}>
+                <div className="studio-cell__head">
+                  <span className="studio-cell__tag">02 · WEB &amp; ARAMA</span>
+                  <a className="studio-cell__arrow" href="/web-sitesi/">İncele <ArrowUpRight size={14} /></a>
+                </div>
+                <h3>Hızlı açılan web siteleri ve temiz arama temeli.</h3>
+                <p>Gereksiz ağırlık taşımayan mimari, yapılandırılmış veri ve hem Google hem yapay zekâ aramalarına uyumlu teknik altyapı.</p>
+                <dl className="studio-specs">
+                  {[
+                    { label: 'İlk Boyama', value: '~0.4 sn', width: '94%' },
+                    { label: 'JS Paketi', value: '66 kB gzip', width: '96%' },
+                    { label: 'Arama & Yapay Zekâ', value: 'Schema · llms.txt', width: '100%' },
+                    { label: 'Animasyon Motoru', value: 'Saf GPU · 0 Takılma', width: '100%' },
+                  ].map((spec) => (
+                    <div className="studio-spec-row" key={spec.label}>
+                      <div className="studio-spec-row__top">
+                        <dt>{spec.label}</dt>
+                        <dd>{spec.value}</dd>
+                      </div>
+                      <span className="studio-spec-bar" aria-hidden="true">
+                        <i style={{ width: spec.width }} />
+                      </span>
+                    </div>
+                  ))}
+                </dl>
               </div>
-              <h3>Ultra Hızlı Web &amp; AI SEO</h3>
-              <p>120fps arayüz, <code>llms.txt</code> ve zengin Schema.org ile hem Google’da hem yapay zekâ aramalarında öne çıkın.</p>
-              <div className="bento-gauges" aria-label="Hedef performans skorları">
-                {[
-                  { label: 'Hız', score: '100', color: '#5eead4' },
-                  { label: 'SEO', score: '100', color: '#7aa2ff' },
-                  { label: 'GEO', score: '100', color: '#c084fc' },
-                ].map((g) => (
-                  <div className="bento-gauge" key={g.label}>
-                    <svg viewBox="0 0 64 64" width="60" height="60" aria-hidden="true">
-                      <circle cx="32" cy="32" r="26" className="bento-gauge__track" />
-                      <circle cx="32" cy="32" r="26" className="bento-gauge__arc" style={{ stroke: g.color }} />
-                    </svg>
-                    <strong>{g.score}</strong>
-                    <span>{g.label}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="bento-card__link">Web hizmetini incele <ArrowUpRight size={16} /></div>
-            </a>
 
-            <a className="bento-card bento-card--narrow" href="/yazilim-gelistirme/" data-reveal="" style={{ transitionDelay: '120ms' }} onMouseMove={handleCardSpotlight}>
-              <div className="bento-card__head">
-                <span className="bento-card__icon bento-card__icon--violet"><Code2 size={20} strokeWidth={1.8} /></span>
-                <span className="bento-card__num">03 / OTOMASYON</span>
+              <div className="studio-cell studio-cell--narrow" onMouseMove={handleCardSpotlight}>
+                <div className="studio-cell__head">
+                  <span className="studio-cell__tag">03 · YAYIN HATTI</span>
+                  <a className="studio-cell__arrow" href="/yazilim-gelistirme/">İncele <ArrowUpRight size={14} /></a>
+                </div>
+                <h3>Tek komutla derleme, test ve mağaza yayını.</h3>
+                <p>Otomatik sürüm oluşturma, Play Developer API entegrasyonu ve işletmenize özel yönetim panelleri.</p>
+                <InteractiveDeployTerminal />
               </div>
-              <h3>Özel Yazılım &amp; Yayın Hattı</h3>
-              <p>Tek komutla otomatik derleme, test, Play Developer API yayını ve özel yönetim panelleri.</p>
-              <InteractiveDeployTerminal />
-              <div className="bento-card__link">Yazılım çözümlerini incele <ArrowUpRight size={16} /></div>
-            </a>
 
-            <a className="bento-card bento-card--wide" href="#mobile-products" data-reveal="" style={{ transitionDelay: '170ms' }} onMouseMove={handleCardSpotlight}>
-              <div className="bento-card__head">
-                <span className="bento-card__icon bento-card__icon--amber"><Sparkles size={20} strokeWidth={1.8} /></span>
-                <span className="bento-card__num">04 / GLOBAL</span>
+              <div className="studio-cell studio-cell--wide" onMouseMove={handleCardSpotlight}>
+                <div className="studio-cell__head">
+                  <span className="studio-cell__tag">04 · YERELLEŞTİRME</span>
+                  <a className="studio-cell__arrow" href="#mobile-products">Ürünler <ArrowUpRight size={14} /></a>
+                </div>
+                <h3>Tek çekirdekle 8 dilde, 4 pazarda yayın.</h3>
+                <p>Aşağıdan bir dil seçerek canlı metin yönünü gör — Arapça dahil tam RTL destekli çekirdek yerelleştirme.</p>
+                <div className="studio-lang-tabs" role="tablist" aria-label="Canlı dil önizleme seçici">
+                  {BENTO_LANGS.map((lang) => (
+                    <button
+                      key={lang.code}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeLangCode === lang.code}
+                      className={`studio-lang-tab ${activeLangCode === lang.code ? 'studio-lang-tab--active' : ''}`}
+                      onClick={() => setActiveLangCode(lang.code)}
+                    >
+                      {lang.code}
+                    </button>
+                  ))}
+                </div>
+                {(() => {
+                  const currentLang = BENTO_LANGS.find((l) => l.code === activeLangCode) ?? BENTO_LANGS[0];
+                  return (
+                    <div key={currentLang.code} className="studio-lang-specimen" dir={currentLang.dir}>
+                      <div className="studio-lang-specimen__meta">
+                        <span>{currentLang.name}</span>
+                        <b>{currentLang.dir.toUpperCase()}</b>
+                      </div>
+                      <p>{currentLang.sample}</p>
+                    </div>
+                  );
+                })()}
               </div>
-              <h3>8 Dilde Çok Pazarlı Ürün Motoru</h3>
-              <p>Aşağıdan bir dile tıklayarak canlı önizlemeyi gör — Arapça dahil tam RTL destekli çekirdek mimari.</p>
-              <div className="bento-langs" role="group" aria-label="Canlı dil önizleme seçici">
-                {BENTO_LANGS.map((lang) => (
-                  <button
-                    key={lang.code}
-                    type="button"
-                    className={`bento-lang-pill ${activeLangCode === lang.code ? 'bento-lang-pill--active' : ''}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      setActiveLangCode(lang.code);
-                    }}
-                  >
-                    <b>{lang.code}</b>{lang.name}
-                  </button>
-                ))}
-              </div>
-              {(() => {
-                const currentLang = BENTO_LANGS.find((l) => l.code === activeLangCode) ?? BENTO_LANGS[0];
-                return (
-                  <div key={currentLang.code} className="bento-lang-preview" dir={currentLang.dir}>
-                    <span>{currentLang.code}</span>
-                    <p>{currentLang.sample}</p>
-                  </div>
-                );
-              })()}
-              <div className="bento-card__link">Tüm mobil ürünleri gör <ArrowUpRight size={16} /></div>
-            </a>
+            </div>
           </div>
         </section>
 

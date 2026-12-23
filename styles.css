@@ -2490,3 +2490,416 @@ html { scrollbar-color: rgba(156, 239, 255, 0.3) #05070b; scrollbar-width: thin;
   background: rgba(156, 239, 255, 0.09);
   transform: translateY(-1px);
 }
+
+/* =========================================================
+   Monochrome Obsidian & Platinum Engineering Studio
+   Zero AI-template purple/rainbow neon · 1px Hairline Grid
+   Logo (.brand, .brand-mark, .brand-name) untouched!
+   ========================================================= */
+
+/* 1. Restraint across global surfaces & accents */
+.kinetic-word {
+  background: linear-gradient(115deg, #ffffff 10%, #c7e8ff 52%, #dce5f0 90%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.hero__horizon {
+  background: radial-gradient(ellipse at 50% 0%, rgba(203, 224, 245, 0.16), rgba(143, 216, 255, 0.08) 42%, transparent 72%);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.cursor-aura {
+  background: radial-gradient(circle, rgba(203, 224, 245, 0.075), rgba(148, 163, 184, 0.03) 40%, transparent 70%);
+}
+
+.hero-beacon {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(10, 13, 18, 0.78);
+  color: #dbe5ee;
+  box-shadow: none;
+}
+
+.catalog-deck {
+  background:
+    linear-gradient(155deg, rgba(13, 17, 24, 0.96), rgba(6, 8, 12, 0.98) 72%) padding-box,
+    conic-gradient(from var(--border-angle), rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.45), var(--spotlight-accent, #9cefff), rgba(255, 255, 255, 0.08) 62%, rgba(255, 255, 255, 0.28)) border-box;
+}
+
+.contact-shell {
+  background:
+    linear-gradient(155deg, rgba(11, 14, 20, 0.94), rgba(6, 8, 12, 0.98)) padding-box,
+    conic-gradient(from var(--border-angle), rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.34), rgba(186, 230, 253, 0.28), rgba(255, 255, 255, 0.08) 60%, rgba(255, 255, 255, 0.22)) border-box;
+}
+
+.kinetic-ribbon {
+  background: #05070b;
+}
+
+.kinetic-ribbon__row i {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.kinetic-ribbon__row--right {
+  -webkit-text-stroke: 1px rgba(226, 232, 240, 0.32);
+}
+
+.kinetic-ribbon__row--right i {
+  color: rgba(186, 230, 253, 0.72);
+}
+
+.process-timeline-beam {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.22), rgba(186, 230, 253, 0.45), rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.08));
+}
+
+.process-node {
+  border-color: #e2e8f0;
+  box-shadow: 0 0 10px rgba(226, 232, 240, 0.35);
+}
+
+/* 2. Architectural 1px-Hairline Studio Matrix */
+.studio-matrix-frame {
+  position: relative;
+  max-width: 75rem;
+  margin: 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.studio-matrix-frame::before,
+.studio-matrix-frame::after {
+  content: '+';
+  position: absolute;
+  z-index: 4;
+  color: rgba(226, 232, 240, 0.55);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.studio-matrix-frame::before {
+  top: -0.45rem;
+  left: -0.34rem;
+}
+
+.studio-matrix-frame::after {
+  right: -0.34rem;
+  bottom: -0.45rem;
+}
+
+.studio-matrix {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border-radius: calc(0.75rem - 1px);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.studio-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  background: #06080c;
+  color: #f1f5f9;
+  overflow: hidden;
+  transition: background-color 0.25s ease;
+}
+
+.studio-cell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.055), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.studio-cell:hover {
+  background: #080b10;
+}
+
+.studio-cell:hover::after {
+  opacity: 1;
+}
+
+.studio-cell--wide { grid-column: span 7; }
+.studio-cell--narrow { grid-column: span 5; }
+
+.studio-cell__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.studio-cell__tag {
+  color: #7c8d9e;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.studio-cell__arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  color: #cbd5e1;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.studio-cell__arrow:hover {
+  color: #ffffff;
+  transform: translate(1px, -1px);
+}
+
+.studio-cell h3 {
+  margin: 0;
+  font-size: clamp(1.28rem, 2.05vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.22;
+  color: #f8fafc;
+}
+
+.studio-cell > p {
+  margin: 0;
+  color: #8b9bad;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  max-width: 52ch;
+}
+
+.studio-cell__meta {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  color: #6e7f90;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+}
+
+/* Cell 01: Interactive Live App Rail */
+.studio-app-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.studio-app-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.72rem 0.42rem 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 0.55rem;
+  background: rgba(255, 255, 255, 0.025);
+  color: #d3dde6;
+  font-size: 0.72rem;
+  font-weight: 600;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.studio-app-chip img {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.38rem;
+  object-fit: cover;
+}
+
+.studio-app-chip:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+
+/* Cell 02: Monochrome Technical Spec Sheet (replaces AI donut rings) */
+.studio-specs {
+  display: flex;
+  flex-direction: column;
+  margin: auto 0 0;
+  padding: 0;
+}
+
+.studio-spec-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.72rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.studio-spec-row:last-child {
+  padding-bottom: 0;
+}
+
+.studio-spec-row__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.studio-spec-row dt {
+  margin: 0;
+  color: #93a3b4;
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+
+.studio-spec-row dd {
+  margin: 0;
+  color: #f1f5f9;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.studio-spec-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.studio-spec-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(226, 232, 240, 0.55), #bae6fd);
+}
+
+/* Cell 03: Restrained Carbon Terminal */
+.studio-cell .bento-terminal {
+  margin: auto 0 0;
+  border-radius: 0.55rem;
+  border-color: rgba(255, 255, 255, 0.09);
+  background: #04060a;
+}
+
+.studio-cell .bento-terminal__bar i {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+
+.studio-cell .bento-run-btn {
+  border-radius: 0.35rem;
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+}
+
+.studio-cell .bento-run-btn:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.1);
+  transform: none;
+}
+
+.studio-cell .bento-terminal .is-ok { color: #cbd5e1; }
+.studio-cell .bento-terminal .is-pulse { color: #bae6fd; }
+
+/* Cell 04: Sharp Segmented Language Strip & Editorial Specimen */
+.studio-lang-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  padding: 1px;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.09);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.studio-lang-tab {
+  padding: 0.44rem 0.78rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: #06080c;
+  color: #8494a6;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.studio-lang-tab:hover {
+  color: #e2e8f0;
+  background: #0d1118;
+}
+
+.studio-lang-tab--active {
+  background: #f1f5f9;
+  color: #06080c;
+}
+
+.studio-lang-specimen {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: auto;
+  padding: 1.05rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 0.55rem;
+  background: #04060a;
+  animation: stageEnter 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.studio-lang-specimen__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.62rem;
+  color: #7c8d9e;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.studio-lang-specimen__meta b {
+  padding: 0.14rem 0.42rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0.25rem;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+.studio-lang-specimen p {
+  margin: 0;
+  color: #f1f5f9;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  max-width: none;
+}
+
+@media (max-width: 980px) {
+  .studio-cell--wide,
+  .studio-cell--narrow {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 680px) {
+  .studio-cell--wide,
+  .studio-cell--narrow {
+    grid-column: span 12;
+  }
+}
