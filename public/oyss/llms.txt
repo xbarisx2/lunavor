@@ -1,24 +1,28 @@
 # OYSS Yazılı Koçum
 
-> Lunavor tarafından geliştirilen, MEB ortak yazılılarına ve açık uçlu sınavlara hazırlık sağlayan %100 ücretsiz Android eğitim uygulaması (`com.lunavor.oysskocum`).
+> Lunavor tarafından geliştirilen, MEB ortak yazılılarına ve açık uçlu sınavlara hazırlık sağlayan %100 ücretsiz Android eğitim uygulaması (`com.lunavor.oysskocum`, v2.2.1).
 
 ## Temel Bilgiler
 - Geliştirici: Lunavor (`https://www.lunavor.com.tr/`)
 - Paket adı: `com.lunavor.oysskocum`
+- Güncel sürüm: `2.2.1` (`versionCode: 17`)
 - Destek e-posta: `lunavor.app@gmail.com`
 - Resmi sayfa: `https://www.lunavor.com.tr/oyss/`
 - Gizlilik politikası: `https://www.lunavor.com.tr/oyss/privacy.html`
-- Model: %100 ücretsiz (Google AdMob reklam destekli) + tek seferlik reklamsız kullanım seçeneği (`oyss_remove_ads`).
+- Model: %100 ücretsiz (Google AdMob reklam destekli, `MaxAdContentRating.g`) + 30 dk ödüllü video reklamsız mod + tek seferlik kalıcı reklamsız kullanım (`oyss_remove_ads`).
 
-## Özellikler
-- 350 çoktan seçmeli soru
-- 60 MEB rubrikli açık uçlu soru ve öz değerlendirme anahtarı
-- 50 çevirmeli 3D bilgi kartı
-- 45 özet ders notu
-- Pomodoro odak sayacı
-- Takdir / Teşekkür ağırlıklı ortalama hesaplayıcı
-- Karanlık ve açık tema, çevrimdışı kullanım
-- 80+ puan alınan yazılılarda akıllı değerlendirme ve sonuç paylaşımı
+## Özellikler (v2.2.1)
+- 1.000+ çoktan seçmeli soru (her derste 100+)
+- 120 MEB rubrikli açık uçlu soru ve adım adım puanlama anahtarı
+- 32 seçkin YouTube video ders ve oynatma listesi (OGM Materyal, EBA, ODSGM dahil)
+- 7 günlük kişisel yazılı çalışma planı
+- Sunucusuz yerel bildirim sistemi (günlük hatırlatıcı + sınavlara 3 gün kala / 1 gün kala / sınav sabahı)
+- Çevrimdışı tam metin konu, kazanım ve soru arama
+- 30 maddelik etkileşimli Yazılı Kontrol Listesi (ana sayfadan tek dokunuşla)
+- 50 çevirmeli 3D bilgi kartı ve 45 özet ders notu
+- Yazılı Hazırlık Endeksi halkası, canlı Günün Sorusu ve 7 günlük aktivite grafiği
+- Pomodoro odak sayacı ve Takdir / Teşekkür ağırlıklı ortalama hesaplayıcı
+- Plus Jakarta Sans font, Midnight Sapphire karanlık tema ve transparan oval cam alt navbar
 
 ## Sorumluluk Reddi
 OYSS Yazılı Koçum bağımsız bir eğitim uygulamasıdır. Hiçbir devlet kurumunu veya Millî Eğitim Bakanlığı'nı (MEB) temsil etmez.

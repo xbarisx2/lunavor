@@ -16,7 +16,7 @@
 - app-ads.txt: https://www.lunavor.com.tr/app-ads.txt
 
 ## 2027 Exam & Education Apps
-- [OYSS Yazılı Koçum](https://www.lunavor.com.tr/oyss/): Free Turkish MEB written & open-ended exam prep app v2.1.1 (`com.lunavor.oysskocum`) with 350 MCQs, 60 rubric-scored open-ended questions, 50 flashcards, 45 notes, Pomodoro timer, and GPA calculator.
+- [OYSS Yazılı Koçum](https://www.lunavor.com.tr/oyss/): Free Turkish MEB written & open-ended exam prep app v2.2.1 (`com.lunavor.oysskocum`) with 1,000+ MCQs, 120 rubric-scored open-ended questions, 32 curated YouTube playlists, 7-day study plan, serverless local reminders, offline search, Pomodoro timer, and GPA calculator.
 - [CDL Prep 2027](https://www.lunavor.com.tr/cdl-prep/): Multi-language US Commercial Driver's License prep v1.6.0 (`com.lunavor.cdlprep2027`) with 250 FMCSA-aligned questions across 6 languages (EN, ES, TR, UK, RU, PL) and Pre-Trip guide.
 - [Einbürgerungstest 2027](https://www.lunavor.com.tr/einbuergerungstest/): German citizenship test & Leben in Deutschland prep v1.6.0 (`com.lunavor.einbuergerung2027`) with 275 questions incl. 16 Bundesländer across 6 languages (DE, TR, EN, AR RTL, UK, RU).
 - [CSCS Test 2027](https://www.lunavor.com.tr/cscs-test/): UK CITB HS&E construction safety test prep v1.6.0 (`com.lunavor.cscspass`) with 275 questions, 20 BS EN ISO 7010 signs, and 6 languages (EN, TR, PL, RO, ES, UK).

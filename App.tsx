@@ -134,7 +134,7 @@ function OyssPortfolioVisual() {
       eyebrow="MEB 2027 · %100 Ücretsiz"
       titleTop="Yazılıya hazırlan."
       titleBottom="Açık uçlu çöz."
-      topics={['410+ Soru', 'Bilgi Kartları', 'Pomodoro']}
+      topics={['1.120+ Soru', '7 Günlük Plan', '32 Playlist']}
     />
   );
 }
@@ -307,9 +307,10 @@ const APP_GALLERIES: Record<number, { playUrl?: string; screens: { src: string; 
   9: {
     playUrl: 'https://play.google.com/store/apps/details?id=com.lunavor.oysskocum',
     screens: [
-      { src: '/media/oyss-web-acik-uclu.png', caption: 'MEB rubrikli açık uçlu sorular' },
-      { src: '/media/oyss-web-kartlar.png', caption: '50 adet 3D bilgi kartı' },
-      { src: '/media/oyss-web-pomodoro.png', caption: 'Pomodoro odak sayacı' },
+      { src: '/media/oyss-web-panel.png', caption: 'Yazılı Hazırlık Endeksi & Günün Sorusu' },
+      { src: '/media/oyss-web-acik-uclu.png', caption: '120 MEB rubrikli açık uçlu soru' },
+      { src: '/media/oyss-web-kartlar.png', caption: '7 günlük plan & yerel bildirimler' },
+      { src: '/media/oyss-web-pomodoro.png', caption: '32 YouTube playlist & kontrol listesi' },
       { src: '/media/oyss-web-hesaplayici.png', caption: 'Takdir / Teşekkür hesaplayıcı' },
     ],
   },
@@ -505,14 +506,14 @@ const CATALOG_SPOTLIGHTS = [
     id: 9,
     title: 'OYSS Yazılı Koçum',
     eyebrow: 'MEB 2027 · %100 Ücretsiz',
-    tagline: '350 test, 60 MEB rubrikli açık uçlu soru, 50 bilgi kartı, Pomodoro ve ortalama hesaplayıcı.',
+    tagline: '1.000+ test, 120 MEB rubrikli açık uçlu soru, 32 YouTube playlist, 7 günlük plan ve ortalama hesaplayıcı.',
     status: 'Kapalı test',
-    chips: ['410+ soru', 'Açık uçlu rubrik', 'Pomodoro'],
+    chips: ['1.120+ soru', 'Açık uçlu rubrik', '7 günlük plan'],
     href: '/oyss/',
     external: false,
     iconUrl: '/media/oyss-icon-512.png',
-    previewUrl: '/media/oyss-web-acik-uclu.png',
-    previewAlt: 'OYSS Yazılı Koçum açık uçlu soru ekranı',
+    previewUrl: '/media/oyss-web-panel.png',
+    previewAlt: 'OYSS Yazılı Koçum v2.2.1 ana ekranı ve Yazılı Hazırlık Endeksi',
     previewWide: false,
     accent: '#5eead4',
     glow: 'rgba(94, 234, 212, 0.24)',
@@ -837,7 +838,7 @@ const handleMagneticLeave = (event: React.MouseEvent<HTMLElement>) => {
 const TERMINAL_STEPS = [
   { text: '$ lunavor deploy --all --track=alpha', cls: '' },
   { text: '› building signed appbundles (0 errors)...', cls: 'is-dim' },
-  { text: '✓ oyss v2.1.1+9 → alpha [completed]', cls: 'is-ok' },
+  { text: '✓ oyss v2.2.1+17 → alpha [completed]', cls: 'is-ok' },
   { text: '✓ cdl v1.6.0+7 → alpha [completed]', cls: 'is-ok' },
   { text: '✓ einb v1.6.0+7 → alpha [completed]', cls: 'is-ok' },
   { text: '✓ cscs v1.6.0+9 → alpha [completed]', cls: 'is-ok' },

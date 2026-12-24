@@ -275,8 +275,8 @@ export const SITE_COPY: Record<SiteLang, SiteCopy> = {
         },
         9: {
           eyebrow: 'MEB 2027 · %100 Ücretsiz',
-          tagline: '350 test, 60 MEB rubrikli açık uçlu soru, 50 bilgi kartı, Pomodoro ve ortalama hesaplayıcı.',
-          chips: ['410+ soru', 'Açık uçlu rubrik', 'Pomodoro'],
+          tagline: '1.000+ test, 120 MEB rubrikli açık uçlu soru, 32 YouTube playlist, 7 günlük plan ve ortalama hesaplayıcı.',
+          chips: ['1.120+ soru', 'Açık uçlu rubrik', '7 günlük plan'],
           cta: 'OYSS’yi keşfet',
         },
         10: {
@@ -416,7 +416,7 @@ export const SITE_COPY: Record<SiteLang, SiteCopy> = {
         oyss: {
           meta: 'MEB yazılı ve açık uçlu hazırlık',
           status: 'Kapalı test',
-          desc: '350 test, 60 MEB rubrikli açık uçlu soru, 50 bilgi kartı, 45 ders özeti, Pomodoro sayacı ve Takdir/Teşekkür hesaplayıcı. %100 ücretsiz eğitim uygulaması.',
+          desc: '1.000+ test, 120 MEB rubrikli açık uçlu soru, 32 YouTube oynatma listesi, 7 günlük kişisel plan, yerel bildirimler ve Takdir/Teşekkür hesaplayıcı. %100 ücretsiz.',
           tags: ['Ücretsiz + AdMob', 'Android'],
           cta: 'OYSS’yi keşfet',
         },
@@ -597,8 +597,8 @@ export const SITE_COPY: Record<SiteLang, SiteCopy> = {
         },
         9: {
           eyebrow: 'MEB 2027 · 100% Free',
-          tagline: '350 quiz items, 60 rubric-graded open-ended questions, 50 flashcards, Pomodoro, and GPA calculator.',
-          chips: ['410+ items', 'Open-ended', 'Pomodoro'],
+          tagline: '1,000+ quiz items, 120 rubric-graded open-ended questions, 32 video playlists, 7-day plan, and GPA calculator.',
+          chips: ['1,120+ items', 'Open-ended', '7-day plan'],
           cta: 'Explore OYSS',
         },
         10: {
@@ -738,7 +738,7 @@ export const SITE_COPY: Record<SiteLang, SiteCopy> = {
         oyss: {
           meta: 'MEB written & open-ended prep',
           status: 'Closed beta',
-          desc: '350 quiz items, 60 rubric-graded open-ended questions, 50 flashcards, 45 summaries, Pomodoro timer, and GPA calculator. 100% free.',
+          desc: '1,000+ quiz items, 120 rubric-graded open-ended questions, 32 curated YouTube playlists, 7-day study plan, local reminders, and GPA calculator. 100% free.',
           tags: ['Free + AdMob', 'Android'],
           cta: 'Explore OYSS',
         },

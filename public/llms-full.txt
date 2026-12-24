@@ -21,16 +21,18 @@
 - **llms.txt:** https://www.lunavor.com.tr/oyss/llms.txt
 - **Google Play:** https://play.google.com/store/apps/details?id=com.lunavor.oysskocum
 - **Language:** Turkish (`tr`)
-- **Current Version:** `2.1.1`
+- **Current Version:** `2.2.1` (`versionCode: 17`)
 - **Status:** Closed Testing (Google Play Alpha)
 - **Content:**
-  - 350 multiple-choice practice questions
-  - 60 MEB-rubric open-ended written exam questions with self-grading checklists
-  - 50 3D flip flashcards
-  - 45 concise study notes
-  - Built-in Pomodoro focus timer
-  - Weighted GPA & Takdir/Teşekkür certificate calculator
-  - Dark & Light mode, offline-ready local storage
+  - 1,000+ multiple-choice practice questions (100+ per subject × level)
+  - 120 MEB-rubric open-ended written exam questions with self-grading checklists
+  - 32 curated YouTube video lessons & playlists (incl. OGM Materyal, EBA, ODSGM)
+  - 7-day personalized written exam study plan & 30-item checklist
+  - Serverless local notification reminders (daily goal + 3d / 1d / exam morning)
+  - Offline full-text search across questions, notes & flashcards
+  - 50 3D flip flashcards & 45 concise study notes
+  - Built-in Pomodoro focus timer & weighted GPA / Takdir-Teşekkür calculator
+  - Plus Jakarta Sans typography, Midnight Sapphire dark theme & floating oval glass navbar
   - In-app score sharing and smart rating prompts (triggered only after 80+ score)
 - **Pricing:** 100% Free with Google AdMob (`MaxAdContentRating.g`) + optional one-time ad removal (`oyss_remove_ads`, ₺59.99).
 - **Government Disclaimer:** Independent educational app. Does not represent Millî Eğitim Bakanlığı (MEB) or any government agency. Official references: https://odsgm.meb.gov.tr/ , https://www.eba.gov.tr/ , https://www.meb.gov.tr/ .
@@ -133,7 +135,7 @@ Lunavor is an independent digital product studio founded by Barış Yıldırım 
 Lunavor builds three 6-language 2027 certification prep apps with instant 1-tap translation inside every question: **CDL Prep 2027** (US FMCSA, 250 questions in EN/ES/TR/UK/RU/PL), **Einbürgerungstest 2027** (Germany BAMF, 275 questions incl. 16 Bundesländer in DE/TR/EN/AR RTL/UK/RU), and **CSCS Test 2027** (UK CITB HS&E, 275 questions & 20 ISO 7010 signs in EN/TR/PL/RO/ES/UK).
 
 ### Is OYSS Yazılı Koçum free?
-Yes. OYSS Yazılı Koçum (`com.lunavor.oysskocum`) is 100% free to use with all 350 multiple-choice questions, 60 MEB-rubric open-ended written exam questions, 50 flashcards, 45 study notes, Pomodoro timer, and Takdir/Teşekkür calculator unlocked. It is supported by child-appropriate Google AdMob (`MaxAdContentRating.g`) with an optional one-time ad removal purchase (`oyss_remove_ads`, ₺59.99).
+Yes. OYSS Yazılı Koçum (`com.lunavor.oysskocum`) is 100% free to use with all 1,000+ multiple-choice questions, 120 MEB-rubric open-ended written exam questions, 32 YouTube playlists, 7-day study plan, local reminders, offline search, Pomodoro timer, and Takdir/Teşekkür calculator unlocked. It is supported by child-appropriate Google AdMob (`MaxAdContentRating.g`) with a 30-minute rewarded-video ad-free pass and an optional one-time ad removal purchase (`oyss_remove_ads`, ₺59.99).
 
 ### What is AtamaCep and is it an official government app?
 AtamaCep (`com.lunavor.atamacep`) is an independent KPSS and Turkish public sector job alert app built by Lunavor. It is not an official government app and does not submit applications on a user's behalf; it aggregates announcement details, position quotas, and deadlines while linking directly to official sources such as Kariyer Kapısı, SBB Kamu İlan Portalı, and ÖSYM.
